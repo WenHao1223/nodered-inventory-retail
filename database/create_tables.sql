@@ -1,3 +1,12 @@
+DROP TABLE IF EXISTS PRODUCT_IMAGES;
+DROP TABLE IF EXISTS PRODUCT_STOCK;
+DROP TABLE IF EXISTS PRODUCT_COLOR_SIZES;
+DROP TABLE IF EXISTS PRODUCT_COLORS;
+DROP TABLE IF EXISTS PRODUCTS;
+DROP TABLE IF EXISTS SIZES;
+DROP TABLE IF EXISTS COLORS;
+
+
 -- -----------------------------------------------------------
 -- 1. Base Tables (Must be created first)
 -- -----------------------------------------------------------
@@ -50,7 +59,6 @@ CREATE TABLE PRODUCT_COLOR_SIZES (
     PRIMARY KEY (product_id, color_id, size_id),
 
     FOREIGN KEY (product_id, color_id) REFERENCES PRODUCT_COLORS(product_id, color_id) ON DELETE CASCADE,
-    
     FOREIGN KEY (size_id) REFERENCES SIZES(size_id) ON DELETE RESTRICT
 );
 
