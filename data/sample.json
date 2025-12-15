@@ -1,7 +1,8 @@
 [
     {
         "uuid": "1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6",
-        "item": "Nike Air Max Phenomena",
+        "brand": "Nike",
+        "name": "Air Max Phenomena",
         "category": "Women's Shoes",
         "price": 689.00,
         "images": [
