@@ -13,26 +13,8 @@
         ],
         "images": [
             {
-                "Burgundy Crush": [
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/0.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/1.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/2.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/3.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/4.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/5.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/6.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/7.avif"
-                ],
-                "Black": [
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/0.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/1.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/2.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/3.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/4.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/5.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/6.avif",
-                    "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/7.avif"
-                ]
+                "Burgundy Crush": "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/0.avif",
+                "Black": "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/0.avif"
             }
         ],
         "sizes": [
@@ -99,7 +81,38 @@
                 ]
             }
         ],
-        "description": "The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night.",
-        "country-of-origin": "China"
+        "threshold": [
+            {
+                "Burgundy Crush": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1
+                ],
+                "Black": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night."
     }
 ]
