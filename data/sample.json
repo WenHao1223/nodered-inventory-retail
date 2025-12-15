@@ -1,0 +1,98 @@
+[
+    {
+        "uuid": "1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6",
+        "item": "Nike Air Max Phenomena",
+        "category": "Women's Shoes",
+        "price": 689.00,
+        "images": [
+            {
+                "Burgundy Crush": [
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/0.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/1.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/2.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/3.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/4.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/5.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/6.webp",
+                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/7.webp"
+                ],
+                "Black": [
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/0.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/1.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/2.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/3.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/4.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/5.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/6.webp",
+                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/7.webp"
+                ]
+            }
+        ],
+        "sizes": [
+            {
+                "Burgundy Crush": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ],
+                "Black": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5"
+                ]
+            }
+        ],
+        "in-stock": [
+            {
+                "Burgundy Crush": [
+                    0,
+                    0,
+                    8,
+                    12,
+                    5,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Black": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    15,
+                    25,
+                    10,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "description": "<p>The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night.</p><ul><li>Colour Shown: Burgundy Crush/Burgundy Ash/Black/Metallic Silver</li><li>Style: IM8814-600</li><li>Country/Region of Origin: China</li>",
+        "long-description": "<p>The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night.</p><h3>Benefits</h3><ul><li>Real and synthetic leather offer durability and structure.</li><li>Plush and comfortable, the Max Air cushioning has just the right amount of support.</li><li>Rubber outsole adds durability and grip.</li></ul><h3>Product Details</h3><ul><li>Colour Shown: Burgundy Crush/Burgundy Ash/Black/Metallic Silver</li><li>Style: IM8814-600</li><li>Country/Region of Origin: China</li></ul>"
+    }
+]
