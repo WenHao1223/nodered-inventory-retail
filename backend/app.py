@@ -9,6 +9,9 @@ app = Flask(__name__)
 # Load environment
 load_dotenv()
 
+# Server port
+PORT_NUMBER = int(os.getenv('PORT_NUMBER', 5000))
+
 # PostgreSQL connection settings
 DB_HOST = os.getenv('DB_HOST', 'localhost')
 DB_PORT = os.getenv('DB_PORT', '5432')
@@ -42,4 +45,4 @@ def test_db():
 
 # Run the Flask app
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, port=PORT_NUMBER)
