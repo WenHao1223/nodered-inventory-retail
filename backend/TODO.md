@@ -39,11 +39,11 @@ List all products for a specific brand.
 List all products for a specific category.
 
 5. PRODUCT STOCK (inventory management)
-- `GET /products/:product_id/colors/:color_id/sizes/:size_id/stock`
+- `GET /inventory/stock`
 Get stock, threshold, and status for a specific product/color/size.
-- `PUT /products/:product_id/colors/:color_id/sizes/:size_id/stock`
+- `PUT /inventory/stock`
 Update stock, threshold, or status for a specific product/color/size.
-- `PUT /products/:product_id/colors/:color_id/sizes/:size_id/stock/relative`
+- `PUT /inventory/relative`
 Update relatively stock information for a specific product color size
 
 6. INVENTORY & ANALYTICS
