@@ -320,6 +320,9 @@ def add_product():
 #     "price": 19.99,
 #     "description": "Detailed description of Product A"
 # }
+# {
+#    "brand": "Brand New",
+# }
 # Response format:
 # {
 #     "status": "success"
