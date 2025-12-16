@@ -3,12 +3,12 @@
 List all products with filtering (brand, category, price range, in-stock status).
 - `GET /products/:product_id`
 Get detailed info for a specific product.
-- `GET /products/search?brand=BrandA&name=ProductA`
-Search products by brand or name
+- `GET /products/search?brand=BrandA&model=ProductA`
+Search products by brand or model
 - `POST /products`
 Add a new product.
 - `PUT /products/:product_id`
-Update product details (name, price, description, etc.).
+Update product details (model, price, description, etc.).
 - `DELETE /products/:product_id`
 Remove a product.
 

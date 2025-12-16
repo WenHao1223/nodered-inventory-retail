@@ -2,7 +2,7 @@
     {
         "uuid": "1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6",
         "brand": "Nike",
-        "name": "Air Max Phenomena",
+        "model": "Air Max Phenomena",
         "category": "Women's Shoes",
         "price": 689.00,
         "color": [
@@ -117,7 +117,7 @@
     {
         "uuid": "7g8h9i0j-k1l2m3n4o5p6-1a2b3c4d-5e6f",
         "brand": "Nike",
-        "name": "P-6000",
+        "model": "P-6000",
         "category": "Unisex Shoes",
         "price": 389.00,
         "color": [
@@ -305,7 +305,7 @@
     {
         "uuid": "z9y8x7w6-v5u4t3s2-r1q0p9o8-n7m6l5k4",
         "brand": "Nike",
-        "name": "Air Max Phenomenas",
+        "model": "Air Max Phenomenas",
         "category": "Men's Shoes",
         "price": 499.00,
         "color": [
@@ -379,7 +379,7 @@
     {
         "uuid": "3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3",
         "brand": "New Balance",
-        "name": "1000 Series",
+        "model": "1000 Series",
         "category": "Unisex Shoes",
         "price": 399.00,
         "color": [
@@ -538,7 +538,7 @@
     {
         "uuid": "4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c",
         "brand": "New Balance",
-        "name": "1906R Series",
+        "model": "1906R Series",
         "category": "Men's Shoes",
         "price": 569.00,
         "color": [
@@ -660,7 +660,7 @@
     {
         "uuid": "5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u",
         "brand": "New Balance",
-        "name": "5740 Series",
+        "model": "5740 Series",
         "category": "Women's Shoes",
         "price": 569.00,
         "color": [
@@ -770,7 +770,7 @@
     {
         "uuid": "6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w",
         "brand": "Adidas",
-        "name": "Ultimashow 2.0 Shoes",
+        "model": "Ultimashow 2.0 Shoes",
         "category": "Men's Shoes",
         "price": 249.00,
         "color": [
@@ -940,7 +940,7 @@
     {
         "uuid": "7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x",
         "brand": "Adidas",
-        "name": "Superstar Shoes",
+        "model": "Superstar Shoes",
         "category": "Women's Shoes",
         "price": 499.00,
         "color": [
@@ -1092,7 +1092,7 @@
     {
         "uuid": "8j9k0l1m-2n3o4p5q-6r7s8t9u-0v1w2x3y",
         "brand": "Adidas",
-        "name": "Adidas Disney Samba Jane Shoes",
+        "model": "Adidas Disney Samba Jane Shoes",
         "category": "Kid's Shoes",
         "price": 249.00,
         "color": [

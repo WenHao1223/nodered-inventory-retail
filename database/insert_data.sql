@@ -47,7 +47,7 @@ ON CONFLICT (size_label) DO NOTHING;
 
 INSERT INTO PRODUCTS (
     brand,
-    name,
+    model,
     category,
     price,
     description
