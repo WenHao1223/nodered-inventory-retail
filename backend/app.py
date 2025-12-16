@@ -19,6 +19,11 @@ load_dotenv()
 # Server port
 PORT_NUMBER = int(os.getenv('PORT_NUMBER', 5000))
 
+# Main route
+@app.route('/', methods=['GET'])
+def index():
+    return jsonify({'message': 'Welcome to the Inventory Management API!'})
+
 # Test database connection
 @app.route('/test-db', methods=['GET'])
 def test_db():
