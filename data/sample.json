@@ -5,28 +5,14 @@
         "name": "Air Max Phenomena",
         "category": "Women's Shoes",
         "price": 689.00,
+        "color": [
+            "Burgundy Crush",
+            "Black"
+        ],
         "images": [
             {
-                "Burgundy Crush": [
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/0.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/1.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/2.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/3.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/4.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/5.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/6.avif",
-                    "images/Burgundy Crush/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/7.avif"
-                ],
-                "Black": [
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/0.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/1.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/2.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/3.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/4.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/5.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/6.avif",
-                    "images/Black/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/7.avif"
-                ]
+                "Burgundy Crush": "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/0.avif",
+                "Black": "images/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/0.avif"
             }
         ],
         "sizes": [
@@ -93,7 +79,38 @@
                 ]
             }
         ],
-        "description": "<p>The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night.</p><ul><li>Colour Shown: Burgundy Crush/Burgundy Ash/Black/Metallic Silver</li><li>Style: IM8814-600</li><li>Country/Region of Origin: China</li>",
-        "long-description": "<p>The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night.</p><h3>Benefits</h3><ul><li>Real and synthetic leather offer durability and structure.</li><li>Plush and comfortable, the Max Air cushioning has just the right amount of support.</li><li>Rubber outsole adds durability and grip.</li></ul><h3>Product Details</h3><ul><li>Colour Shown: Burgundy Crush/Burgundy Ash/Black/Metallic Silver</li><li>Style: IM8814-600</li><li>Country/Region of Origin: China</li></ul>"
+        "threshold": [
+            {
+                "Burgundy Crush": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1
+                ],
+                "Black": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night."
     }
 ]
