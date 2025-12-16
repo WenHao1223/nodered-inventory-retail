@@ -85,7 +85,7 @@ CREATE TABLE PRODUCT_STOCK (
     size_id INT NOT NULL,
     stock INT NOT NULL CHECK (stock >= 0),
     threshold INT NOT NULL CHECK (threshold >= 0),
-    status VARCHAR(30) NOT NULL CHECK (status IN ('In Stock', 'Low Stock', 'Out of Stock', 'Pending Stock')),
+    status VARCHAR(30) NOT NULL CHECK (status IN ('In Stock', 'Low Stock', 'Out of Stock')),
 
     PRIMARY KEY (product_id, color_id, size_id),
 
