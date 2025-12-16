@@ -504,7 +504,7 @@ def add_product_color(product_id):
         conn.commit()
         cur.close()
         conn.close()
-        
+
         colors_list = [
             {
                 'color_id': row[0],
@@ -577,10 +577,10 @@ def get_product_color_sizes(product_id, color_id):
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute('''
-            SELECT s.size_label, pcs.stock, pcs.threshold, pcs.status 
-            FROM product_color_sizes pcs
-            JOIN sizes s ON pcs.size_id = s.size_id
-            WHERE pcs.product_id = %s AND pcs.color_id = %s;
+            SELECT s.size_id, s.size_label, ps.stock, ps.threshold, ps.status 
+            FROM product_stock ps
+            JOIN sizes s ON ps.size_id = s.size_id
+            WHERE ps.product_id = %s AND ps.color_id = %s;
         ''', (product_id, color_id))
         sizes = cur.fetchall()
         cur.close()
@@ -588,10 +588,11 @@ def get_product_color_sizes(product_id, color_id):
 
         sizes_list = [
             {
-                'size_label': row[0],
-                'stock': row[1],
-                'threshold': row[2],
-                'status': row[3]
+                'size_id': row[0],
+                'size_label': row[1],
+                'stock': row[2],
+                'threshold': row[3],
+                'status': row[4]
             } for row in sizes
         ]
         return jsonify({'status': 'success', 'sizes': sizes_list}), 200
