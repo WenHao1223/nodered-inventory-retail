@@ -5,12 +5,13 @@ CREATE OR REPLACE FUNCTION update_product_stock_status()
 RETURNS TRIGGER AS $$
 BEGIN
     IF NEW.stock = 0 THEN
-        NEW.status = 'Out of Stock';
+        NEW.status := 'Out of Stock';
     ELSIF NEW.stock < NEW.threshold THEN
-        NEW.status = 'Pending Stock';
+        NEW.status := 'Pending Stock';
     ELSE
-        NEW.status = 'In Stock';
+        NEW.status := 'In Stock';
     END IF;
+
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
