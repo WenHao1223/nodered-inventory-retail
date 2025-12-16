@@ -3,7 +3,6 @@ Install Python packages with
 cd backend
 .venv\Scripts\activate
 pip install -r requirements.txt
-
 ```
 
 Create a .env File in Your Backend Directory
@@ -17,4 +16,9 @@ DB_PASS=db_pass
 
 # Server Port
 PORT_NUMBER=8000
+```
+
+Run the backend endpoint
+```
+python app.py
 ```
