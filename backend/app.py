@@ -1,9 +1,12 @@
 import os
 
 from flask import Flask, jsonify
-from flask_socketio import SocketIO, emit
+from flask_socketio import emit
 from dotenv import load_dotenv
 from db import get_db_connection
+
+# Import the socketio instance
+from extensions import socketio
 
 # Import blueprints
 from api.products import products_blueprint
@@ -11,7 +14,9 @@ from api.inventory import inventory_blueprint
 
 # Create Flask app
 app = Flask(__name__)
-socketio = SocketIO(app, cors_allowed_origins="*")
+
+# Initialize extensions
+socketio.init_app(app, cors_allowed_origins="*")
 
 app.register_blueprint(products_blueprint)
 app.register_blueprint(inventory_blueprint)
@@ -20,7 +25,7 @@ app.register_blueprint(inventory_blueprint)
 load_dotenv()
 
 # Server port
-PORT_NUMBER = int(os.getenv('PORT_NUMBER', 5000))
+PORT_NUMBER = int(os.getenv('PORT_NUMBER', 8000))
 
 # Main route
 @app.route('/', methods=['GET'])

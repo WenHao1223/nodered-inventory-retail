@@ -2,35 +2,50 @@
 <html>
 
 <head>
-    <title>Socket Test</title>
+    <title>Inventory WebSocket Test</title>
+    <style>
+        body { font-family: sans-serif; }
+        #log { list-style-type: none; padding: 0; margin-top: 10px; border: 1px solid #ccc; max-height: 400px; overflow-y: auto; }
+        #log li { border-bottom: 1px solid #eee; padding: 8px; }
+        #log li:first-child { background-color: #f0f8ff; }
+        .json { font-family: monospace; white-space: pre; background-color: #f5f5f5; padding: 5px; border-radius: 3px; }
+    </style>
 </head>
 
 <body>
-    <h2>WebSocket Test</h2>
-    <button onclick="send()">Send Message</button>
+    <h2>Inventory WebSocket Test</h2>
+    <p>This page listens for <code>stock_update</code> events from the server.</p>
+    
+    <strong>Log:</strong>
     <ul id="log"></ul>
 
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script>
+        // Connect to the backend Socket.IO server on the correct port
         const socket = io("http://localhost:8000");
-
-        socket.on("connect", () => {
-            log("✅ Connected to server");
-        });
-
-        socket.on("message", (msg) => {
-            log("📩 Received: " + msg);
-        });
-
-        function send() {
-            socket.emit("message", "Hello from browser!");
-        }
+        const logElement = document.getElementById("log");
 
         function log(text) {
             const li = document.createElement("li");
-            li.textContent = text;
-            document.getElementById("log").appendChild(li);
+            li.innerHTML = text;
+            logElement.prepend(li); // Show newest messages first
         }
+
+        socket.on("connect", () => {
+            log("✅ <strong>Connected</strong> to server");
+        });
+
+        socket.on("disconnect", () => {
+            log("❌ <strong>Disconnected</strong> from server");
+        });
+
+        // Listen for the custom 'stock_update' event from the server
+        socket.on("stock_update", (data) => {
+            console.log("Received stock_update:", data);
+            const jsonData = JSON.stringify(data, null, 2);
+            log(`📩 <strong>Received 'stock_update'</strong>:<div class="json">${jsonData}</div>`);
+        });
+
     </script>
 </body>
 

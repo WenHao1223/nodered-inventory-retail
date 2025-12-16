@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
 from db import get_db_connection
+from extensions import socketio
 
 inventory_blueprint = Blueprint('inventory', __name__)
 
@@ -18,7 +19,7 @@ inventory_blueprint = Blueprint('inventory', __name__)
 #     "stock_info": {
 #         "quantity": 50,
 #         "threshold": 10,
-#         "status": "in_stock"
+#         "status": "In Stock"
 #     }
 # }
 @inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock', methods=['GET'])
@@ -59,6 +60,20 @@ def get_product_stock(product_id, color_id, size_id):
 # {
 #     "status": "success"
 # }
+# WebSocket Event Emitted:
+# {
+#    "event": "stock_update",
+#    "data": {
+#       "product_id":
+#       "color_id": 1,
+#       "size_id": 1,
+#       "stock_info": {
+#          "quantity":
+#          "threshold": 10,
+#          "status": "In Stock"
+#       }
+#    }
+# }
 @inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock', methods=['PUT'])
 def update_product_stock(product_id, color_id, size_id):
     try:
@@ -78,8 +93,30 @@ def update_product_stock(product_id, color_id, size_id):
         ''', (quantity, product_id, color_id, size_id))
 
         conn.commit()
+
+        # Fetch the updated stock info to broadcast
+        cur.execute('''
+            SELECT quantity, threshold, status
+            FROM product_stock
+            WHERE product_id = %s AND color_id = %s AND size_id = %s;
+        ''', (product_id, color_id, size_id))
+        stock_info = cur.fetchone()
+        
         cur.close()
         conn.close()
+
+        # Emit a WebSocket event with the updated stock information
+        if stock_info:
+            socketio.emit('stock_update', {
+                'product_id': product_id,
+                'color_id': color_id,
+                'size_id': size_id,
+                'stock_info': {
+                    'quantity': stock_info[0],
+                    'threshold': stock_info[1],
+                    'status': stock_info[2]
+                }
+            })
 
         return jsonify({'status': 'success'}), 200
     except Exception as e:
@@ -94,6 +131,20 @@ def update_product_stock(product_id, color_id, size_id):
 # Response format:
 # {
 #     "status": "success"
+# }
+# WebSocket Event Emitted:
+# {
+#    "event": "stock_update",
+#    "data": {
+#       "product_id": 1,
+#       "color_id": 1,
+#       "size_id": 1,
+#       "stock_info": {
+#          "quantity": 45,
+#          "threshold": 10,
+#          "status": "In Stock"
+#       }
+#    }
 # }
 @inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock/relative', methods=['PUT'])
 def update_product_stock_relative(product_id, color_id, size_id):
@@ -114,8 +165,30 @@ def update_product_stock_relative(product_id, color_id, size_id):
         ''', (adjustment, product_id, color_id, size_id))
 
         conn.commit()
+
+        # Fetch the updated stock info to broadcast
+        cur.execute('''
+            SELECT quantity, threshold, status
+            FROM product_stock
+            WHERE product_id = %s AND color_id = %s AND size_id = %s;
+        ''', (product_id, color_id, size_id))
+        stock_info = cur.fetchone()
+
         cur.close()
         conn.close()
+        
+        # Emit a WebSocket event with the updated stock information
+        if stock_info:
+            socketio.emit('stock_update', {
+                'product_id': product_id,
+                'color_id': color_id,
+                'size_id': size_id,
+                'stock_info': {
+                    'quantity': stock_info[0],
+                    'threshold': stock_info[1],
+                    'status': stock_info[2]
+                }
+            })
 
         return jsonify({'status': 'success'}), 200
     except Exception as e:
