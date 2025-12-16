@@ -419,6 +419,7 @@ def delete_product(product_id):
 #     "status": "success",
 #     "colors": [
 #         {
+#             "color_id": 1,
 #             "color_name": "Red",
 #             "image_path": "/images/product_a_red.jpg"
 #         },
@@ -469,7 +470,15 @@ def get_product_colors(product_id):
 # }
 # Response format:
 # {
-#     "status": "success"
+#     "status": "success",
+#     "colors": [
+#         {
+#             "color_id": 1,
+#             "color_name": "Red",
+#             "image_path": "/images/product_a_red.jpg"
+#         },
+#         ...
+#     ]
 # }
 @products_blueprint.route('/products/<int:product_id>/colors', methods=['POST'])
 def add_product_color(product_id):
@@ -563,6 +572,7 @@ def delete_product_color(product_id, color_id):
 #     "status": "success",
 #     "sizes": [
 #         {
+#             "size_id": 1,
 #             "size_label": "UK 3.5",
 #             "stock": 50,
 #             "threshold": 5,
@@ -603,43 +613,82 @@ def get_product_color_sizes(product_id, color_id):
 # Add a new size with stock information to a specific product color
 # Request format:
 # {
-#     "size_label": "UK 3.5",
-#     "stock": 50,
-#     "threshold": 5,
-#     "status": "In Stock"
+#     "sizes": [
+#         {
+#             "size_label": "UK 3.5",
+#             "stock": 50,
+#             "threshold": 5
+#         },
+#         ...
+#     ]
 # }
 # Response format:
 # {
 #     "status": "success"
+#     "sizes": [
+#         {
+#             "size_id": 1,
+#             "size_label": "UK 3.5",
+#             "stock": 50,
+#             "threshold": 5,
+#             "status": "In Stock"
+#         },
+#         ...
+#     ]
 # }
 @products_blueprint.route('/products/<int:product_id>/colors/<int:color_id>/sizes', methods=['POST'])
 def add_product_color_size(product_id, color_id):
     try:
         data = request.get_json()
-        size_label = data.get('size_label')
-        stock = data.get('stock', 0)
-        threshold = data.get('threshold')
+        sizes = data.get('sizes', [])
 
-        if not all([size_label, threshold is not None]):
-            return jsonify({'status': 'error', 'message': 'Missing required fields'}), 400
-        status = 'In Stock' if stock > threshold else 'Out of Stock' if stock == 0 else 'Low Stock'
+        if not sizes:
+            return jsonify({'status': 'error', 'message': 'No sizes provided'}), 400
+
         conn = get_db_connection()
         cur = conn.cursor()
-        cur.execute('SELECT size_id FROM sizes WHERE size_label ILIKE %s;', (size_label,))
-        size_row = cur.fetchone()
-        if size_row:
-            size_id = size_row[0]
-        else:
-            cur.execute('INSERT INTO sizes (size_label) VALUES (%s) RETURNING size_id;', (size_label,))
-            size_id = cur.fetchone()[0]
-        cur.execute('''
-            INSERT INTO product_color_sizes (product_id, color_id, size_id, stock, threshold, status) 
-            VALUES (%s, %s, %s, %s, %s, %s);
-        ''', (product_id, color_id, size_id, stock, threshold, status))
+
+        for size in sizes:
+            size_label = size['size_label']
+            stock = size.get('stock', 0)
+            threshold = size['threshold']
+            status = 'In Stock' if stock > threshold else 'Out of Stock' if stock == 0 else 'Low Stock'
+
+            cur.execute('SELECT size_id FROM sizes WHERE size_label ILIKE %s;', (size_label,))
+            size_row = cur.fetchone()
+            if size_row:
+                size_id = size_row[0]
+            else:
+                cur.execute('INSERT INTO sizes (size_label) VALUES (%s) RETURNING size_id;', (size_label,))
+                size_id = cur.fetchone()[0]
+            
+            # Insert into PRODUCT_COLOR_SIZES
+            cur.execute('''
+                INSERT INTO product_color_sizes (product_id, color_id, size_id) 
+                VALUES (%s, %s, %s);
+            ''', (product_id, color_id, size_id))
+
+            # Insert into PRODUCT_STOCK
+            cur.execute('''
+                INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold, status) 
+                VALUES (%s, %s, %s, %s, %s, %s);
+            ''', (product_id, color_id, size_id, stock, threshold, status))
+
         conn.commit()
         cur.close()
         conn.close()
-        return jsonify({'status': 'success'}), 201
+
+        sizes_list = [
+            {
+                'size_id': row[0],
+                'size_label': row[1],
+                'stock': row[2],
+                'threshold': row[3],
+                'status': row[4]
+            } for row in sizes
+        ]
+
+        return jsonify({'status': 'success', 'sizes': sizes_list}), 201
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
