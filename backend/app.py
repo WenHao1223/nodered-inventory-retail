@@ -1,6 +1,7 @@
 import os
 
-from flask import Flask, request, jsonify
+from flask import Flask, jsonify
+from flask_socketio import SocketIO, emit
 from dotenv import load_dotenv
 from db import get_db_connection
 
@@ -10,6 +11,8 @@ from api.inventory import inventory_blueprint
 
 # Create Flask app
 app = Flask(__name__)
+socketio = SocketIO(app, cors_allowed_origins="*")
+
 app.register_blueprint(products_blueprint)
 app.register_blueprint(inventory_blueprint)
 
@@ -38,6 +41,23 @@ def test_db():
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
+@socketio.on('connect')
+def handle_connect():
+    print('Client connected')
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    print('Client disconnected')
+
+@socketio.on('message')
+def handle_message(message):
+    print('Received message:', message)
+    # Broadcast the message back to all clients
+    emit('message', 'Hi from backend', broadcast=True)
+
+# ------------------------------------------------------------------
+
 # Run the Flask app
 if __name__ == '__main__':
-    app.run(debug=True, port=PORT_NUMBER)
+    # app.run(debug=True, port=PORT_NUMBER)
+    socketio.run(app, host='0.0.0.0', port=PORT_NUMBER)
