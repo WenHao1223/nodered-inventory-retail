@@ -14,7 +14,6 @@ BEGIN
 
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
 
 -- Trigger for INSERT
 CREATE TRIGGER product_stock_status_before_insert
