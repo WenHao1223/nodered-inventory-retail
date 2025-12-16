@@ -266,7 +266,11 @@ def add_product():
             if color_row:
                 color_id = color_row[0]
             else:
-                cur.execute('INSERT INTO colors (color_name) VALUES (%s) RETURNING color_id;', (color_name,))
+                cur.execute('''
+                    INSERT INTO colors (color_name)
+                    VALUES (%s)
+                    RETURNING color_id;
+                ''', (color_name,))
                 color_id = cur.fetchone()[0]
 
             # Insert into PRODUCT_COLORS
@@ -286,7 +290,11 @@ def add_product():
                 if size_row:
                     size_id = size_row[0]
                 else:
-                    cur.execute('INSERT INTO sizes (size_label) VALUES (%s) RETURNING size_id;', (size_label,))
+                    cur.execute('''
+                        INSERT INTO sizes (size_label)
+                        VALUES (%s)
+                        RETURNING size_id;''', (size_label,)
+                    )
                     size_id = cur.fetchone()[0]
                 
                 # Insert into PRODUCT_COLOR_SIZES
@@ -491,6 +499,7 @@ def add_product_color(product_id):
 
         conn = get_db_connection()
         cur = conn.cursor()
+        color_id = None
 
         for color in colors:
             color_name = color['color_name']
@@ -501,7 +510,11 @@ def add_product_color(product_id):
             if color_row:
                 color_id = color_row[0]
             else:
-                cur.execute('INSERT INTO colors (color_name) VALUES (%s) RETURNING color_id;', (color_name,))
+                cur.execute('''
+                    INSERT INTO colors (color_name)
+                    VALUES (%s)
+                    RETURNING color_id;
+                ''', (color_name,))
                 color_id = cur.fetchone()[0]
 
             # Insert into PRODUCT_COLORS
@@ -514,18 +527,14 @@ def add_product_color(product_id):
         cur.close()
         conn.close()
 
-        colors_list = [
+        color_list = [
             {
-                'color_id': row[0],
-                'color_name': row[1],
-                'image_path': row[2]
-            } if row[2] else {
-                'color_id': row[0],
-                'color_name': row[1],
-                'image_path': row[2]
+                'color_id': color_id,
+                'color_name': row['color_name'],
+                'image_path': row['image_path']
             } for row in colors
         ]
-        return jsonify({'status': 'success', 'colors': colors_list})
+        return jsonify({'status': 'success', 'colors': color_list})
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
@@ -647,6 +656,8 @@ def add_product_color_size(product_id, color_id):
 
         conn = get_db_connection()
         cur = conn.cursor()
+        size_id = None
+        status = None
 
         for size in sizes:
             size_label = size['size_label']
@@ -659,7 +670,11 @@ def add_product_color_size(product_id, color_id):
             if size_row:
                 size_id = size_row[0]
             else:
-                cur.execute('INSERT INTO sizes (size_label) VALUES (%s) RETURNING size_id;', (size_label,))
+                cur.execute('''
+                    INSERT INTO sizes (size_label)
+                    VALUES (%s)
+                    RETURNING size_id;
+                ''', (size_label,))
                 size_id = cur.fetchone()[0]
             
             # Insert into PRODUCT_COLOR_SIZES
@@ -680,14 +695,13 @@ def add_product_color_size(product_id, color_id):
 
         sizes_list = [
             {
-                'size_id': row[0],
-                'size_label': row[1],
-                'stock': row[2],
-                'threshold': row[3],
-                'status': row[4]
+                'size_id': size_id,
+                'size_label': row['size_label'],
+                'stock': row['stock'],
+                'threshold': row['threshold'],
+                'status': status
             } for row in sizes
         ]
-
         return jsonify({'status': 'success', 'sizes': sizes_list}), 201
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
@@ -783,11 +797,11 @@ def get_product_brands():
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# GET /products/brands/:brand/products
+# GET /products/brands/:brand
 # Get all products for a specific brand
 # Returns a list of products for the specified brand
 # Requests format:
-# /products/brands/BrandA/products
+# /products/brands/BrandA
 # Response format:
 # {
 #     "status": "success",
@@ -802,7 +816,7 @@ def get_product_brands():
 #         ...
 #     ]
 # }
-@products_blueprint.route('/products/brands/<string:brand>/products', methods=['GET'])
+@products_blueprint.route('/products/brands/<string:brand>', methods=['GET'])
 def get_products_by_brand(brand):
     try:
         conn = get_db_connection()
@@ -829,11 +843,11 @@ def get_products_by_brand(brand):
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# GET /products/categories/:category/products
+# GET /products/categories/:category
 # Get all products for a specific category
 # Returns a list of products for the specified category
 # Requests format:
-# /products/categories/CategoryA/products
+# /products/categories/CategoryA
 # Response format:
 # {
 #     "status": "success",
@@ -848,7 +862,7 @@ def get_products_by_brand(brand):
 #         ...
 #     ]
 # }
-@products_blueprint.route('/products/categories/<string:category>/products', methods=['GET'])
+@products_blueprint.route('/products/categories/<string:category>', methods=['GET'])
 def get_products_by_category(category):
     try:
         conn = get_db_connection()

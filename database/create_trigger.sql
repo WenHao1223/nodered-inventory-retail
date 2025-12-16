@@ -4,12 +4,15 @@
 CREATE OR REPLACE FUNCTION update_product_stock_status()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.stock = 0 THEN
-        NEW.status := 'Out of Stock';
-    ELSIF NEW.stock < NEW.threshold THEN
-        NEW.status := 'Pending Stock';
-    ELSE
-        NEW.status := 'In Stock';
+    -- Only update the status if it's a new record
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.stock = 0 THEN
+            NEW.status := 'Out of Stock';
+        ELSIF NEW.stock < NEW.threshold THEN
+            NEW.status := 'Low Stock';
+        ELSE
+            NEW.status := 'In Stock';
+        END IF;
     END IF;
 
     RETURN NEW;
