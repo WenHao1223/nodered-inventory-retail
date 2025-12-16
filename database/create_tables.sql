@@ -1,14 +1,14 @@
 -- -----------------------------------------------------------
 -- 0 - Create Tables for Product Inventory System
 -- -----------------------------------------------------------
-
-DROP TABLE IF EXISTS PRODUCT_STOCK;
-DROP TABLE IF EXISTS PRODUCT_COLOR_SIZES;
-DROP TABLE IF EXISTS PRODUCT_COLORS;
-DROP TABLE IF EXISTS PRODUCTS;
-DROP TABLE IF EXISTS SIZES;
-DROP TABLE IF EXISTS COLORS;
-
+DROP TABLE IF EXISTS
+    PRODUCT_STOCK,
+    PRODUCT_COLOR_SIZES,
+    PRODUCT_COLORS,
+    PRODUCTS,
+    SIZES,
+    COLORS
+CASCADE;
 
 -- -----------------------------------------------------------
 -- 1. Base Tables (Must be created first)
