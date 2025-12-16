@@ -271,8 +271,7 @@ def add_product():
             # Insert into PRODUCT_COLORS
             cur.execute('''
                 INSERT INTO product_colors (product_id, color_id, image_path) 
-                VALUES (%s, %s, %s) 
-                RETURNING product_color_id;
+                VALUES (%s, %s, %s);
             ''', (new_product_id, color_id, image_path))
 
             for size in sizes:
@@ -291,15 +290,15 @@ def add_product():
                 
                 # Insert into PRODUCT_COLOR_SIZES
                 cur.execute('''
-                    INSERT INTO product_color_sizes (product_id, color_id, size_id, stock, threshold, status) 
-                    VALUES (%s, %s, %s, %s, %s, %s);
-                ''', (new_product_id, color_id, size_id, stock, threshold, status))
+                    INSERT INTO product_color_sizes (product_id, color_id, size_id) 
+                    VALUES (%s, %s, %s);
+                ''', (new_product_id, color_id, size_id))
 
                 # Insert into PRODUCT_STOCK
                 cur.execute('''
-                    INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold) 
-                    VALUES (%s, %s, %s, %s, %s);
-                ''', (new_product_id, color_id, size_id, stock, threshold))
+                    INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold, status) 
+                    VALUES (%s, %s, %s, %s, %s, %s);
+                ''', (new_product_id, color_id, size_id, stock, threshold, status))
 
         conn.commit()
         cur.close()
