@@ -218,7 +218,7 @@ def update_product_stock_relative():
 
 # GET /inventory/low-stock
 # Get all products with stock below threshold
-# Returns product ID, brand, name, category, and price
+# Returns product ID, brand, name, category, price, color_id, color_name, size_id, size_name
 # Requests format:
 # /inventory/low-stock
 # Response format:
@@ -230,7 +230,23 @@ def update_product_stock_relative():
 #             "brand": "BrandA",
 #             "name": "ProductA",
 #             "category": "CategoryA",
-#             "price": 19.99
+#             "price": 19.99,
+#             "colors": [
+#                 {
+#                     "color_id": 1,
+#                     "color_name": "Red",
+#                     "sizes": [
+#                         {
+#                             "size_id": 1,
+#                             "size_name": "M",
+#                             "stock": 5,
+#                             "threshold": 10
+#                         },
+#                         ...
+#                     ]
+#                 },
+#                 ...
+#             ]
 #         },
 #         ...
 #     ]
@@ -242,29 +258,54 @@ def get_low_stock_products():
         cur = conn.cursor()
 
         cur.execute('''
-            SELECT DISTINCT p.product_id, p.brand, p.name, p.category, p.price
+            SELECT p.product_id, p.brand, p.name, p.category, p.price,
+                   ps.color_id, c.color_name AS color_name,
+                   ps.size_id, s.size_label AS size_label,
+                   ps.stock, ps.threshold
             FROM products p
             JOIN product_stock ps ON p.product_id = ps.product_id
+            JOIN colors c ON ps.color_id = c.color_id
+            JOIN sizes s ON ps.size_id = s.size_id
             WHERE ps.stock < ps.threshold;
         ''')
 
-        low_stock_products = cur.fetchall()
+        rows = cur.fetchall()
         cur.close()
         conn.close()
 
-        products_list = []
-        for product in low_stock_products:
-            products_list.append({
-                'product_id': product[0],
-                'brand': product[1],
-                'name': product[2],
-                'category': product[3],
-                'price': float(product[4])
+        low_stock_products = {}
+        for row in rows:
+            product_id = row[0]
+            if product_id not in low_stock_products:
+                low_stock_products[product_id] = {
+                    'product_id': product_id,
+                    'brand': row[1],
+                    'name': row[2],
+                    'category': row[3],
+                    'price': row[4],
+                    'colors': {}
+                }
+            color_id = row[5]
+            if color_id not in low_stock_products[product_id]['colors']:
+                low_stock_products[product_id]['colors'][color_id] = {
+                    'color_id': color_id,
+                    'color_name': row[6],
+                    'sizes': []
+                }
+            low_stock_products[product_id]['colors'][color_id]['sizes'].append({
+                'size_id': row[7],
+                'size_name': row[8],
+                'stock': row[9],
+                'threshold': row[10]
             })
+
+        # Convert colors dict to list
+        for product in low_stock_products.values():
+            product['colors'] = list(product['colors'].values())
 
         return jsonify({
             'status': 'success',
-            'low_stock_products': products_list
+            'low_stock_products': list(low_stock_products.values())
         }), 200
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
