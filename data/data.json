@@ -1,0 +1,1156 @@
+[
+    {
+        "uuid": "1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6",
+        "brand": "Nike",
+        "name": "Air Max Phenomena",
+        "category": "Women's Shoes",
+        "price": 689.00,
+        "color": [
+            "Burgundy Crush",
+            "Black"
+        ],
+        "images": [
+            {
+                "Burgundy Crush": "images/nike/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Burgundy Crush/0.avif",
+                "Black": "images/nike/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6/Black/0.avif"
+            }
+        ],
+        "sizes": [
+            {
+                "Burgundy Crush": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ],
+                "Black": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5"
+                ]
+            }
+        ],
+        "in-stock": [
+            {
+                "Burgundy Crush": [
+                    0,
+                    0,
+                    8,
+                    12,
+                    5,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Black": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    15,
+                    25,
+                    10,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold": [
+            {
+                "Burgundy Crush": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1
+                ],
+                "Black": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "The Air Max Phenomena reimagines the Air Max SNDR as a sleek loafer. Premium materials combined with Max Air cushioning makes it comfortable enough to wear all day and stylish enough to wear all night."
+    },
+    {
+        "uuid": "7g8h9i0j-k1l2m3n4o5p6-1a2b3c4d-5e6f",
+        "brand": "Nike",
+        "name": "P-6000",
+        "category": "Unisex Shoes",
+        "price": 389.00,
+        "color": [
+            "Black/Black",
+            "Pure Platinum/Black/White",
+            "White/Metallic Silver/Spring Green/Black"
+        ],
+        "images": [
+            {
+                "Black": 
+                    "images/nike/7g8h9i0j-k1l2m3n4o5p6-1a2b3c4d-5e6f/Black/0.avif",
+                "Pure Platinum": 
+                    "images/nike/7g8h9i0j-k1l2m3n4o5p6-1a2b3c4d-5e6f/Pure Platinum/0.avif",
+                "White":
+                    "images/nike/7g8h9i0j-k1l2m3n4o5p6-1a2b3c4d-5e6f/White/0.avif"
+            }
+        ],
+        "sizes": [
+            {
+                "Black": [
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10"
+                ],
+                "Pure Platinum": [
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10"
+                ],
+                "White": [
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10"
+                ]
+            }
+        ],
+        "in-stock": [
+            {
+                "Black": [
+                    5,
+                    10,
+                    15,
+                    0,
+                    0,
+                    20,
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Pure Platinum": [
+                    0,
+                    0,
+                    10,
+                    15,
+                    20,
+                    0,
+                    0,
+                    25,
+                    30,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "White": [
+                    0,
+                    5,
+                    10,
+                    0,
+                    15,
+                    20,
+                    0,
+                    25,
+                    30,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Black": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Pure Platinum": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "White": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "The Nike P-6000 draws on the 2006 Nike Air Pegasus, bringing you a mash-up of iconic style that's breathable, comfortable and evocative of that early-2000s vibe."
+    },
+    {
+        "uuid": "z9y8x7w6-v5u4t3s2-r1q0p9o8-n7m6l5k4",
+        "brand": "Nike",
+        "name": "Air Max Phenomena",
+        "category": "Men's Shoes",
+        "price": 499.00,
+        "color": [
+            "Black/Sail/Baroque"
+        ],
+        "images":[
+            {
+                "Black": 
+                    "images/nike/z9y8x7w6-v5u4t3s2-r1q0p9o8-n7m6l5k4/Black/0.avif"
+            }
+        ],
+        "sizes":[
+            {
+                "Black": [
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Black": [
+                    0,
+                    0,
+                    5,
+                    10,
+                    15,
+                    0,
+                    0,
+                    20,
+                    25,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Black": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "Inspired by the original low-profile tennis shoes, this Nike Killshot 2 upgrade uses glossy synthetic leather and detachable fold-over tongue flaps to create a fresh take on an old-school look. And it wouldn't be a tennis shoe without the rubber sole's reliable traction."
+    },
+    {
+        "uuid": "3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3",
+        "brand": "New Balance",
+        "name": "1000 Series",
+        "category": "Unisex Shoes",
+        "price": 399.00,
+        "color": [
+            "Sea Salt",
+            "Incense with Black"
+        ],
+        "images":[
+            {
+                "Sea Salt":
+                    "images/newbalance/3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3/Sea Salt/0.webp",
+
+                "Incense with Black":
+                    "images/newbalance/3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3/Incense with Black/0.webp"
+            }
+        ],
+        "sizes":[
+            {
+                "Sea Salt": [
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ],
+                "Incense with Black": [
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Sea Salt": [
+                    0,
+                    5,
+                    10,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    25,
+                    30,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Incense with Black": [
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    25,
+                    30,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Sea Salt": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Incense with Black": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "The reissued 1000 brings a turn of the millennium classic out of the archives. Originally released in 1999, the 1000 embodied the era’s bold, futuristic styling with a streamlined, yet intricately detailed design. The standard mesh upper and suede overlay design is inverted, with mesh underlays, emerging from the more prominent overlay panels, for a refined, tech-inspired look. A segmented sole unit features ABZORB cushioning at the heel and forefoot, with a Stability Web midfoot shank."
+    },
+    {
+        "uuid": "4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c",
+        "brand": "New Balance",
+        "name": "1906R Series",
+        "category": "Men's Shoes",
+        "price": 569.00,
+        "color": [
+            "Castlerock with Natural Indigo",
+            "Metallic Silver with Gold Metallic"
+        ],
+        "images":[
+            {
+                "Castlerock with Natural Indigo":
+                    "images/newbalance/4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c/Castlerock with Natural Indigo/0.webp",
+                "Metallic Silver with Gold Metallic":
+                    "images/newbalance/4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c/Metallic Silver with Gold Metallic/0.webp"
+            }
+        ],
+        "sizes":[
+            {
+                "Castlerock with Natural Indigo": [
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ],
+                "Metallic Silver with Gold Metallic": [
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Castlerock with Natural Indigo": [
+                    0,
+                    0,
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Metallic Silver with Gold Metallic": [
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Castlerock with Natural Indigo": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1,
+                    1,
+                    1
+                ],
+                "Metallic Silver with Gold Metallic": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "The 1906R, like its cousins the 2002R and the 860v2, is led by a sole unit featuring a combination of flexible ACTEVA LITE cushioning, shock absorbing N-ergy, and segmented ABZORB SBS pods at the heel. This hi-tech approach is also reflected in the 1906R’s upper design, which features open-holed mesh and a series of curvilinear synthetic overlays. This distinctive take on the era’s design conventions offers a refined execution of high-performance heritage."
+    },
+    {
+        "uuid": "5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u",
+        "brand": "New Balance",
+        "name": "5740 Series",
+        "category": "Women's Shoes",
+        "price": 569.00,
+        "color": [
+            "Ice Blue with Light Chrome Blue and Angora",
+            "White with Light Gold Metallic and Sea Salt"
+        ],
+        "images":[
+            {
+                "Ice Blue with Light Chrome Blue and Angora":
+                    "images/newbalance/5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u/Ice Blue with Light Chrome Blue and Angora/0.webp",
+                "White with Light Gold Metallic and Sea Salt":
+                    "images/newbalance/5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u/White with Light Gold Metallic and Sea Salt/0.webp"
+            }
+        ],
+        "sizes":[
+            {
+                "Ice Blue with Light Chrome Blue and Angora": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ],
+                "White with Light Gold Metallic and Sea Salt": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Ice Blue with Light Chrome Blue and Angora": [
+                    0,
+                    0,
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0
+                ],
+                "White with Light Gold Metallic and Sea Salt": [
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Ice Blue with Light Chrome Blue and Angora": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1
+                ],
+                "White with Light Gold Metallic and Sea Salt": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "If we only made one running shoe, it would be the Fresh Foam X 1080. The unique combination of reliable comfort and high performance offers versatility that spans from every day to race day. The Fresh Foam X midsole cushioning is built for smooth transitions from landing to push-off, while a soft, premium upper provides support and breathability. Updates to the v14 include a new, triple jacquard mesh upper with increased breathability in key areas, an updated outsole for a propulsive feeling, and additional rubber in high wear areas for added durability."
+    },
+    {
+        "uuid": "6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w",
+        "brand": "Adidas",
+        "name": "Ultimashow 2.0 Shoes",
+        "category": "Men's Shoes",
+        "price": 249.00,
+        "color": [
+            "Core Black / Carbon / Core Black",
+            "Cloud White / Core Black / Cloud White",
+            "Grey Three / Grey Four / Better Scarlet"
+        ],
+        "images":[
+            {
+                "Core Black":
+                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Core Black/0.avif",
+                "Cloud White": 
+                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Cloud White/0.avif",
+                "Grey Three": 
+                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Grey Three/0.avif"
+            }
+        ],
+        "sizes":[
+            {
+                "Core Black": [
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ],
+                "Cloud White": [
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ],
+                "Grey Three": [
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5",
+                    "UK 8",
+                    "UK 8.5",
+                    "UK 9",
+                    "UK 9.5",
+                    "UK 10",
+                    "UK 10.5",
+                    "UK 11",
+                    "UK 11.5",
+                    "UK 12"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Core Black": [
+                    5,
+                    10,
+                    15,
+                    0,
+                    0,
+                    20,
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Cloud White": [
+                    0,
+                    0,
+                    10,
+                    15,
+                    20,
+                    0,
+                    0,
+                    25,
+                    30,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Grey Three": [
+                    0,
+                    5,
+                    10,
+                    0,
+                    15,
+                    20,
+                    0,
+                    25,
+                    30,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Core Black": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1,
+                    1,
+                    1
+                ],
+                "Cloud White": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Grey Three": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "description": "Built for pillow-soft comfort, the adidas Ultimashow 2.0 shoes take your weekend style from running errands to rooftop sunsets. A Cloudfoam midsole delivers lightweight cushioning as you dash between brunch dates and shopping sprees. Iconic TPU details and a mesh upper add street-ready style while keeping your feet cool. This product features at least 20% recycled materials. By reusing materials that have already been created, we help to reduce waste and our reliance on finite resources and reduce the footprint of the products we make."
+    },
+    {
+        "uuid": "7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x",
+        "brand": "Adidas",
+        "name": "Superstar Shoes",
+        "category": "Women's Shoes",
+        "price": 499.00,
+        "color": [
+            "Semi Lucid Blue / Cloud White / Off White",
+            "Dark Green / Cloud White / Off White",
+            "Grey Three / Cloud White / Off White"
+        ],
+        "images":[
+            {
+                "Semi Lucid Blue": 
+                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Semi Lucid Blue/0.avif",
+                "Dark Green":
+                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Dark Green/0.avif",
+                "Grey Three":
+                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Grey Three/0.avif"
+            }
+        ],
+        "sizes":[
+            {
+                "Semi Lucid Blue": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ],
+                "Dark Green": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ],
+                "Grey Three": [
+                    "UK 2.5",
+                    "UK 3",
+                    "UK 3.5",
+                    "UK 4",
+                    "UK 4.5",
+                    "UK 5",
+                    "UK 5.5",
+                    "UK 6",
+                    "UK 6.5",
+                    "UK 7",
+                    "UK 7.5"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Semi Lucid Blue": [
+                    0,
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Dark Green": [
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "Grey Three": [
+                    0,
+                    0,
+                    5,
+                    10,
+                    0,
+                    0,
+                    15,
+                    20,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Semi Lucid Blue": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1
+                ],
+                "Dark Green": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    3,
+                    2,
+                    2,
+                    1,
+                    1
+                ],
+                "Grey Three": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4,
+                    1
+                ]
+            }
+        ],
+        "description": "Although they made their debut on the hardwood, the adidas Campus shoes were quickly adopted just about everywhere else. With this pair, we move the iconic silhouette in another direction and add modern materials, colours and proportions. They're done with a premium leather upper lined with soft textile terry fabric, with all of it riding on an off-white midsole — a clear connect to the Campus legacy."
+    },
+    {
+        "uuid": "8j9k0l1m-2n3o4p5q-6r7s8t9u-0v1w2x3y",
+        "brand": "Adidas",
+        "name": "Adidas Disney Samba Jane Shoes",
+        "category": "Kid's Shoes",
+        "price": 9.00,
+        "color": [
+            "Crystal Sky / Cloud White / Gum"
+        ],
+        "images":[
+            {
+                "Crystal Sky": 
+                    "images/adidas/8j9k0l1m-2n3o4p5q-6r7s8t9u-0v1w2x3y/Crystal Sky/0.avif"
+            }
+        ],
+        "sizes":[
+            {
+                "Crystal Sky": [
+                    "UK 7C",
+                    "UK 8C",
+                    "UK 9C",
+                    "UK 10C",
+                    "UK 11C",
+                    "UK 12C",
+                    "UK 13C",
+                    "UK 1",
+                    "UK 2",
+                    "UK 3"
+                ]
+            }
+        ],
+        "in-stock":[
+            {
+                "Crystal Sky": [
+                    5,
+                    10,
+                    15,
+                    0,
+                    0,
+                    20,
+                    25,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "threshold":[
+            {
+                "Crystal Sky": [
+                    3,
+                    5,
+                    5,
+                    6,
+                    4,
+                    7,
+                    2,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        ],
+        "description": "Let your little one step into a world of fun with the adidas Disney Samba Jane shoes. Inspired by the classic Samba silhouette, these shoes feature playful Disney-themed details that add a touch of magic to every step. The soft textile upper ensures comfort, while the durable rubber outsole provides traction for all their adventures. Perfect for everyday wear, these shoes are sure to bring smiles and style to your kid's wardrobe."
+    }
+]
