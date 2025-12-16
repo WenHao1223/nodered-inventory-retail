@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
 from db import get_db_connection
+from psycopg2 import errors
 
 products_blueprint = Blueprint('products', __name__)
 
@@ -107,9 +108,13 @@ def get_product_details(product_id):
 # Expects query parameters 'brand' and/or 'name'
 # Returns matching products with basic details
 # Requests format:
+# /products/search?brand=BrandA&name=ProductA&category=Category1
 # /products/search?brand=BrandA&name=ProductA
+# /products/search?brand=BrandA&category=Category1
+# /products/search?name=ProductA&category=Category1
 # /products/search?brand=BrandA
 # /products/search?name=ProductA
+# /products/search?category=Category1
 # Response format:
 # {
 #     "status": "success",
@@ -141,15 +146,20 @@ def search_products():
         '''
         params = []
 
+        # For each search field, split the query into words and search for each word individually
+        # using case-insensitive regex with word boundaries (\y) to avoid partial matches like 'men' in 'women'.
         if brand:
-            query += ' AND brand ILIKE %s'
-            params.append(f'%{brand}%')
+            for term in brand.split():
+                query += ' AND brand ~* %s'
+                params.append(fr'\y{term}\y')
         if name:
-            query += ' AND name ILIKE %s'
-            params.append(f'%{name}%')
+            for term in name.split():
+                query += ' AND name ~* %s'
+                params.append(fr'\y{term}\y')
         if category:
-            query += ' AND category ILIKE %s'
-            params.append(f'%{category}%')
+            for term in category.split():
+                query += ' AND category ~* %s'
+                params.append(fr'\y{term}\y')
 
         cur.execute(query, tuple(params))
         products = cur.fetchall()
@@ -262,8 +272,7 @@ def add_product():
             # Insert into PRODUCT_COLORS
             cur.execute('''
                 INSERT INTO product_colors (product_id, color_id, image_path) 
-                VALUES (%s, %s, %s) 
-                RETURNING product_color_id;
+                VALUES (%s, %s, %s);
             ''', (new_product_id, color_id, image_path))
 
             for size in sizes:
@@ -282,15 +291,15 @@ def add_product():
                 
                 # Insert into PRODUCT_COLOR_SIZES
                 cur.execute('''
-                    INSERT INTO product_color_sizes (product_id, color_id, size_id, stock, threshold, status) 
-                    VALUES (%s, %s, %s, %s, %s, %s);
-                ''', (new_product_id, color_id, size_id, stock, threshold, status))
+                    INSERT INTO product_color_sizes (product_id, color_id, size_id) 
+                    VALUES (%s, %s, %s);
+                ''', (new_product_id, color_id, size_id))
 
                 # Insert into PRODUCT_STOCK
                 cur.execute('''
-                    INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold) 
-                    VALUES (%s, %s, %s, %s, %s);
-                ''', (new_product_id, color_id, size_id, stock, threshold))
+                    INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold, status) 
+                    VALUES (%s, %s, %s, %s, %s, %s);
+                ''', (new_product_id, color_id, size_id, stock, threshold, status))
 
         conn.commit()
         cur.close()
@@ -311,6 +320,9 @@ def add_product():
 #     "category": "Category 1",
 #     "price": 19.99,
 #     "description": "Detailed description of Product A"
+# }
+# {
+#    "brand": "Brand New",
 # }
 # Response format:
 # {
@@ -419,7 +431,7 @@ def get_product_colors(product_id):
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute('''
-            SELECT c.color_name, pc.image_path
+            SELECT c.color_id, c.color_name, pc.image_path
             FROM product_colors pc
             JOIN colors c ON pc.color_id = c.color_id
             WHERE pc.product_id = %s;
@@ -430,8 +442,13 @@ def get_product_colors(product_id):
 
         colors_list = [
             {
-                'color_name': row[0],
-                'image_path': row[1]
+                'color_id': row[0],
+                'color_name': row[1],
+                'image_path': row[2]
+            } if row[2] else {
+                'color_id': row[0],
+                'color_name': row[1],
+                'image_path': row[2]
             } for row in colors
         ]
         return jsonify({'status': 'success', 'colors': colors_list})
@@ -442,8 +459,13 @@ def get_product_colors(product_id):
 # Add a new color and image path to a specific product
 # Request format:
 # {
-#     "color_name": "Red",
-#     "image_path": "/images/product_a_red.jpg"
+#     "colors": [
+#         {
+#             "color_name": "Red",
+#             "image_path": "/images/product_a_red.jpg"
+#         },
+#         ...
+#     ]
 # }
 # Response format:
 # {
@@ -453,33 +475,48 @@ def get_product_colors(product_id):
 def add_product_color(product_id):
     try:
         data = request.get_json()
-        color_name = data.get('color_name')
-        image_path = data.get('image_path')
+        colors = data.get('colors', [])
 
-        if not all([color_name, image_path]):
-            return jsonify({'status': 'error', 'message': 'Missing required fields'}), 400
+        if not colors:
+            return jsonify({'status': 'error', 'message': 'No colors provided'}), 400
 
         conn = get_db_connection()
         cur = conn.cursor()
 
-        cur.execute('SELECT color_id FROM colors WHERE color_name ILIKE %s;', (color_name,))
-        color_row = cur.fetchone()
-        if color_row:
-            color_id = color_row[0]
-        else:
-            cur.execute('INSERT INTO colors (color_name) VALUES (%s) RETURNING color_id;', (color_name,))
-            color_id = cur.fetchone()[0]
+        for color in colors:
+            color_name = color['color_name']
+            image_path = color['image_path']
 
-        cur.execute('''
-            INSERT INTO product_colors (product_id, color_id, image_path) 
-            VALUES (%s, %s, %s);
-        ''', (product_id, color_id, image_path))
+            cur.execute('SELECT color_id FROM colors WHERE color_name ILIKE %s;', (color_name,))
+            color_row = cur.fetchone()
+            if color_row:
+                color_id = color_row[0]
+            else:
+                cur.execute('INSERT INTO colors (color_name) VALUES (%s) RETURNING color_id;', (color_name,))
+                color_id = cur.fetchone()[0]
+
+            # Insert into PRODUCT_COLORS
+            cur.execute('''
+                INSERT INTO product_colors (product_id, color_id, image_path) 
+                VALUES (%s, %s, %s);
+            ''', (product_id, color_id, image_path))
 
         conn.commit()
         cur.close()
         conn.close()
 
-        return jsonify({'status': 'success'}), 201
+        colors_list = [
+            {
+                'color_id': row[0],
+                'color_name': row[1],
+                'image_path': row[2]
+            } if row[2] else {
+                'color_id': row[0],
+                'color_name': row[1],
+                'image_path': row[2]
+            } for row in colors
+        ]
+        return jsonify({'status': 'success', 'colors': colors_list})
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
@@ -540,10 +577,10 @@ def get_product_color_sizes(product_id, color_id):
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute('''
-            SELECT s.size_label, pcs.stock, pcs.threshold, pcs.status 
-            FROM product_color_sizes pcs
-            JOIN sizes s ON pcs.size_id = s.size_id
-            WHERE pcs.product_id = %s AND pcs.color_id = %s;
+            SELECT s.size_id, s.size_label, ps.stock, ps.threshold, ps.status 
+            FROM product_stock ps
+            JOIN sizes s ON ps.size_id = s.size_id
+            WHERE ps.product_id = %s AND ps.color_id = %s;
         ''', (product_id, color_id))
         sizes = cur.fetchall()
         cur.close()
@@ -551,10 +588,11 @@ def get_product_color_sizes(product_id, color_id):
 
         sizes_list = [
             {
-                'size_label': row[0],
-                'stock': row[1],
-                'threshold': row[2],
-                'status': row[3]
+                'size_id': row[0],
+                'size_label': row[1],
+                'stock': row[2],
+                'threshold': row[3],
+                'status': row[4]
             } for row in sizes
         ]
         return jsonify({'status': 'success', 'sizes': sizes_list}), 200

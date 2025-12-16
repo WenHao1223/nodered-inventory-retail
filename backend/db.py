@@ -1,5 +1,9 @@
 import os
 import psycopg2
+from dotenv import load_dotenv
+
+# Load environment
+load_dotenv()
 
 # PostgreSQL connection settings
 DB_HOST = os.getenv('DB_HOST', 'localhost')
