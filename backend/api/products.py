@@ -10,7 +10,7 @@ products_blueprint = Blueprint('products', __name__)
 
 # GET /products
 # List all products with basic details
-# Returns product ID, brand, name, category, and price
+# Returns product ID, brand, model, category, and price
 # Requests format:
 # /products
 # Response format:
@@ -20,7 +20,7 @@ products_blueprint = Blueprint('products', __name__)
 #         {
 #             "id": 1,
 #             "brand": "Brand A",
-#             "name": "Product A",
+#             "model": "Product A",
 #             "category": "Category 1",
 #             "price": 19.99
 #         },
@@ -34,7 +34,7 @@ def get_products():
         cur = conn.cursor()
 
         cur.execute('''
-            SELECT product_id, brand, name, category, price
+            SELECT product_id, brand, model, category, price
             FROM products;
         ''')
 
@@ -46,7 +46,7 @@ def get_products():
             {
                 'id': row[0],
                 'brand': row[1],
-                'name': row[2],
+                'model': row[2],
                 'category': row[3],
                 'price': float(row[4])
             } for row in products
@@ -57,7 +57,7 @@ def get_products():
     
 # GET /products/<int:product_id>
 # Get detailed information about a specific product
-# Returns product ID, brand, name, category, price, and description
+# Returns product ID, brand, model, category, price, and description
 # Requests format:
 # /products/1
 # Response format:
@@ -66,7 +66,7 @@ def get_products():
 #     "product": {
 #         "id": 1,
 #         "brand": "Brand A",
-#         "name": "Product A",
+#         "model": "Product A",
 #         "category": "Category 1",
 #         "price": 19.99,
 #         "description": "Detailed description of Product A"
@@ -79,7 +79,7 @@ def get_product_details(product_id):
         cur = conn.cursor()
 
         cur.execute('''
-            SELECT product_id, brand, name, category, price, description
+            SELECT product_id, brand, model, category, price, description
             FROM products
             WHERE product_id = %s;
         ''', (product_id,))
@@ -92,7 +92,7 @@ def get_product_details(product_id):
             product_details = {
                 'id': product[0],
                 'brand': product[1],
-                'name': product[2],
+                'model': product[2],
                 'category': product[3],
                 'price': float(product[4]),
                 'description': product[5]
@@ -103,17 +103,17 @@ def get_product_details(product_id):
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# GET /products/search?brand=BrandA&name=ProductA
-# Search products by brand or name
-# Expects query parameters 'brand' and/or 'name'
+# GET /products/search?brand=BrandA&model=ProductA
+# Search products by brand or model
+# Expects query parameters 'brand' and/or 'model'
 # Returns matching products with basic details
 # Requests format:
-# /products/search?brand=BrandA&name=ProductA&category=Category1
-# /products/search?brand=BrandA&name=ProductA
+# /products/search?brand=BrandA&model=ProductA&category=Category1
+# /products/search?brand=BrandA&model=ProductA
 # /products/search?brand=BrandA&category=Category1
-# /products/search?name=ProductA&category=Category1
+# /products/search?model=ProductA&category=Category1
 # /products/search?brand=BrandA
-# /products/search?name=ProductA
+# /products/search?model=ProductA
 # /products/search?category=Category1
 # Response format:
 # {
@@ -122,7 +122,7 @@ def get_product_details(product_id):
 #         {
 #             "id": 1,
 #             "brand": "Brand A",
-#             "name": "Product A",
+#             "model": "Product A",
 #             "category": "Category 1",
 #             "price": 19.99
 #         },
@@ -133,14 +133,14 @@ def get_product_details(product_id):
 def search_products():
     try:
         brand = request.args.get('brand')
-        name = request.args.get('name')
+        model = request.args.get('model')
         category = request.args.get('category')
 
         conn = get_db_connection()
         cur = conn.cursor()
 
         query = '''
-            SELECT product_id, brand, name, category, price 
+            SELECT product_id, brand, model, category, price 
             FROM products 
             WHERE 1=1
         '''
@@ -152,9 +152,9 @@ def search_products():
             for term in brand.split():
                 query += ' AND brand ~* %s'
                 params.append(fr'\y{term}\y')
-        if name:
-            for term in name.split():
-                query += ' AND name ~* %s'
+        if model:
+            for term in model.split():
+                query += ' AND model ~* %s'
                 params.append(fr'\y{term}\y')
         if category:
             for term in category.split():
@@ -170,7 +170,7 @@ def search_products():
             {
                 'id': row[0],
                 'brand': row[1],
-                'name': row[2],
+                'model': row[2],
                 'category': row[3],
                 'price': float(row[4])
             } for row in products
@@ -186,7 +186,7 @@ def search_products():
 # Request format:
 # {
 #     "brand": "Brand A",
-#     "name": "Product A",
+#     "model": "Product A",
 #     "category": "Category 1",
 #     "price": 19.99,
 #     "description": "Detailed description of Product A",
@@ -217,7 +217,7 @@ def add_product():
 
         # PRODUCTS table fields
         brand = data.get('brand')
-        name = data.get('name')
+        model = data.get('model')
         category = data.get('category')
         price = data.get('price')
         description = data.get('description')
@@ -226,16 +226,16 @@ def add_product():
         colors = data.get('colors')
 
         # Validate required fields
-        if not all([brand, name, category, price, description]):
+        if not all([brand, model, category, price, description]):
             return jsonify({'status': 'error', 'message': 'Missing required fields'}), 400
 
         conn = get_db_connection()
         cur = conn.cursor()
 
-        # Check if product with same name exists (case-insensitive)
-        cur.execute('SELECT product_id FROM products WHERE name ILIKE %s;', (name,))
+        # Check if product with same model exists (case-insensitive)
+        cur.execute('SELECT product_id FROM products WHERE model ILIKE %s;', (model,))
         if cur.fetchone():
-            return jsonify({'status': 'error', 'message': f'Product with name "{name}" already exists'}), 409
+            return jsonify({'status': 'error', 'message': f'Product with model "{model}" already exists'}), 409
 
         # Check for existing brand and category to maintain casing consistency
         cur.execute('SELECT DISTINCT brand FROM products WHERE brand ILIKE %s;', (brand,))
@@ -250,10 +250,10 @@ def add_product():
 
         # Insert into PRODUCTS
         cur.execute('''
-            INSERT INTO products (brand, name, category, price, description) 
+            INSERT INTO products (brand, model, category, price, description) 
             VALUES (%s, %s, %s, %s, %s) 
             RETURNING product_id;
-        ''', (brand, name, category, price, description))
+        ''', (brand, model, category, price, description))
         new_product_id = cur.fetchone()[0]
 
         for color in colors:
@@ -324,7 +324,7 @@ def add_product():
 # Request format:
 # {
 #     "brand": "Brand A",
-#     "name": "Product A",
+#     "model": "Product A",
 #     "category": "Category 1",
 #     "price": 19.99,
 #     "description": "Detailed description of Product A"
@@ -343,13 +343,13 @@ def update_product(product_id):
 
         # PRODUCTS table fields
         brand = data.get('brand')
-        name = data.get('name')
+        model = data.get('model')
         category = data.get('category')
         price = data.get('price')
         description = data.get('description')
 
         # Validate at least one field to update
-        if not any([brand, name, category, price, description]):
+        if not any([brand, model, category, price, description]):
             return jsonify({'status': 'error', 'message': 'No fields to update'}), 400
 
         conn = get_db_connection()
@@ -362,9 +362,9 @@ def update_product(product_id):
         if brand:
             update_fields.append('brand = %s')
             update_values.append(brand)
-        if name:
-            update_fields.append('name = %s')
-            update_values.append(name)
+        if model:
+            update_fields.append('model = %s')
+            update_values.append(model)
         if category:
             update_fields.append('category = %s')
             update_values.append(category)
@@ -809,7 +809,7 @@ def get_product_brands():
 #         {
 #             "id": 1,
 #             "brand": "Brand A",
-#             "name": "Product A",
+#             "model": "Product A",
 #             "category": "Category 1",
 #             "price": 19.99
 #         },
@@ -822,7 +822,7 @@ def get_products_by_brand(brand):
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute('''
-            SELECT product_id, brand, name, category, price 
+            SELECT product_id, brand, model, category, price 
             FROM products 
             WHERE brand ILIKE %s;
         ''', (brand,))
@@ -834,7 +834,7 @@ def get_products_by_brand(brand):
             {
                 'id': row[0],
                 'brand': row[1],
-                'name': row[2],
+                'model': row[2],
                 'category': row[3],
                 'price': float(row[4])
             } for row in products
@@ -855,7 +855,7 @@ def get_products_by_brand(brand):
 #         {
 #             "id": 1,
 #             "brand": "Brand A",
-#             "name": "Product A",
+#             "model": "Product A",
 #             "category": "Category 1",
 #             "price": 19.99
 #         },
@@ -868,7 +868,7 @@ def get_products_by_category(category):
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute('''
-            SELECT product_id, brand, name, category, price 
+            SELECT product_id, brand, model, category, price 
             FROM products 
             WHERE category ILIKE %s;
         ''', (category,))
@@ -880,7 +880,7 @@ def get_products_by_category(category):
             {
                 'id': row[0],
                 'brand': row[1],
-                'name': row[2],
+                'model': row[2],
                 'category': row[3],
                 'price': float(row[4])
             } for row in products

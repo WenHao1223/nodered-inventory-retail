@@ -218,7 +218,7 @@ def update_product_stock_relative():
 
 # GET /inventory/low-stock
 # Get all products with stock below threshold
-# Returns product ID, brand, name, category, price, color_id, color_name, size_id, size_name
+# Returns product ID, brand, model, category, price, color_id, color_name, size_id, size_name
 # Requests format:
 # /inventory/low-stock
 # Response format:
@@ -228,7 +228,7 @@ def update_product_stock_relative():
 #         {
 #             "product_id": 1,
 #             "brand": "BrandA",
-#             "name": "ProductA",
+#             "model": "ProductA",
 #             "category": "CategoryA",
 #             "price": 19.99,
 #             "colors": [
@@ -258,7 +258,7 @@ def get_low_stock_products():
         cur = conn.cursor()
 
         cur.execute('''
-            SELECT p.product_id, p.brand, p.name, p.category, p.price,
+            SELECT p.product_id, p.brand, p.model, p.category, p.price,
                    ps.color_id, c.color_name AS color_name,
                    ps.size_id, s.size_label AS size_label,
                    ps.stock, ps.threshold
@@ -280,7 +280,7 @@ def get_low_stock_products():
                 low_stock_products[product_id] = {
                     'product_id': product_id,
                     'brand': row[1],
-                    'name': row[2],
+                    'model': row[2],
                     'category': row[3],
                     'price': row[4],
                     'colors': {}
@@ -319,7 +319,7 @@ def get_low_stock_products():
 # {
 #     "status": "success",
 #     "summary": {
-#         "total_products": 100,
+#         "total_model_quantity": 100,
 #         "total_stock_quantity": 5000,
 #         "low_stock_count": 15
 #     }
@@ -332,7 +332,7 @@ def get_inventory_summary():
 
         # Total number of products
         cur.execute('SELECT COUNT(*) FROM products;')
-        total_products = cur.fetchone()[0]
+        total_model_quantity = cur.fetchone()[0]
         
         # Total stock quantity
         cur.execute('SELECT SUM(stock) FROM product_stock;')
@@ -348,7 +348,7 @@ def get_inventory_summary():
         return jsonify({
             'status': 'success',
             'summary': {
-                'total_products': total_products,
+                'total_products': total_model_quantity,
                 'total_stock_quantity': total_stock_quantity,
                 'low_stock_count': low_stock_count
             }
