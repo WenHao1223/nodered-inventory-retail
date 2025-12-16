@@ -1,0 +1,225 @@
+from flask import Blueprint, request, jsonify
+from db import get_db_connection
+
+inventory_blueprint = Blueprint('inventory', __name__)
+
+# -------------------------------------
+# 5 - PRODUCT STOCK
+# -------------------------------------
+
+# GET /inventory/:product_id/colors/:color_id/sizes/:size_id/stock
+# Get stock information for a specific product color size
+# Returns stock quantity, threshold quantity, and status
+# Requests format:
+# /inventory/1/colors/1/sizes/1/stock
+# Response format:
+# {
+#     "status": "success",
+#     "stock_info": {
+#         "quantity": 50,
+#         "threshold": 10,
+#         "status": "in_stock"
+#     }
+# }
+@inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock', methods=['GET'])
+def get_product_stock(product_id, color_id, size_id):
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute('''
+            SELECT quantity, threshold, status
+            FROM product_stock
+            WHERE product_id = %s AND color_id = %s AND size_id = %s;
+        ''', (product_id, color_id, size_id))
+
+        stock_info = cur.fetchone()
+        cur.close()
+        conn.close()
+
+        if stock_info:
+            return jsonify({
+                'status': 'success',
+                'stock_info': {
+                    'quantity': stock_info[0],
+                    'threshold': stock_info[1],
+                    'status': stock_info[2]
+                }
+            }), 200
+        else:
+            return jsonify({'status': 'error', 'message': 'Stock information not found'}), 404
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
+
+# PUT /inventory/:product_id/colors/:color_id/sizes/:size_id/stock
+# Update stock information for a specific product color size
+# Requests format:
+# /inventory/1/colors/1/sizes/1/stock
+# Response format:
+# {
+#     "status": "success"
+# }
+@inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock', methods=['PUT'])
+def update_product_stock(product_id, color_id, size_id):
+    try:
+        data = request.get_json()
+        quantity = data.get('quantity')
+
+        if quantity is None:
+            return jsonify({'status': 'error', 'message': 'Quantity is required'}), 400
+
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute('''
+            UPDATE product_stock
+            SET quantity = %s
+            WHERE product_id = %s AND color_id = %s AND size_id = %s;
+        ''', (quantity, product_id, color_id, size_id))
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        return jsonify({'status': 'success'}), 200
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
+
+# PUT /inventory/:product_id/colors/:color_id/sizes/:size_id/stock/relative
+# Update relatively stock information for a specific product color size
+# Requests format:
+# {
+#   adjustment: -5
+# }
+# Response format:
+# {
+#     "status": "success"
+# }
+@inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock/relative', methods=['PUT'])
+def update_product_stock_relative(product_id, color_id, size_id):
+    try:
+        data = request.get_json()
+        adjustment = data.get('adjustment')
+
+        if adjustment is None:
+            return jsonify({'status': 'error', 'message': 'Adjustment is required'}), 400
+
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute('''
+            UPDATE product_stock
+            SET quantity = quantity + %s
+            WHERE product_id = %s AND color_id = %s AND size_id = %s;
+        ''', (adjustment, product_id, color_id, size_id))
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        return jsonify({'status': 'success'}), 200
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
+
+# -------------------------------------
+# 6 - INVENTORY & ANALYTICS
+# -------------------------------------
+
+# GET /inventory/low-stock
+# Get all products with stock below threshold
+# Returns product ID, brand, name, category, and price
+# Requests format:
+# /inventory/low-stock
+# Response format:
+# {
+#     "status": "success",
+#     "low_stock_products": [
+#         {
+#             "product_id": 1,
+#             "brand": "BrandA",
+#             "name": "ProductA",
+#             "category": "CategoryA",
+#             "price": 19.99
+#         },
+#         ...
+#     ]
+# }
+@inventory_blueprint.route('/inventory/low-stock', methods=['GET'])
+def get_low_stock_products():
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute('''
+            SELECT DISTINCT p.product_id, p.brand, p.name, p.category, p.price
+            FROM products p
+            JOIN product_stock ps ON p.product_id = ps.product_id
+            WHERE ps.quantity < ps.threshold;
+        ''')
+
+        low_stock_products = cur.fetchall()
+        cur.close()
+        conn.close()
+
+        products_list = []
+        for product in low_stock_products:
+            products_list.append({
+                'product_id': product[0],
+                'brand': product[1],
+                'name': product[2],
+                'category': product[3],
+                'price': float(product[4])
+            })
+
+        return jsonify({
+            'status': 'success',
+            'low_stock_products': products_list
+        }), 200
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
+
+# GET /inventory/summary
+# Get inventory summary statistics
+# Returns total products, total stock quantity, and low stock count
+# Requests format:
+# /inventory/summary
+# Response format:
+# {
+#     "status": "success",
+#     "summary": {
+#         "total_products": 100,
+#         "total_stock_quantity": 5000,
+#         "low_stock_count": 15
+#     }
+# }
+@inventory_blueprint.route('/inventory/summary', methods=['GET'])
+def get_inventory_summary():
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        # Total number of products
+        cur.execute('SELECT COUNT(*) FROM products;')
+        total_products = cur.fetchone()[0]
+        
+        # Total stock quantity
+        cur.execute('SELECT SUM(quantity) FROM product_stock;')
+        total_stock_quantity = cur.fetchone()[0]
+
+        # Count of products below threshold
+        cur.execute('SELECT COUNT(*) FROM product_stock WHERE quantity < threshold;')
+        low_stock_count = cur.fetchone()[0]
+
+        cur.close()
+        conn.close()
+
+        return jsonify({
+            'status': 'success',
+            'summary': {
+                'total_products': total_products,
+                'total_stock_quantity': total_stock_quantity,
+                'low_stock_count': low_stock_count
+            }
+        }), 200
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500

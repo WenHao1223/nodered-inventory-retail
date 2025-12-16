@@ -3,6 +3,8 @@
 List all products with filtering (brand, category, price range, in-stock status).
 - `GET /products/:product_id`
 Get detailed info for a specific product.
+- `GET /products/search?brand=BrandA&name=ProductA`
+Search products by brand or name
 - `POST /products`
 Add a new product.
 - `PUT /products/:product_id`
@@ -26,20 +28,26 @@ Add a size to a product color.
 - `DELETE /products/:product_id/colors/:color_id/sizes/:size_id`
 Remove a size from a product color.
 
-4. PRODUCT STOCK (inventory management)
+4. CATEGORIES / BRANDS
+- `GET /products/categories`
+List all brands.
+- `GET /products/brands`
+List all categories.
+- `GET /products/brands/:brand/products`
+List all products for a specific brand.
+- `GET /products/categories/:category/products`
+List all products for a specific category.
+
+5. PRODUCT STOCK (inventory management)
 - `GET /products/:product_id/colors/:color_id/sizes/:size_id/stock`
 Get stock, threshold, and status for a specific product/color/size.
 - `PUT /products/:product_id/colors/:color_id/sizes/:size_id/stock`
 Update stock, threshold, or status for a specific product/color/size.
+- `PUT /products/:product_id/colors/:color_id/sizes/:size_id/stock/relative`
+Update relatively stock information for a specific product color size
 
-5. INVENTORY & ANALYTICS
+6. INVENTORY & ANALYTICS
 - `GET /inventory/low-stock`
 List all product/color/size combinations where stock < threshold.
 - `GET /inventory/summary`
 Get summary stats (total products, out-of-stock items, etc.).
-
-6. Category/Brand Management
-- `GET /brands`
-List all brands.
-- `GET /categories`
-List all categories.

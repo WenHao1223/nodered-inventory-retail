@@ -4,7 +4,14 @@ from flask import Flask, request, jsonify
 from dotenv import load_dotenv
 from db import get_db_connection
 
+# Import blueprints
+from products import products_blueprint
+from stock import stock_blueprint
+
+# Create Flask app
 app = Flask(__name__)
+app.register_blueprint(products_blueprint)
+app.register_blueprint(stock_blueprint)
 
 # Load environment
 load_dotenv()
