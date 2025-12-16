@@ -1,4 +1,7 @@
-DROP TABLE IF EXISTS PRODUCT_IMAGES;
+-- -----------------------------------------------------------
+-- 0 - Create Tables for Product Inventory System
+-- -----------------------------------------------------------
+
 DROP TABLE IF EXISTS PRODUCT_STOCK;
 DROP TABLE IF EXISTS PRODUCT_COLOR_SIZES;
 DROP TABLE IF EXISTS PRODUCT_COLORS;
@@ -42,6 +45,7 @@ CREATE TABLE PRODUCTS (
 CREATE TABLE PRODUCT_COLORS (
     product_id INT NOT NULL,
     color_id INT NOT NULL,
+    image_path VARCHAR(255) UNIQUE NOT NULL,
 
     PRIMARY KEY (product_id, color_id),
 
@@ -73,21 +77,10 @@ CREATE TABLE PRODUCT_STOCK (
     color_id INT NOT NULL,
     size_id INT NOT NULL,
     stock INT NOT NULL CHECK (stock >= 0),
+    threshold INT NOT NULL CHECK (threshold >= 0),
+    status VARCHAR(30) NOT NULL CHECK (status IN ('In Stock', 'Pending Stock', 'Out of Stock')),
 
     PRIMARY KEY (product_id, color_id, size_id),
 
     FOREIGN KEY (product_id, color_id, size_id) REFERENCES PRODUCT_COLOR_SIZES(product_id, color_id, size_id) ON DELETE CASCADE
-);
-
--- Table: PRODUCT_IMAGES
--- Stores images for a valid Product/Color combination
-CREATE TABLE PRODUCT_IMAGES (
-    product_id INT NOT NULL,
-    color_id INT NOT NULL,
-    image_index INT NOT NULL,
-    image_path VARCHAR(255) UNIQUE NOT NULL, 
-
-    PRIMARY KEY (product_id, color_id, image_index),
-
-    FOREIGN KEY (product_id, color_id) REFERENCES PRODUCT_COLORS(product_id, color_id) ON DELETE CASCADE
 );
