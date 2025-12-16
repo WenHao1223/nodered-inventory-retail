@@ -16,24 +16,31 @@ DROP TABLE IF EXISTS COLORS;
 
 -- Table: COLORS
 CREATE TABLE COLORS (
-    color_id INT PRIMARY KEY,
-    color_name VARCHAR(50) UNIQUE NOT NULL 
+    color_id INT GENERATED ALWAYS AS IDENTITY NOT NULL,
+    color_name VARCHAR(50) UNIQUE NOT NULL,
+
+    PRIMARY KEY (color_id)
 );
 
 -- Table: SIZES
 CREATE TABLE SIZES (
-    size_id INT PRIMARY KEY,
-    size_label VARCHAR(50) UNIQUE NOT NULL 
+    size_id INT GENERATED ALWAYS AS IDENTITY NOT NULL,
+    size_label VARCHAR(50) UNIQUE NOT NULL,
+
+    PRIMARY KEY (size_id)
 );
 
 -- Table: PRODUCTS
 CREATE TABLE PRODUCTS (
-    product_id INT PRIMARY KEY,
+    product_id INT GENERATED ALWAYS AS IDENTITY NOT NULL,
     brand VARCHAR(100) NOT NULL,
-    name VARCHAR(255), 
+    name VARCHAR(255) NOT NULL, 
     category VARCHAR(100) NOT NULL,
     price DECIMAL(10, 2) NOT NULL,
-    description TEXT NOT NULL
+    description TEXT NOT NULL,
+
+    PRIMARY KEY (product_id),
+    UNIQUE (brand, name)
 );
 
 -- -----------------------------------------------------------
