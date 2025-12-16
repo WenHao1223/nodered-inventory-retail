@@ -107,9 +107,13 @@ def get_product_details(product_id):
 # Expects query parameters 'brand' and/or 'name'
 # Returns matching products with basic details
 # Requests format:
+# /products/search?brand=BrandA&name=ProductA&category=Category1
 # /products/search?brand=BrandA&name=ProductA
+# /products/search?brand=BrandA&category=Category1
+# /products/search?name=ProductA&category=Category1
 # /products/search?brand=BrandA
 # /products/search?name=ProductA
+# /products/search?category=Category1
 # Response format:
 # {
 #     "status": "success",
@@ -141,15 +145,20 @@ def search_products():
         '''
         params = []
 
+        # For each search field, split the query into words and search for each word individually
+        # using case-insensitive regex with word boundaries (\y) to avoid partial matches like 'men' in 'women'.
         if brand:
-            query += ' AND brand ILIKE %s'
-            params.append(f'%{brand}%')
+            for term in brand.split():
+                query += ' AND brand ~* %s'
+                params.append(fr'\y{term}\y')
         if name:
-            query += ' AND name ILIKE %s'
-            params.append(f'%{name}%')
+            for term in name.split():
+                query += ' AND name ~* %s'
+                params.append(fr'\y{term}\y')
         if category:
-            query += ' AND category ILIKE %s'
-            params.append(f'%{category}%')
+            for term in category.split():
+                query += ' AND category ~* %s'
+                params.append(fr'\y{term}\y')
 
         cur.execute(query, tuple(params))
         products = cur.fetchall()
