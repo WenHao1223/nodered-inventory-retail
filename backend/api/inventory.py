@@ -17,7 +17,7 @@ inventory_blueprint = Blueprint('inventory', __name__)
 # {
 #     "status": "success",
 #     "stock_info": {
-#         "quantity": 50,
+#         "stock": 50,
 #         "threshold": 10,
 #         "status": "In Stock"
 #     }
@@ -29,7 +29,7 @@ def get_product_stock(product_id, color_id, size_id):
         cur = conn.cursor()
 
         cur.execute('''
-            SELECT quantity, threshold, status
+            SELECT stock, threshold, status
             FROM product_stock
             WHERE product_id = %s AND color_id = %s AND size_id = %s;
         ''', (product_id, color_id, size_id))
@@ -42,7 +42,7 @@ def get_product_stock(product_id, color_id, size_id):
             return jsonify({
                 'status': 'success',
                 'stock_info': {
-                    'quantity': stock_info[0],
+                    'stock': stock_info[0],
                     'threshold': stock_info[1],
                     'status': stock_info[2]
                 }
@@ -68,7 +68,7 @@ def get_product_stock(product_id, color_id, size_id):
 #       "color_id": 1,
 #       "size_id": 1,
 #       "stock_info": {
-#          "quantity":
+#          "stock": 50,
 #          "threshold": 10,
 #          "status": "In Stock"
 #       }
@@ -78,25 +78,25 @@ def get_product_stock(product_id, color_id, size_id):
 def update_product_stock(product_id, color_id, size_id):
     try:
         data = request.get_json()
-        quantity = data.get('quantity')
+        stock = data.get('stock')
 
-        if quantity is None:
-            return jsonify({'status': 'error', 'message': 'Quantity is required'}), 400
+        if stock is None:
+            return jsonify({'status': 'error', 'message': 'Stock quantity is required'}), 400
 
         conn = get_db_connection()
         cur = conn.cursor()
 
         cur.execute('''
             UPDATE product_stock
-            SET quantity = %s
+            SET stock = %s
             WHERE product_id = %s AND color_id = %s AND size_id = %s;
-        ''', (quantity, product_id, color_id, size_id))
+        ''', (stock, product_id, color_id, size_id))
 
         conn.commit()
 
         # Fetch the updated stock info to broadcast
         cur.execute('''
-            SELECT quantity, threshold, status
+            SELECT stock, threshold, status
             FROM product_stock
             WHERE product_id = %s AND color_id = %s AND size_id = %s;
         ''', (product_id, color_id, size_id))
@@ -112,7 +112,7 @@ def update_product_stock(product_id, color_id, size_id):
                 'color_id': color_id,
                 'size_id': size_id,
                 'stock_info': {
-                    'quantity': stock_info[0],
+                    'stock': stock_info[0],
                     'threshold': stock_info[1],
                     'status': stock_info[2]
                 }
@@ -140,7 +140,7 @@ def update_product_stock(product_id, color_id, size_id):
 #       "color_id": 1,
 #       "size_id": 1,
 #       "stock_info": {
-#          "quantity": 45,
+#          "stock": 45,
 #          "threshold": 10,
 #          "status": "In Stock"
 #       }
@@ -160,7 +160,7 @@ def update_product_stock_relative(product_id, color_id, size_id):
 
         cur.execute('''
             UPDATE product_stock
-            SET quantity = quantity + %s
+            SET stock = stock + %s
             WHERE product_id = %s AND color_id = %s AND size_id = %s;
         ''', (adjustment, product_id, color_id, size_id))
 
@@ -168,7 +168,7 @@ def update_product_stock_relative(product_id, color_id, size_id):
 
         # Fetch the updated stock info to broadcast
         cur.execute('''
-            SELECT quantity, threshold, status
+            SELECT stock, threshold, status
             FROM product_stock
             WHERE product_id = %s AND color_id = %s AND size_id = %s;
         ''', (product_id, color_id, size_id))
@@ -184,7 +184,7 @@ def update_product_stock_relative(product_id, color_id, size_id):
                 'color_id': color_id,
                 'size_id': size_id,
                 'stock_info': {
-                    'quantity': stock_info[0],
+                    'stock': stock_info[0],
                     'threshold': stock_info[1],
                     'status': stock_info[2]
                 }
@@ -227,7 +227,7 @@ def get_low_stock_products():
             SELECT DISTINCT p.product_id, p.brand, p.name, p.category, p.price
             FROM products p
             JOIN product_stock ps ON p.product_id = ps.product_id
-            WHERE ps.quantity < ps.threshold;
+            WHERE ps.stock < ps.threshold;
         ''')
 
         low_stock_products = cur.fetchall()
@@ -276,11 +276,11 @@ def get_inventory_summary():
         total_products = cur.fetchone()[0]
         
         # Total stock quantity
-        cur.execute('SELECT SUM(quantity) FROM product_stock;')
+        cur.execute('SELECT SUM(stock) FROM product_stock;')
         total_stock_quantity = cur.fetchone()[0]
 
         # Count of products below threshold
-        cur.execute('SELECT COUNT(*) FROM product_stock WHERE quantity < threshold;')
+        cur.execute('SELECT COUNT(*) FROM product_stock WHERE stock < threshold;')
         low_stock_count = cur.fetchone()[0]
 
         cur.close()

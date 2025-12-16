@@ -14,15 +14,16 @@ BEGIN
 
     RETURN NEW;
 END;
+$$ LANGUAGE plpgsql;
 
 -- Trigger for INSERT
-CREATE TRIGGER product_stock_status_before_insert
+CREATE OR REPLACE TRIGGER product_stock_status_before_insert
 BEFORE INSERT ON PRODUCT_STOCK
 FOR EACH ROW
 EXECUTE FUNCTION update_product_stock_status();
 
 -- Trigger for UPDATE
-CREATE TRIGGER product_stock_status_before_update
+CREATE OR REPLACE TRIGGER product_stock_status_before_update
 BEFORE UPDATE ON PRODUCT_STOCK
 FOR EACH ROW
 EXECUTE FUNCTION update_product_stock_status();
