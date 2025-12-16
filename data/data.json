@@ -121,9 +121,9 @@
         "category": "Unisex Shoes",
         "price": 389.00,
         "color": [
-            "Black/Black",
-            "Pure Platinum/Black/White",
-            "White/Metallic Silver/Spring Green/Black"
+            "Black",
+            "Pure Platinum",
+            "White"
         ],
         "images": [
             {
@@ -305,11 +305,11 @@
     {
         "uuid": "z9y8x7w6-v5u4t3s2-r1q0p9o8-n7m6l5k4",
         "brand": "Nike",
-        "name": "Air Max Phenomena",
+        "name": "Air Max Phenomenas",
         "category": "Men's Shoes",
         "price": 499.00,
         "color": [
-            "Black/Sail/Baroque"
+            "Black"
         ],
         "images":[
             {
@@ -384,15 +384,15 @@
         "price": 399.00,
         "color": [
             "Sea Salt",
-            "Incense with Black"
+            "Black"
         ],
         "images":[
             {
                 "Sea Salt":
                     "images/newbalance/3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3/Sea Salt/0.webp",
 
-                "Incense with Black":
-                    "images/newbalance/3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3/Incense with Black/0.webp"
+                "Black":
+                    "images/newbalance/3n4o5p6-1a2b3c4d-5e6f-7g8h9i0j-k1l2m3/Black/0.webp"
             }
         ],
         "sizes":[
@@ -418,7 +418,7 @@
                     "UK 11.5",
                     "UK 12"
                 ],
-                "Incense with Black": [
+                "Black": [
                     "UK 3",
                     "UK 3.5",
                     "UK 4",
@@ -464,7 +464,7 @@
                     67,
                     14
                 ],
-                "Incense with Black": [
+                "Black": [
                     8,
                     24,
                     61,
@@ -510,7 +510,7 @@
                     10,
                     10
                 ],
-                "Incense with Black": [
+                "Black": [
                     10,
                     15,
                     20,
@@ -542,20 +542,20 @@
         "category": "Men's Shoes",
         "price": 569.00,
         "color": [
-            "Castlerock with Natural Indigo",
-            "Metallic Silver with Gold Metallic"
+            "Castlerock",
+            "Silver"
         ],
         "images":[
             {
-                "Castlerock with Natural Indigo":
-                    "images/newbalance/4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c/Castlerock with Natural Indigo/0.webp",
-                "Metallic Silver with Gold Metallic":
-                    "images/newbalance/4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c/Metallic Silver with Gold Metallic/0.webp"
+                "Castlerock":
+                    "images/newbalance/4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c/Castlerock/0.webp",
+                "Silver":
+                    "images/newbalance/4d5e6f7g-8h9i0j-k1l2m3n4-o5p6-1a2b3c/Silver/0.webp"
             }
         ],
         "sizes":[
             {
-                "Castlerock with Natural Indigo": [
+                "Castlerock": [
                     "UK 6",
                     "UK 6.5",
                     "UK 7",
@@ -570,7 +570,7 @@
                     "UK 11.5",
                     "UK 12"
                 ],
-                "Metallic Silver with Gold Metallic": [
+                "Silver": [
                     "UK 6",
                     "UK 6.5",
                     "UK 7",
@@ -589,7 +589,7 @@
         ],
         "in-stock":[
             {
-                "Castlerock with Natural Indigo": [
+                "Castlerock": [
                     14,
                     38,
                     9,
@@ -604,7 +604,7 @@
                     54,
                     21
                 ],
-                "Metallic Silver with Gold Metallic": [
+                "Silver": [
                     8,
                     26,
                     59,
@@ -623,7 +623,7 @@
         ],
         "threshold":[
             {
-                "Castlerock with Natural Indigo": [
+                "Castlerock": [
                     15,
                     20,
                     20,
@@ -638,7 +638,7 @@
                     10,
                     10
                 ],
-                "Metallic Silver with Gold Metallic": [
+                "Silver": [
                     10,
                     15,
                     20,
@@ -664,20 +664,20 @@
         "category": "Women's Shoes",
         "price": 569.00,
         "color": [
-            "Ice Blue with Light Chrome Blue and Angora",
-            "White with Light Gold Metallic and Sea Salt"
+            "Blue",
+            "White"
         ],
         "images":[
             {
-                "Ice Blue with Light Chrome Blue and Angora":
-                    "images/newbalance/5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u/Ice Blue with Light Chrome Blue and Angora/0.webp",
-                "White with Light Gold Metallic and Sea Salt":
-                    "images/newbalance/5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u/White with Light Gold Metallic and Sea Salt/0.webp"
+                "Blue":
+                    "images/newbalance/5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u/Blue/0.webp",
+                "White":
+                    "images/newbalance/5f6g7h8i-9j0k1l2m-3n4o5p6q-7r8s9t0u/White/0.webp"
             }
         ],
         "sizes":[
             {
-                "Ice Blue with Light Chrome Blue and Angora": [
+                "Blue": [
                     "UK 2.5",
                     "UK 3",
                     "UK 3.5",
@@ -690,7 +690,7 @@
                     "UK 7",
                     "UK 7.5"
                 ],
-                "White with Light Gold Metallic and Sea Salt": [
+                "White": [
                     "UK 2.5",
                     "UK 3",
                     "UK 3.5",
@@ -707,7 +707,7 @@
         ],
         "in-stock":[
             {
-                "Ice Blue with Light Chrome Blue and Angora": [
+                "Blue": [
                     12,
                     48,
                     9,
@@ -720,7 +720,7 @@
                     41,
                     22
                 ],
-                "White with Light Gold Metallic and Sea Salt": [
+                "White": [
                     8,
                     26,
                     59,
@@ -737,7 +737,7 @@
         ],
         "threshold":[
             {
-                "Ice Blue with Light Chrome Blue and Angora": [
+                "Blue": [
                     15,
                     20,
                     20,
@@ -750,7 +750,7 @@
                     20,
                     10
                 ],
-                "White with Light Gold Metallic and Sea Salt": [
+                "White": [
                     10,
                     15,
                     20,
@@ -774,23 +774,23 @@
         "category": "Men's Shoes",
         "price": 249.00,
         "color": [
-            "Core Black / Carbon / Core Black",
-            "Cloud White / Core Black / Cloud White",
-            "Grey Three / Grey Four / Better Scarlet"
+            "Black",
+            "White",
+            "Grey"
         ],
         "images":[
             {
-                "Core Black":
-                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Core Black/0.avif",
-                "Cloud White": 
-                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Cloud White/0.avif",
-                "Grey Three": 
-                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Grey Three/0.avif"
+                "Black":
+                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Black/0.avif",
+                "White": 
+                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/White/0.avif",
+                "Grey": 
+                    "images/adidas/6h7i8j9k-0l1m2n3o-4p5q6r7s-8t9u0v1w/Grey/0.avif"
             }
         ],
         "sizes":[
             {
-                "Core Black": [
+                "Black": [
                     "UK 6",
                     "UK 6.5",
                     "UK 7",
@@ -805,7 +805,7 @@
                     "UK 11.5",
                     "UK 12"
                 ],
-                "Cloud White": [
+                "White": [
                     "UK 6",
                     "UK 6.5",
                     "UK 7",
@@ -820,7 +820,7 @@
                     "UK 11.5",
                     "UK 12"
                 ],
-                "Grey Three": [
+                "Grey": [
                     "UK 6",
                     "UK 6.5",
                     "UK 7",
@@ -839,7 +839,7 @@
         ],
         "in-stock":[
             {
-                "Core Black": [
+                "Black": [
                     12,
                     38,
                     7,
@@ -854,7 +854,7 @@
                     14,
                     36
                 ],
-                "Cloud White": [
+                "White": [
                     9,
                     27,
                     60,
@@ -869,7 +869,7 @@
                     18,
                     35
                 ],
-                "Grey Three": [
+                "Grey": [
                     6,
                     41,
                     16,
@@ -888,7 +888,7 @@
         ],
         "threshold":[
             {
-                "Core Black": [
+                "Black": [
                     15,
                     20,
                     20,
@@ -903,7 +903,7 @@
                     10,
                     10
                 ],
-                "Cloud White": [
+                "White": [
                     10,
                     15,
                     20,
@@ -918,7 +918,7 @@
                     10,
                     10
                 ],
-                "Grey Three": [
+                "Grey": [
                     10,
                     15,
                     20,
@@ -944,23 +944,23 @@
         "category": "Women's Shoes",
         "price": 499.00,
         "color": [
-            "Semi Lucid Blue / Cloud White / Off White",
-            "Dark Green / Cloud White / Off White",
-            "Grey Three / Cloud White / Off White"
+            "Blue",
+            "Green",
+            "Grey"
         ],
         "images":[
             {
-                "Semi Lucid Blue": 
-                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Semi Lucid Blue/0.avif",
-                "Dark Green":
-                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Dark Green/0.avif",
-                "Grey Three":
-                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Grey Three/0.avif"
+                "Blue": 
+                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Blue/0.avif",
+                "Green":
+                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Green/0.avif",
+                "Grey":
+                    "images/adidas/7i8j9k0l-1m2n3o4p-5q6r7s8t-9u0v1w2x/Grey/0.avif"
             }
         ],
         "sizes":[
             {
-                "Semi Lucid Blue": [
+                "Blue": [
                     "UK 2.5",
                     "UK 3",
                     "UK 3.5",
@@ -973,7 +973,7 @@
                     "UK 7",
                     "UK 7.5"
                 ],
-                "Dark Green": [
+                "Green": [
                     "UK 2.5",
                     "UK 3",
                     "UK 3.5",
@@ -986,7 +986,7 @@
                     "UK 7",
                     "UK 7.5"
                 ],
-                "Grey Three": [
+                "Grey": [
                     "UK 2.5",
                     "UK 3",
                     "UK 3.5",
@@ -1003,7 +1003,7 @@
         ],
         "in-stock":[
             {
-                "Semi Lucid Blue": [
+                "Blue": [
                     12,
                     38,
                     7,
@@ -1016,7 +1016,7 @@
                     17,
                     70
                 ],
-                "Dark Green": [
+                "Green": [
                     9,
                     26,
                     61,
@@ -1029,7 +1029,7 @@
                     48,
                     18
                 ],
-                "Grey Three": [
+                "Grey": [
                     6,
                     45,
                     16,
@@ -1046,7 +1046,7 @@
         ],
         "threshold":[
             {
-                "Semi Lucid Blue": [
+                "Blue": [
                     15,
                     20,
                     20,
@@ -1059,7 +1059,7 @@
                     20,
                     10
                 ],
-                "Dark Green": [
+                "Green": [
                     10,
                     15,
                     20,
@@ -1072,7 +1072,7 @@
                     10,
                     10
                 ],
-                "Grey Three": [
+                "Grey": [
                     15,
                     20,
                     20,
@@ -1094,9 +1094,9 @@
         "brand": "Adidas",
         "name": "Adidas Disney Samba Jane Shoes",
         "category": "Kid's Shoes",
-        "price": 9.00,
+        "price": 249.00,
         "color": [
-            "Crystal Sky / Cloud White / Gum"
+            "Crystal Sky"
         ],
         "images":[
             {
