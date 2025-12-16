@@ -129,6 +129,7 @@ def search_products():
     try:
         brand = request.args.get('brand')
         name = request.args.get('name')
+        category = request.args.get('category')
 
         conn = get_db_connection()
         cur = conn.cursor()
@@ -141,11 +142,14 @@ def search_products():
         params = []
 
         if brand:
-            query += ' AND brand = %s'
-            params.append(brand)
+            query += ' AND brand ILIKE %s'
+            params.append(f'%{brand}%')
         if name:
             query += ' AND name ILIKE %s'
             params.append(f'%{name}%')
+        if category:
+            query += ' AND category ILIKE %s'
+            params.append(f'%{category}%')
 
         cur.execute(query, tuple(params))
         products = cur.fetchall()
@@ -218,6 +222,22 @@ def add_product():
         conn = get_db_connection()
         cur = conn.cursor()
 
+        # Check if product with same name exists (case-insensitive)
+        cur.execute('SELECT product_id FROM products WHERE name ILIKE %s;', (name,))
+        if cur.fetchone():
+            return jsonify({'status': 'error', 'message': f'Product with name "{name}" already exists'}), 409
+
+        # Check for existing brand and category to maintain casing consistency
+        cur.execute('SELECT DISTINCT brand FROM products WHERE brand ILIKE %s;', (brand,))
+        existing_brand = cur.fetchone()
+        if existing_brand:
+            brand = existing_brand[0]
+
+        cur.execute('SELECT DISTINCT category FROM products WHERE category ILIKE %s;', (category,))
+        existing_category = cur.fetchone()
+        if existing_category:
+            category = existing_category[0]
+
         # Insert into PRODUCTS
         cur.execute('''
             INSERT INTO products (brand, name, category, price, description) 
@@ -231,7 +251,7 @@ def add_product():
             image_path = color['image_path']
             sizes = color['sizes']
 
-            cur.execute('SELECT color_id FROM colors WHERE color_name = %s;', (color_name,))
+            cur.execute('SELECT color_id FROM colors WHERE color_name ILIKE %s;', (color_name,))
             color_row = cur.fetchone()
             if color_row:
                 color_id = color_row[0]
@@ -252,7 +272,7 @@ def add_product():
                 threshold = size['threshold']
                 status = 'In Stock' if stock > threshold else 'Out of Stock' if stock == 0 else 'Low Stock'
 
-                cur.execute('SELECT size_id FROM sizes WHERE size_label = %s;', (size_label,))
+                cur.execute('SELECT size_id FROM sizes WHERE size_label ILIKE %s;', (size_label,))
                 size_row = cur.fetchone()
                 if size_row:
                     size_id = size_row[0]
@@ -442,7 +462,7 @@ def add_product_color(product_id):
         conn = get_db_connection()
         cur = conn.cursor()
 
-        cur.execute('SELECT color_id FROM colors WHERE color_name = %s;', (color_name,))
+        cur.execute('SELECT color_id FROM colors WHERE color_name ILIKE %s;', (color_name,))
         color_row = cur.fetchone()
         if color_row:
             color_id = color_row[0]
@@ -567,7 +587,7 @@ def add_product_color_size(product_id, color_id):
         status = 'In Stock' if stock > threshold else 'Out of Stock' if stock == 0 else 'Low Stock'
         conn = get_db_connection()
         cur = conn.cursor()
-        cur.execute('SELECT size_id FROM sizes WHERE size_label = %s;', (size_label,))
+        cur.execute('SELECT size_id FROM sizes WHERE size_label ILIKE %s;', (size_label,))
         size_row = cur.fetchone()
         if size_row:
             size_id = size_row[0]
@@ -703,7 +723,7 @@ def get_products_by_brand(brand):
         cur.execute('''
             SELECT product_id, brand, name, category, price 
             FROM products 
-            WHERE brand = %s;
+            WHERE brand ILIKE %s;
         ''', (brand,))
         products = cur.fetchall()
         cur.close()
@@ -749,7 +769,7 @@ def get_products_by_category(category):
         cur.execute('''
             SELECT product_id, brand, name, category, price 
             FROM products 
-            WHERE category = %s;
+            WHERE category ILIKE %s;
         ''', (category,))
         products = cur.fetchall()
         cur.close()
