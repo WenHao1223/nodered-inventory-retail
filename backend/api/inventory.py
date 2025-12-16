@@ -8,11 +8,11 @@ inventory_blueprint = Blueprint('inventory', __name__)
 # 5 - PRODUCT STOCK
 # -------------------------------------
 
-# GET /inventory/:product_id/colors/:color_id/sizes/:size_id/stock
+# GET /inventory/stock?product_id=&color_id=&size_id=
 # Get stock information for a specific product color size
 # Returns stock quantity, threshold quantity, and status
 # Requests format:
-# /inventory/1/colors/1/sizes/1/stock
+# /inventory/stock?product_id=1&color_id=1&size_id=1
 # Response format:
 # {
 #     "status": "success",
@@ -22,9 +22,13 @@ inventory_blueprint = Blueprint('inventory', __name__)
 #         "status": "In Stock"
 #     }
 # }
-@inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock', methods=['GET'])
-def get_product_stock(product_id, color_id, size_id):
+@inventory_blueprint.route('/inventory/stock', methods=['GET'])
+def get_product_stock():
     try:
+        product_id = request.args.get('product_id', type=int)
+        color_id = request.args.get('color_id', type=int)
+        size_id = request.args.get('size_id', type=int)
+
         conn = get_db_connection()
         cur = conn.cursor()
 
@@ -52,10 +56,15 @@ def get_product_stock(product_id, color_id, size_id):
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# PUT /inventory/:product_id/colors/:color_id/sizes/:size_id/stock
+# PUT /inventory/stock
 # Update stock information for a specific product color size
 # Requests format:
-# /inventory/1/colors/1/sizes/1/stock
+# {
+#   "product_id": 1,
+#   "color_id": 1,
+#   "size_id": 1,
+#   "stock": 50
+# }
 # Response format:
 # {
 #     "status": "success"
@@ -74,10 +83,13 @@ def get_product_stock(product_id, color_id, size_id):
 #       }
 #    }
 # }
-@inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock', methods=['PUT'])
-def update_product_stock(product_id, color_id, size_id):
+@inventory_blueprint.route('/inventory/stock', methods=['PUT'])
+def update_product_stock():
     try:
         data = request.get_json()
+        product_id = data.get('product_id')
+        color_id = data.get('color_id')
+        size_id = data.get('size_id')
         stock = data.get('stock')
 
         if stock is None:
@@ -122,11 +134,14 @@ def update_product_stock(product_id, color_id, size_id):
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# PUT /inventory/:product_id/colors/:color_id/sizes/:size_id/stock/relative
+# PUT /inventory/relative
 # Update relatively stock information for a specific product color size
 # Requests format:
 # {
-#   adjustment: -5
+#   "product_id": 1,
+#   "color_id": 1,
+#   "size_id": 1,
+#   "adjustment": -5
 # }
 # Response format:
 # {
@@ -146,10 +161,13 @@ def update_product_stock(product_id, color_id, size_id):
 #       }
 #    }
 # }
-@inventory_blueprint.route('/inventory/<int:product_id>/colors/<int:color_id>/sizes/<int:size_id>/stock/relative', methods=['PUT'])
-def update_product_stock_relative(product_id, color_id, size_id):
+@inventory_blueprint.route('/inventory/relative', methods=['PUT'])
+def update_product_stock_relative():
     try:
         data = request.get_json()
+        product_id = data.get('product_id')
+        color_id = data.get('color_id')
+        size_id = data.get('size_id')
         adjustment = data.get('adjustment')
 
         if adjustment is None:

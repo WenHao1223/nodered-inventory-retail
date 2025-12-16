@@ -702,7 +702,6 @@ def add_product_color_size(product_id, color_id):
                 'status': status
             } for row in sizes
         ]
-        print(sizes_list)
         return jsonify({'status': 'success', 'sizes': sizes_list}), 201
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
@@ -798,11 +797,11 @@ def get_product_brands():
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# GET /products/brands/:brand/products
+# GET /products/brands/:brand
 # Get all products for a specific brand
 # Returns a list of products for the specified brand
 # Requests format:
-# /products/brands/BrandA/products
+# /products/brands/BrandA
 # Response format:
 # {
 #     "status": "success",
@@ -817,7 +816,7 @@ def get_product_brands():
 #         ...
 #     ]
 # }
-@products_blueprint.route('/products/brands/<string:brand>/products', methods=['GET'])
+@products_blueprint.route('/products/brands/<string:brand>', methods=['GET'])
 def get_products_by_brand(brand):
     try:
         conn = get_db_connection()
@@ -844,11 +843,11 @@ def get_products_by_brand(brand):
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-# GET /products/categories/:category/products
+# GET /products/categories/:category
 # Get all products for a specific category
 # Returns a list of products for the specified category
 # Requests format:
-# /products/categories/CategoryA/products
+# /products/categories/CategoryA
 # Response format:
 # {
 #     "status": "success",
@@ -863,7 +862,7 @@ def get_products_by_brand(brand):
 #         ...
 #     ]
 # }
-@products_blueprint.route('/products/categories/<string:category>/products', methods=['GET'])
+@products_blueprint.route('/products/categories/<string:category>', methods=['GET'])
 def get_products_by_category(category):
     try:
         conn = get_db_connection()
