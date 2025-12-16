@@ -1,7 +1,2 @@
 .git/
 .idea/
-
-# frontend
-node_modules/
-dist/
-
