@@ -22,7 +22,29 @@ products_blueprint = Blueprint('products', __name__)
 #             "brand": "Brand A",
 #             "model": "Product A",
 #             "category": "Category 1",
-#             "price": 19.99
+#             "price": 19.99,
+#             "description": "Detailed description of Product A",
+#             "categories": [
+#                 "Category 1",
+#                 "Category 2",
+#                 ...
+#             ],
+#             "colors": [
+#                 {
+#                     "color_name": "Red",
+#                     "image_path": "/images/product_a_red.jpg",
+#                     "sizes": [
+#                         {
+#                             "size_label": "UK 3.5",
+#                             "stock": 50,
+#                             "threshold": 5,
+#                             "status": "In Stock"
+#                         },
+#                         ...
+#                     ]
+#                 },
+#                 ...
+#             ]
 #         },
 #         ...
 #     ]
@@ -33,24 +55,61 @@ def get_products():
         conn = get_db_connection()
         cur = conn.cursor()
 
+        # Fetch products with their colors, images, sizes, and stock info
         cur.execute('''
-            SELECT product_id, brand, model, category, price
-            FROM products;
+            SELECT 
+                p.product_id, p.brand, p.model, p.category, p.price, p.description,
+                c.color_id, c.color_name, pc.image_path,
+                s.size_id, s.size_label, ps.stock, ps.threshold, ps.status
+            FROM products p
+            LEFT JOIN product_colors pc ON p.product_id = pc.product_id
+            LEFT JOIN colors c ON pc.color_id = c.color_id
+            LEFT JOIN product_stock ps ON p.product_id = ps.product_id AND c.color_id = ps.color_id
+            LEFT JOIN sizes s ON ps.size_id = s.size_id
+            ORDER BY p.product_id, c.color_id, s.size_id;
         ''')
 
-        products = cur.fetchall()
+        rows = cur.fetchall()
         cur.close()
         conn.close()
 
-        products_list = [
-            {
-                'id': row[0],
-                'brand': row[1],
-                'model': row[2],
-                'category': row[3],
-                'price': float(row[4])
-            } for row in products
-        ]
+        products_map = {}
+        for row in rows:
+            p_id = row[0]
+            if p_id not in products_map:
+                products_map[p_id] = {
+                    'id': p_id,
+                    'brand': row[1],
+                    'model': row[2],
+                    'category': row[3],
+                    'price': float(row[4]),
+                    'description': row[5],
+                    'colors': {}
+                }
+            
+            c_id = row[6]
+            if c_id:
+                if c_id not in products_map[p_id]['colors']:
+                    products_map[p_id]['colors'][c_id] = {
+                        'color_name': row[7],
+                        'image_path': row[8],
+                        'sizes': []
+                    }
+                
+                s_id = row[9]
+                if s_id:
+                    products_map[p_id]['colors'][c_id]['sizes'].append({
+                        'size_label': row[10],
+                        'stock': row[11],
+                        'threshold': row[12],
+                        'status': row[13]
+                    })
+
+        products_list = []
+        for p_data in products_map.values():
+            p_data['colors'] = list(p_data['colors'].values())
+            products_list.append(p_data)
+
         return jsonify({'status': 'success', 'products': products_list}), 200
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
@@ -69,7 +128,28 @@ def get_products():
 #         "model": "Product A",
 #         "category": "Category 1",
 #         "price": 19.99,
-#         "description": "Detailed description of Product A"
+#         "description": "Detailed description of Product A",
+#         "categories": [
+#             "Category 1",
+#             "Category 2",
+#             ...
+#         ],
+#         "colors": [
+#             {
+#                 "color_name": "Red",
+#                 "image_path": "/images/product_a_red.jpg",
+#                 "sizes": [
+#                     {
+#                         "size_label": "UK 3.5",
+#                         "stock": 50,
+#                         "threshold": 5,
+#                         "status": "In Stock"
+#                     },
+#                     ...
+#                 ]
+#             },
+#             ...
+#         ]
 #     }
 # }
 @products_blueprint.route('/products/<int:product_id>', methods=['GET'])
@@ -79,24 +159,55 @@ def get_product_details(product_id):
         cur = conn.cursor()
 
         cur.execute('''
-            SELECT product_id, brand, model, category, price, description
-            FROM products
-            WHERE product_id = %s;
+            SELECT 
+                p.product_id, p.brand, p.model, p.category, p.price, p.description,
+                c.color_id, c.color_name, pc.image_path,
+                s.size_id, s.size_label, ps.stock, ps.threshold, ps.status
+            FROM products p
+            LEFT JOIN product_colors pc ON p.product_id = pc.product_id
+            LEFT JOIN colors c ON pc.color_id = c.color_id
+            LEFT JOIN product_stock ps ON p.product_id = ps.product_id AND c.color_id = ps.color_id
+            LEFT JOIN sizes s ON ps.size_id = s.size_id
+            WHERE p.product_id = %s
+            ORDER BY c.color_id, s.size_id;
         ''', (product_id,))
 
-        product = cur.fetchone()
+        rows = cur.fetchall()
         cur.close()
         conn.close()
 
-        if product:
+        if rows:
+            first_row = rows[0]
             product_details = {
-                'id': product[0],
-                'brand': product[1],
-                'model': product[2],
-                'category': product[3],
-                'price': float(product[4]),
-                'description': product[5]
+                'id': first_row[0],
+                'brand': first_row[1],
+                'model': first_row[2],
+                'category': first_row[3],
+                'price': float(first_row[4]),
+                'description': first_row[5],
+                'colors': {}
             }
+
+            for row in rows:
+                c_id = row[6]
+                if c_id:
+                    if c_id not in product_details['colors']:
+                        product_details['colors'][c_id] = {
+                            'color_name': row[7],
+                            'image_path': row[8],
+                            'sizes': []
+                        }
+                    
+                    s_id = row[9]
+                    if s_id:
+                        product_details['colors'][c_id]['sizes'].append({
+                            'size_label': row[10],
+                            'stock': row[11],
+                            'threshold': row[12],
+                            'status': row[13]
+                        })
+            
+            product_details['colors'] = list(product_details['colors'].values())
             return jsonify({'status': 'success', 'product': product_details}), 200
         else:
             return jsonify({'status': 'error', 'message': 'Product not found'}), 404
