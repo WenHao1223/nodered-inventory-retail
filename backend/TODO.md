@@ -30,9 +30,9 @@ Remove a size from a product color.
 
 4. CATEGORIES / BRANDS
 - `GET /products/categories`
-List all brands.
-- `GET /products/brands`
 List all categories.
+- `GET /products/brands`
+List all brands.
 - `GET /products/brands/:brand/products`
 List all products for a specific brand.
 - `GET /products/categories/:category/products`
