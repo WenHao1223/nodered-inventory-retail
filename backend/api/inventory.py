@@ -319,7 +319,7 @@ def get_low_stock_products():
 # {
 #     "status": "success",
 #     "summary": {
-#         "total_model_quantity": 100,
+#         "total_products": 100,
 #         "total_stock_quantity": 5000,
 #         "low_stock_count": 15
 #     }
