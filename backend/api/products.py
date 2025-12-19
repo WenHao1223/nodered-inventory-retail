@@ -34,11 +34,7 @@ products_blueprint = Blueprint('products', __name__)
 #                     "color_name": "Red",
 #                     "image_path": "/images/product_a_red.jpg",
 #                     "sizes": [
-#                         {
-#                             "size_label": "UK 3.5",
-#                             "stock": 50,
-#                             "threshold": 5,
-#                             "status": "In Stock"
+#                         {8 Stock"
 #                         },
 #                         ...
 #                     ]
