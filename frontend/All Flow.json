@@ -1,0 +1,1857 @@
+[
+    {
+        "id": "cfe4ceb6333e8477",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "669793b96e9a6e2d",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "Overview Stats",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "cfc30d893c2b3093",
+            "66eddf1e18b1a7f1",
+            "17f83021ca0d5b14",
+            "70030ef4c708808e",
+            "42742a4c94e8b140",
+            "bf61d37dbb7b1829"
+        ],
+        "x": 334,
+        "y": 79,
+        "w": 612,
+        "h": 182
+    },
+    {
+        "id": "1dc4a3a60da2966b",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "Add New Model",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "d8db170d04d1cc2f",
+            "742251bb7cb00ee9",
+            "98b73752a39e6d6a",
+            "655c654793c24554",
+            "f5577a1b748441f8",
+            "8bd5139548125794",
+            "86f93cf7073a1074",
+            "bb22daff4296023f",
+            "783ca8c73e04d752",
+            "1a9e5103bfe8bd5e",
+            "23bac7c9a9b8fa8f",
+            "6901ba38b0bb31f0",
+            "28a318a5d63eb7dc",
+            "9eef06b7711a4dcb",
+            "03135a66181df276",
+            "f566b109538f211a",
+            "b309e2a5db89bb37",
+            "acfa1e655dcbcf09",
+            "145c6e33fc803d7f"
+        ],
+        "x": 1034,
+        "y": 439,
+        "w": 632,
+        "h": 522
+    },
+    {
+        "id": "f86c27755d23a494",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "Inventory",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "8400db58d0df9c39",
+            "9e00bcc36fbf01e2",
+            "e9ae91e9ba4e7d8f"
+        ],
+        "x": 354,
+        "y": 319,
+        "w": 532,
+        "h": 82
+    },
+    {
+        "id": "29694b5bbc060852",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "Overall Design",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "13bfea1289429e4d",
+            "8bae7c1663bd5ab2",
+            "457411722808b1dd",
+            "2914f8dbb8012736",
+            "6bae966711a240cb",
+            "ebe689bc03e0ec89",
+            "8cd01f5de4626273"
+        ],
+        "x": 1034,
+        "y": 59,
+        "w": 732,
+        "h": 142
+    },
+    {
+        "id": "68244713746a30a3",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "Chart",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "2bb89fd5da102396",
+            "f40f69a52764d474",
+            "3ae0ad9ae745308c",
+            "36eb169586ee4d63"
+        ],
+        "x": 1054,
+        "y": 219,
+        "w": 532,
+        "h": 182
+    },
+    {
+        "id": "6c2b75cbba5d5bf5",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "Modify Stock",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "7eee7b5d95b64b23",
+            "7b81392a8f75c56c",
+            "8d8d1ba962c12385",
+            "f27e67b11b516ade",
+            "7d4b2d16c69f1d12",
+            "e123258a1954a98f",
+            "a8d25c592b99a0a7",
+            "6e5aaa1314787aba",
+            "18394694147d45be",
+            "c3b093429a9b3467",
+            "3931029fc7cd8f33",
+            "85c425669e4814f6",
+            "7966ecb22a23c9d3",
+            "bd332a3e6d6a633e"
+        ],
+        "x": 254,
+        "y": 459,
+        "w": 732,
+        "h": 442
+    },
+    {
+        "id": "090b1152dae27225",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "3cbc6631bdedb774",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#e99a2b",
+            "bgPage": "#ffffff",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "8ebee9aac0e57555",
+        "type": "ui-page",
+        "name": " ",
+        "ui": "090b1152dae27225",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "default",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "7022e2b0621d0ba0",
+        "type": "ui-group",
+        "name": "Overview Stats",
+        "page": "8ebee9aac0e57555",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "46a336b3f0d02fd7",
+        "type": "ui-group",
+        "name": "Add New Model",
+        "page": "8ebee9aac0e57555",
+        "width": "6",
+        "height": 1,
+        "order": 4,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "514ab047b5beec4a",
+        "type": "ui-group",
+        "name": "Inventory List",
+        "page": "8ebee9aac0e57555",
+        "width": "12",
+        "height": 1,
+        "order": 5,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "b9fd92e5b7707348",
+        "type": "ui-group",
+        "name": "Chart",
+        "page": "8ebee9aac0e57555",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "ec9e1f4a13a15d9a",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "",
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "34b2dc788dfa6968",
+        "type": "ui-group",
+        "name": "Modify Stock",
+        "page": "8ebee9aac0e57555",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "d8db170d04d1cc2f",
+        "type": "ui-button",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Add New Stocks",
+        "label": "Add New Model",
+        "order": 10,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "cta-button",
+        "icon": "mdi-check-circle",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1140,
+        "y": 920,
+        "wires": [
+            [
+                "28a318a5d63eb7dc"
+            ]
+        ]
+    },
+    {
+        "id": "13bfea1289429e4d",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "7022e2b0621d0ba0",
+        "page": "",
+        "ui": "",
+        "name": "Page Logo",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <Teleport v-if=\"mounted\" to=\"#app-bar-title\">\n        <div class=\"brand-container\">\n            \n            <div class=\"brand-logo-box\">\n                <svg viewBox=\"0 0 24 24\" fill=\"white\" width=\"20\" height=\"20\">\n                    <path d=\"M2.5,17.5V13.5C2.5,13.5 3.5,10 7,9C7,9 8,3 12,3C14,3 16,3 17,4C18,5 19,6 19.5,8C20.5,8.5 21.5,9.5 22,11V18H15V17H13V18H11V17H9V18H2.5M17,5C16.5,5 16,5.5 16,6C16,6.5 16.5,7 17,7C17.5,7 18,6.5 18,6C18,5.5 17.5,5 17,5Z\" />\n                </svg>\n            </div>\n\n            <div class=\"brand-text\">\n                SNEAKER<span class=\"brand-highlight\">HUB</span>\n            </div>\n        </div>\n    </Teleport>\n</template>\n\n<script>\nexport default {\n    data() { return { mounted: false } },\n    mounted() { this.mounted = true }\n}\n</script>\n\n<style>\n/* Container for the Logo + Text */\n.brand-container {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    height: 100%;\n}\n\n/* The Black Rounded Box */\n.brand-logo-box {\n    background: #111111;\n    width: 34px;\n    height: 34px;\n    border-radius: 8px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 10px rgba(0,0,0,0.1);\n}\n\n/* The Text Styling */\n.brand-text {\n    font-family: 'Roboto', sans-serif;\n    font-weight: 900;     /* Extra Bold */\n    font-size: 1.35rem;   /* 22px */\n    letter-spacing: 0.5px;\n    color: #111827;       /* Dark Grey */\n    text-transform: uppercase;\n    line-height: 1;\n}\n\n/* The Orange \"HUB\" */\n.brand-highlight {\n    color: #FF5F00;       /* YOUR ACCENT ORANGE */\n}\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1190,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8bae7c1663bd5ab2",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "",
+        "page": "8ebee9aac0e57555",
+        "ui": "",
+        "name": "Global CSS",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<style>\n/* =====================================================\n   Sneaker Hub\n   ===================================================== */\n\n/* ---------- Theme Variables ---------- */\n:root{\n  --accent: #FF5F00;\n  --accent2:#FF8C00;\n  --bg: #f6f7fb;\n  --card:#ffffff;\n  --text:#111827;\n  --muted:#6b7280;\n  --border: rgba(17,24,39,0.10);\n  --shadow: 0 12px 24px rgba(17,24,39,0.06);\n}\n\n/* ---------- Base Page ---------- */\nbody, .v-application{\n  background: var(--bg) !important;\n  color: var(--text) !important;\n}\n\n/* Remove excessive top whitespace */\n.v-application__wrap,\n.v-main,\n.v-container{\n  padding-top: 6px;\n}\n\n/* Reduce gap between dashboard sections */\n.nrdb-ui-group{\n  background: transparent;\n  margin-bottom: 12px;\n}\n\n/* Headings polish */\nh1, h2, h3, .text-h4, .text-h5{\n  letter-spacing: .2px;\n}\n\n/* =====================================================\n   CTA BUTTON\n   ===================================================== */\n.cta-button button,\n.cta-button .v-btn{\n  background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%) !important;\n  color: #fff !important;\n  font-weight: 900 !important;\n  text-transform: uppercase !important;\n  letter-spacing: 0.08em !important;\n  border-radius: 14px !important;\n  box-shadow: 0 12px 24px rgba(255,95,0,0.22) !important;\n  transition: all .2s ease !important;\n}\n\n.cta-button button:hover,\n.cta-button .v-btn:hover{\n  transform: translateY(-2px);\n  box-shadow: 0 16px 30px rgba(255,95,0,0.28) !important;\n}\n\n.cta-button button:active,\n.cta-button .v-btn:active{\n  transform: translateY(1px);\n  box-shadow: 0 8px 16px rgba(0,0,0,0.18) !important;\n}\n\n/* =====================================================\n   INPUTS / DROPDOWNS\n   ===================================================== */\n.v-field{\n  border-radius: 14px !important;\n  background: #fff !important;\n  box-shadow: 0 4px 14px rgba(17,24,39,0.05) !important;\n}\n\n.v-field__outline{\n  --v-field-border-opacity: 0.14;\n}\n\n.v-field--focused{\n  box-shadow: 0 0 0 3px rgba(255,95,0,0.18) !important;\n}\n\n.v-label{\n  color: var(--muted) !important;\n}\n\n/* =====================================================\n   INVENTORY TABLE\n   ===================================================== */\n.nrdb-ui-table,\n.nrdb-ui-table-container{\n  background: #ffffff !important;\n  border-radius: 16px !important;\n  border: 1px solid rgba(17,24,39,0.10) !important;\n  box-shadow: var(--shadow) !important;\n  padding: 8px !important;\n}\n\n/* Table header */\n.nrdb-ui-table thead th{\n  background: #f3f4f6 !important;\n  font-weight: 900 !important;\n  font-size: 0.78rem !important;\n  text-transform: uppercase !important;\n  color: #111827 !important;\n  border-bottom: 1px solid rgba(0,0,0,0.06) !important;\n}\n\n/* Rows */\n.nrdb-ui-table tbody tr{\n  background: #ffffff !important;\n  transition: background .15s ease;\n}\n\n.nrdb-ui-table tbody tr:hover{\n  background: rgba(255,95,0,0.06) !important;\n  cursor: pointer;\n}\n\n/* Cells */\n.nrdb-ui-table td{\n  padding: 10px 12px !important;\n}\n\n/* Search bar */\n.nrdb-ui-table .v-text-field{\n  border-radius: 14px !important;\n  background: #fff !important;\n  box-shadow: 0 4px 14px rgba(17,24,39,0.05) !important;\n}\n\n/* =====================================================\n   Dividers & Navbar\n   ===================================================== */\nhr, .v-divider{\n  opacity: 0.12 !important;\n}\n\n.v-app-bar{\n  background: #fff !important;\n  border-bottom: 1px solid rgba(17,24,39,0.08) !important;\n}\n\n/* Section title spacing */\n.nrdb-ui-group-title{\n  margin: 6px 0 10px !important;\n}\n\n/* Fix the Menu/Hamburger Button Color */\n.v-app-bar .v-btn--icon {\n    color: #111827 !important;\n}\n\n/* =====================================================\n   KPI Tiles\n   ===================================================== */\n.kpi-tile{\n  background: #ffffff;\n  border: 1px solid rgba(17,24,39,0.10);\n  border-left: 6px solid var(--accent);\n  border-radius: 18px;\n  box-shadow: 0 10px 22px rgba(17,24,39,0.06);\n  height: 120px;\n  padding: 18px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n\n.kpi-icon{\n  font-size: 22px;\n}\n\n.nrdb-ui-card,\n.nrdb-ui-widget,\n.nrdb-ui-group-content{\n  overflow: visible !important;\n}\n\n/* KPI Tiles */\n.kpi-tile{\n  background: #ffffff;\n  border: 1px solid rgba(17,24,39,0.10);\n  border-left: 6px solid var(--accent);\n  border-radius: 18px;\n  box-shadow: 0 10px 22px rgba(17,24,39,0.06);\n  min-height: 104px;\n  padding: 20px 18px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n\n.kpi-value{\n  font-size: 2rem;\n  font-weight: 900;\n  color: var(--text);\n}\n\n\n/* =====================================================\n   Header Tittle\n   ===================================================== */\n\n.premium-header {\n    display: flex;\n    align-items: center;\n    margin-bottom: 15px;\n    margin-top: 10px;\n}\n.premium-header-line {\n    width: 6px;\n    height: 24px;\n    background: var(--accent);\n    border-radius: 4px;\n    margin-right: 12px;\n}\n.premium-header-text {\n    font-size: 1.1rem;\n    font-weight: 800;\n    text-transform: uppercase;\n    letter-spacing: 1px;\n    color: #374151;\n}\n\n/* =====================================================\n   END\n   ===================================================== */\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "widget:page",
+        "className": "",
+        "x": 1390,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "66eddf1e18b1a7f1",
+        "type": "http request",
+        "z": "cfe4ceb6333e8477",
+        "g": "669793b96e9a6e2d",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:8000/inventory/summary",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 670,
+        "y": 120,
+        "wires": [
+            [
+                "cfc30d893c2b3093"
+            ]
+        ]
+    },
+    {
+        "id": "cfc30d893c2b3093",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "669793b96e9a6e2d",
+        "name": "function 1",
+        "func": "const s = msg.payload?.summary || {};\n\nmsg.payload = {\n  total_products: s.total_products ?? 0,\n  total_stock_quantity: s.total_stock_quantity ?? 0,\n  low_stock_count: s.low_stock_count ?? 0\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 120,
+        "wires": [
+            [
+                "42742a4c94e8b140",
+                "70030ef4c708808e",
+                "bf61d37dbb7b1829"
+            ]
+        ]
+    },
+    {
+        "id": "17f83021ca0d5b14",
+        "type": "inject",
+        "z": "cfe4ceb6333e8477",
+        "g": "669793b96e9a6e2d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "66eddf1e18b1a7f1",
+                "e9ae91e9ba4e7d8f"
+            ]
+        ]
+    },
+    {
+        "id": "8400db58d0df9c39",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "f86c27755d23a494",
+        "name": "function 2",
+        "func": "const products = msg.payload.products || [];\n\nlet rows = [];\n\nproducts.forEach(p => {\n    const base = {\n        product_id: p.id,\n        brand: p.brand,\n        model: p.model,\n        category: p.category,\n        price: p.price\n    };\n\n    // If product has colors\n    if (Array.isArray(p.colors) && p.colors.length > 0) {\n        p.colors.forEach(c => {\n            const colorName = c.color_name;\n\n            // If color has sizes\n            if (Array.isArray(c.sizes) && c.sizes.length > 0) {\n                c.sizes.forEach(s => {\n                    rows.push({\n                        ...base,\n                        color: colorName,\n                        size_label: s.size_label,\n                        stock: s.stock,\n                        threshold: s.threshold,\n                        status: s.status\n                    });\n                });\n            } else {\n                // Color exists but no size\n                rows.push({\n                    ...base,\n                    color: colorName,\n                    size_label: \"-\",\n                    stock: \"-\",\n                    threshold: \"-\",\n                    status: \"-\"\n                });\n            }\n        });\n    } else {\n        // Product without colors\n        rows.push({\n            ...base,\n            color: \"-\",\n            size_label: \"-\",\n            stock: \"-\",\n            threshold: \"-\",\n            status: \"-\"\n        });\n    }\n});\n\nmsg.payload = rows;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 360,
+        "wires": [
+            [
+                "9e00bcc36fbf01e2"
+            ]
+        ]
+    },
+    {
+        "id": "9e00bcc36fbf01e2",
+        "type": "ui-table",
+        "z": "cfe4ceb6333e8477",
+        "g": "f86c27755d23a494",
+        "group": "514ab047b5beec4a",
+        "name": "Inventory List",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 790,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e9ae91e9ba4e7d8f",
+        "type": "http request",
+        "z": "cfe4ceb6333e8477",
+        "g": "f86c27755d23a494",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:8000/products",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 360,
+        "wires": [
+            [
+                "8400db58d0df9c39",
+                "2bb89fd5da102396",
+                "3ae0ad9ae745308c",
+                "6e5aaa1314787aba"
+            ]
+        ]
+    },
+    {
+        "id": "742251bb7cb00ee9",
+        "type": "ui-text-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Price",
+        "label": "Price",
+        "order": 5,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1510,
+        "y": 580,
+        "wires": [
+            [
+                "bb22daff4296023f"
+            ]
+        ]
+    },
+    {
+        "id": "98b73752a39e6d6a",
+        "type": "ui-text-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Brand",
+        "label": "Brand",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1190,
+        "y": 480,
+        "wires": [
+            [
+                "f5577a1b748441f8"
+            ]
+        ]
+    },
+    {
+        "id": "655c654793c24554",
+        "type": "ui-number-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Threshold",
+        "label": "Threshold",
+        "order": 9,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": 1,
+        "tooltip": "",
+        "passthru": true,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 1520,
+        "y": 780,
+        "wires": [
+            [
+                "6901ba38b0bb31f0"
+            ]
+        ]
+    },
+    {
+        "id": "f5577a1b748441f8",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.brand",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1170,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8bd5139548125794",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.model",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1450,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "86f93cf7073a1074",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.category",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1200,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bb22daff4296023f",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.price",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1470,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "783ca8c73e04d752",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.color_name",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1170,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1a9e5103bfe8bd5e",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.size_label",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1530,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "23bac7c9a9b8fa8f",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.stock",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1230,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6901ba38b0bb31f0",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "form.threshold",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1520,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "28a318a5d63eb7dc",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "function 3",
+        "func": "// 1. Retrieve the values you saved in the \"flow\" memory\nvar brand = flow.get(\"form.brand\");\nvar model = flow.get(\"form.model\");\nvar category = flow.get(\"form.category\");\nvar price = flow.get(\"form.price\");\nvar color = flow.get(\"form.color_name\");\nvar size = flow.get(\"form.size_label\");\nvar stock = flow.get(\"form.stock\");\nvar threshold = flow.get(\"form.threshold\");\n\n// 2. Build the JSON Structure strictly matching your Python API\nmsg.payload = {\n    \"brand\": brand,\n    \"model\": model,\n    \"category\": category,\n    \"price\": parseFloat(price), // Ensure it's a number\n    \n    \"description\": \"Standard Product - \" + model, \n    \n    \"colors\": [\n        {\n            \"color_name\": color,\n            \"image_path\": brand + \"_\" + model + \"_\" + color + \"_\"+ size + \"_placeholder.png\", // Dummy image path\n            \"sizes\": [\n                {\n                    \"size_label\": size,\n                    \"stock\": parseInt(stock),      // Ensure it's an integer\n                    \"threshold\": parseInt(threshold) // Ensure it's an integer\n                }\n            ]\n        }\n    ]\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1340,
+        "y": 920,
+        "wires": [
+            [
+                "9eef06b7711a4dcb"
+            ]
+        ]
+    },
+    {
+        "id": "9eef06b7711a4dcb",
+        "type": "http request",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:8000/products",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1510,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "03135a66181df276",
+        "type": "ui-text-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Category",
+        "label": "Category",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1180,
+        "y": 580,
+        "wires": [
+            [
+                "86f93cf7073a1074"
+            ]
+        ]
+    },
+    {
+        "id": "f566b109538f211a",
+        "type": "ui-text-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Model",
+        "label": "Model",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1410,
+        "y": 480,
+        "wires": [
+            [
+                "8bd5139548125794"
+            ]
+        ]
+    },
+    {
+        "id": "b309e2a5db89bb37",
+        "type": "ui-text-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Color",
+        "label": "Colour",
+        "order": 6,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1230,
+        "y": 680,
+        "wires": [
+            [
+                "783ca8c73e04d752"
+            ]
+        ]
+    },
+    {
+        "id": "acfa1e655dcbcf09",
+        "type": "ui-text-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Size",
+        "label": "Size",
+        "order": 7,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1570,
+        "y": 680,
+        "wires": [
+            [
+                "1a9e5103bfe8bd5e"
+            ]
+        ]
+    },
+    {
+        "id": "2bb89fd5da102396",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "68244713746a30a3",
+        "name": "function 4",
+        "func": "// 1. Get products list\nvar products = msg.payload.products || [];\n\n// 2. Count the statuses\nvar inStock = 0;\nvar lowStock = 0;\nvar outStock = 0;\n\nproducts.forEach(p => {\n    if (p.colors) {\n        p.colors.forEach(c => {\n            if (c.sizes) {\n                c.sizes.forEach(s => {\n                    var status = s.status || \"Out of Stock\";\n                    if (status === \"In Stock\") inStock++;\n                    else if (status === \"Low Stock\") lowStock++;\n                    else if (status === \"Out of Stock\") outStock++;\n                });\n            }\n        });\n    }\n});\n\n// 3.\nmsg.payload =\n[\n    { \"key\": \"In Stock\", \"value\": inStock },\n    { \"key\": \"Low Stock\", \"value\": lowStock },\n    { \"key\": \"Out of Stock\", \"value\": outStock },\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1140,
+        "y": 260,
+        "wires": [
+            [
+                "f40f69a52764d474"
+            ]
+        ]
+    },
+    {
+        "id": "f40f69a52764d474",
+        "type": "ui-chart",
+        "z": "cfe4ceb6333e8477",
+        "g": "68244713746a30a3",
+        "group": "b9fd92e5b7707348",
+        "name": "Stock Status",
+        "label": "Stock Status",
+        "order": 3,
+        "chartType": "pie",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "key",
+        "xAxisPropertyType": "property",
+        "xAxisType": "radial",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "value",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1410,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3ae0ad9ae745308c",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "68244713746a30a3",
+        "name": "function 5",
+        "func": "// 1. Get products list\nvar products = msg.payload.products || [];\n\n// 2. Tally up stock for each brand\nvar brandCounts = {};\n\nproducts.forEach(p => {\n    var brand = p.brand || \"Unknown\";\n    \n    // Initialize if we haven't seen this brand yet\n    if (!brandCounts[brand]) {\n        brandCounts[brand] = 0;\n    }\n\n    // Drill down to sum the stock\n    if (p.colors) {\n        p.colors.forEach(c => {\n            if (c.sizes) {\n                c.sizes.forEach(s => {\n                    // Add this size's stock to the brand total\n                    brandCounts[brand] += (s.stock || 0);\n                });\n            }\n        });\n    }\n});\n\n// 3. CONVERT TO YOUR \"KEY/VALUE\" SYNTAX\nvar formattedData = [];\n\nObject.keys(brandCounts).forEach(function(brand) {\n    formattedData.push({\n        \"key\": brand,\n        \"value\": brandCounts[brand]\n    });\n});\n\nmsg.payload = formattedData;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1140,
+        "y": 360,
+        "wires": [
+            [
+                "36eb169586ee4d63"
+            ]
+        ]
+    },
+    {
+        "id": "36eb169586ee4d63",
+        "type": "ui-chart",
+        "z": "cfe4ceb6333e8477",
+        "g": "68244713746a30a3",
+        "group": "b9fd92e5b7707348",
+        "name": "Stock Quantity by Brand",
+        "label": "Stock Quantity by Brand",
+        "order": 2,
+        "chartType": "bar",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "key",
+        "xAxisPropertyType": "property",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "value",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1450,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "145c6e33fc803d7f",
+        "type": "ui-number-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "1dc4a3a60da2966b",
+        "group": "46a336b3f0d02fd7",
+        "name": "Stock",
+        "label": "Stock",
+        "order": 8,
+        "width": "3",
+        "height": "1",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": 1,
+        "tooltip": "",
+        "passthru": true,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 1210,
+        "y": 780,
+        "wires": [
+            [
+                "23bac7c9a9b8fa8f"
+            ]
+        ]
+    },
+    {
+        "id": "7eee7b5d95b64b23",
+        "type": "ui-dropdown",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "group": "34b2dc788dfa6968",
+        "name": "Select Color",
+        "label": "Select Color",
+        "tooltip": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "",
+                "value": "",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 550,
+        "y": 660,
+        "wires": [
+            [
+                "85c425669e4814f6"
+            ]
+        ]
+    },
+    {
+        "id": "7b81392a8f75c56c",
+        "type": "ui-dropdown",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "group": "34b2dc788dfa6968",
+        "name": "Select Product ID",
+        "label": "Select Product ID",
+        "tooltip": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "",
+                "value": "",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 750,
+        "y": 580,
+        "wires": [
+            [
+                "3931029fc7cd8f33"
+            ]
+        ]
+    },
+    {
+        "id": "8d8d1ba962c12385",
+        "type": "ui-dropdown",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "group": "34b2dc788dfa6968",
+        "name": "Select Size",
+        "label": "Select Size",
+        "tooltip": "",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "",
+                "value": "",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 890,
+        "y": 660,
+        "wires": [
+            [
+                "7966ecb22a23c9d3"
+            ]
+        ]
+    },
+    {
+        "id": "f27e67b11b516ade",
+        "type": "ui-number-input",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "group": "34b2dc788dfa6968",
+        "name": "Stock Quantity",
+        "label": "Stock Quantity",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "-100",
+        "max": "100",
+        "step": 1,
+        "tooltip": "",
+        "passthru": true,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 400,
+        "y": 800,
+        "wires": [
+            [
+                "bd332a3e6d6a633e"
+            ]
+        ]
+    },
+    {
+        "id": "7d4b2d16c69f1d12",
+        "type": "ui-button",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "group": "34b2dc788dfa6968",
+        "name": "Modify Stock",
+        "label": "Modify Stock",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "cta-button",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 390,
+        "y": 860,
+        "wires": [
+            [
+                "e123258a1954a98f"
+            ]
+        ]
+    },
+    {
+        "id": "e123258a1954a98f",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "function 6",
+        "func": "// 1. Retrieve the saved selections\nvar pid = flow.get(\"restock_pid\");\nvar cName = flow.get(\"restock_color_name\");\nvar sLabel = flow.get(\"restock_size_label\");\nvar qty = flow.get(\"restock_qty\");\n\n// 2. Safety Check\nif (!pid || !cName || !sLabel || !qty) {\n    node.warn(\"Missing data for restock\");\n    return null;\n}\n\n// 3. Build the Payload for your NEW API\nmsg.payload = {\n    \"product_id\": pid,\n    \"color_name\": cName,   \n    \"size_label\": sLabel,  \n    \"adjustment\": parseInt(qty)\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 860,
+        "wires": [
+            [
+                "a8d25c592b99a0a7"
+            ]
+        ]
+    },
+    {
+        "id": "a8d25c592b99a0a7",
+        "type": "http request",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "",
+        "method": "PUT",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://localhost:8000/inventory/relative",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 750,
+        "y": 860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6e5aaa1314787aba",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "all_products",
+                "pt": "flow",
+                "to": "payload.products",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 380,
+        "y": 500,
+        "wires": [
+            [
+                "c3b093429a9b3467"
+            ]
+        ]
+    },
+    {
+        "id": "18394694147d45be",
+        "type": "inject",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 370,
+        "y": 580,
+        "wires": [
+            [
+                "c3b093429a9b3467"
+            ]
+        ]
+    },
+    {
+        "id": "c3b093429a9b3467",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "function 7",
+        "func": "// We still need Product ID because your API asks for \"product_id\"\nvar products = flow.get(\"all_products\") || [];\n\nmsg.options = products.map(function(p) {\n    return {\n        label: p.brand + \" \" + p.model,\n        value: p.id // Keep ID for the Product\n    };\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 580,
+        "wires": [
+            [
+                "7b81392a8f75c56c"
+            ]
+        ]
+    },
+    {
+        "id": "3931029fc7cd8f33",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "function 8",
+        "func": "var pid = msg.payload; \nflow.set(\"restock_pid\", pid); \n\nvar products = flow.get(\"all_products\");\nvar p = products.find(x => x.id === pid);\n\nif (p && p.colors) {\n    msg.options = p.colors.map(function(c) {\n        return {\n            label: c.color_name,\n            value: c.color_name \n        };\n    });\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 660,
+        "wires": [
+            [
+                "7eee7b5d95b64b23"
+            ]
+        ]
+    },
+    {
+        "id": "85c425669e4814f6",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "function 9",
+        "func": "var cName = msg.payload;\nflow.set(\"restock_color_name\", cName); // Save Color Name\n\nvar products = flow.get(\"all_products\");\nvar pid = flow.get(\"restock_pid\");\n\n// Find Product -> Find Color (By Name) -> Get Sizes\nvar p = products.find(x => x.id === pid);\nvar c = p.colors.find(x => x.color_name === cName);\n\nif (c && c.sizes) {\n    msg.options = c.sizes.map(function(s) {\n        return {\n            label: s.size_label + \" (Curr: \" + s.stock + \")\",\n            value: s.size_label \n        };\n    });\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 660,
+        "wires": [
+            [
+                "8d8d1ba962c12385"
+            ]
+        ]
+    },
+    {
+        "id": "7966ecb22a23c9d3",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "restock_size_label",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 420,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bd332a3e6d6a633e",
+        "type": "change",
+        "z": "cfe4ceb6333e8477",
+        "g": "6c2b75cbba5d5bf5",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "restock_qty",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "42742a4c94e8b140",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "669793b96e9a6e2d",
+        "group": "7022e2b0621d0ba0",
+        "page": "",
+        "ui": "",
+        "name": "Total Model",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "head": "",
+        "format": "<div class=\"kpi-tile\">\n    <div style=\"display:flex; justify-content:space-between; align-items:center;\">\n        <div class=\"kpi-title\">Total Models</div>\n        <i class=\"mdi mdi-shoe-sneaker kpi-icon\" style=\"color:#FF5F00\"></i>\n    </div>\n    <div class=\"kpi-value\">\n        {{ msg.payload.total_products }}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 450,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bf61d37dbb7b1829",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "669793b96e9a6e2d",
+        "group": "7022e2b0621d0ba0",
+        "page": "",
+        "ui": "",
+        "name": "Add Stock Alert",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "head": "",
+        "format": "<div class=\"kpi-tile\" :style=\"msg.payload.low_stock_count > 0 ? 'border-left: 6px solid #D50000' : ''\">\n    <div style=\"display:flex; justify-content:space-between; align-items:center;\">\n        <div class=\"kpi-title\">Low Stock Alerts</div>\n        <i class=\"mdi mdi-alert-circle kpi-icon\" :style=\"msg.payload.low_stock_count > 0 ? 'color:#D50000' : 'color:green'\"></i>\n    </div>\n    <div class=\"kpi-value\">\n        {{ msg.payload.low_stock_count }}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 840,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "70030ef4c708808e",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "669793b96e9a6e2d",
+        "group": "7022e2b0621d0ba0",
+        "page": "",
+        "ui": "",
+        "name": "Total Stock Quantity",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "head": "",
+        "format": "<div class=\"kpi-tile\">\n    <div style=\"display:flex; justify-content:space-between; align-items:center;\">\n        <div class=\"kpi-title\">Total Pairs</div>\n        <i class=\"mdi mdi-archive kpi-icon\" style=\"color:#FF8C00\"></i>\n    </div>\n    <div class=\"kpi-value\">\n        {{ msg.payload.total_stock_quantity }}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 640,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "457411722808b1dd",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "b9fd92e5b7707348",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<div class=\"premium-header\">\n    <div class=\"premium-header-line\"></div>\n    <div class=\"premium-header-text\">Chart Analytics</div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1120,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2914f8dbb8012736",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "46a336b3f0d02fd7",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<div class=\"premium-header\">\n    <div class=\"premium-header-line\"></div>\n    <div class=\"premium-header-text\">Add New Model</div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1260,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6bae966711a240cb",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "514ab047b5beec4a",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<div class=\"premium-header\">\n    <div class=\"premium-header-line\"></div>\n    <div class=\"premium-header-text\">Inventory List</div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1400,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ebe689bc03e0ec89",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "34b2dc788dfa6968",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<div class=\"premium-header\">\n    <div class=\"premium-header-line\"></div>\n    <div class=\"premium-header-text\">Modify Stock</div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1540,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8cd01f5de4626273",
+        "type": "ui-template",
+        "z": "cfe4ceb6333e8477",
+        "g": "29694b5bbc060852",
+        "group": "7022e2b0621d0ba0",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<div class=\"premium-header\">\n    <div class=\"premium-header-line\"></div>\n    <div class=\"premium-header-text\">Overview Stats</div>\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1680,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e2d5c4975a619107",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.0",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
