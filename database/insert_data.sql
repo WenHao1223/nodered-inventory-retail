@@ -27,7 +27,6 @@ VALUES
 ('Nike', 'P-6000', 'Unisex Shoes', 389.00,'The Nike P-6000 draws on the 2006 Nike Air Pegasus, bringing you a mash-up of iconic style that is breathable, comfortable and evocative of that early-2000s vibe.'),
 ('Nike', 'Air Max Phenomenas', 'Men''s Shoes', 499.00, 'Inspired by the original low-profile tennis shoes, this Nike Killshot 2 upgrade uses glossy synthetic leather and detachable fold-over tongue flaps to create a fresh take on an old-school look. And it wouldn''t be a tennis shoe without the rubber sole''s reliable traction.'),
 ('New Balance', '1000 Series', 'Unisex Shoes', 399.00, 'The reissued 1000 brings a turn of the millennium classic out of the archives. Originally released in 1999, the 1000 embodied the era''s bold, futuristic styling with a streamlined, yet intricately detailed design. The standard mesh upper and suede overlay design is inverted, with mesh underlays, emerging from the more prominent overlay panels, for a refined, tech-inspired look. A segmented sole unit features ABZORB cushioning at the heel and forefoot, with a Stability Web midfoot shank.'),
-('New Balance', '1906R Series', 'Men''s Shoes', 569.00, 'The 1906R, like its cousins the 2002R and the 860v2, is led by a sole unit featuring a combination of flexible ACTEVA LITE cushioning, shock absorbing N-ergy, and segmented ABZORB SBS pods at the heel. This hi-tech approach is also reflected in the 1906R''s upper design, which features open-holed mesh and a series of curvilinear synthetic overlays. This distinctive take on the era''s design conventions offers a refined execution of high-performance heritage.'),
 ('New Balance', '5740 Series', 'Women''s Shoes', 569.00, 'If we only made one running shoe, it would be the Fresh Foam X 1080. The unique combination of reliable comfort and high performance offers versatility that spans from every day to race day. The Fresh Foam X midsole cushioning is built for smooth transitions from landing to push-off, while a soft, premium upper provides support and breathability. Updates to the v14 include a new, triple jacquard mesh upper with increased breathability in key areas, an updated outsole for a propulsive feeling, and additional rubber in high wear areas for added durability.'),
 ('Adidas', 'Ultimashow 2.0 Shoes', 'Men''s Shoes', 249.00, 'Built for pillow-soft comfort, the adidas Ultimashow 2.0 shoes take your weekend style from running errands to rooftop sunsets. A Cloudfoam midsole delivers lightweight cushioning as you dash between brunch dates and shopping sprees. Iconic TPU details and a mesh upper add street-ready style while keeping your feet cool. This product features at least 20% recycled materials. By reusing materials that have already been created, we help to reduce waste and our reliance on finite resources and reduce the footprint of the products we make.'),
 ('Adidas', 'Superstar Shoes', 'Women''s Shoes', 499.00, 'Although they made their debut on the hardwood, the adidas Campus shoes were quickly adopted just about everywhere else. With this pair, we move the iconic silhouette in another direction and add modern materials, colours and proportions. They''re done with a premium leather upper lined with soft textile terry fabric, with all of it riding on an off-white midsole — a clear connect to the Campus legacy.'),
@@ -35,17 +34,17 @@ VALUES
 
 INSERT INTO PRODUCT_COLORS (product_id, color_id, image_path)
 VALUES
-(1, 1, 'a'),
-(2, 1, 'b'),
-(2, 2, 'c'),
-(3, 1, 'd'),
-(4, 1, 'e'),
-(6, 3, 'f'),
-(6, 2, 'g'),
-(7, 1, 'h'),
-(7, 2, 'i'),
-(8, 3, 'j'),
-(9, 4, 'k');
+(1, 1, 'images/nike_phenomena_black.jpg'),
+(2, 1, 'images/nike_p6000_black.jpg'),
+(2, 2, 'images/nike_p6000_white.jpg'),
+(3, 1, 'images/nike_mens_black.jpg'),
+(4, 1, 'images/nb_1000_black.jpg'),
+(5, 3, 'images/nb_5740_blue.jpg'),
+(5, 2, 'images/nb_5740_white.jpg'),
+(6, 1, 'images/adi_ultima_black.jpg'),
+(6, 2, 'images/adi_ultima_white.jpg'),
+(7, 3, 'images/adi_super_blue.jpg'),
+(8, 4, 'images/adi_disney_sky.jpg');
 
 -- PRODUCT 1 — Nike Air Max Phenomena (3 Sizes: UK 6, 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
@@ -64,23 +63,23 @@ INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
 (4, 1, 2), (4, 1, 3); -- Black
 
--- PRODUCT 6 — New Balance 5740 (2 Sizes: UK 6, 7)
+-- PRODUCT 5 — New Balance 5740 (2 Sizes: UK 6, 7)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(6, 3, 1), (6, 3, 2), -- Blue
-(6, 2, 1), (6, 2, 2); -- White
+(5, 3, 1), (5, 3, 2), -- Blue
+(5, 2, 1), (5, 2, 2); -- White
 
--- PRODUCT 7 — Adidas Ultimashow (2 Sizes: UK 7, 8)
+-- PRODUCT 6 — Adidas Ultimashow (2 Sizes: UK 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(7, 1, 2), (7, 1, 3), -- Black
-(7, 2, 2), (7, 2, 3); -- White
+(6, 1, 2), (6, 1, 3), -- Black
+(6, 2, 2), (6, 2, 3); -- White
 
--- PRODUCT 8 — Adidas Superstar (3 Sizes: UK 6, 7, 8)
+-- PRODUCT 7 — Adidas Superstar (3 Sizes: UK 6, 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(8, 3, 1), (8, 3, 2), (8, 3, 3); -- Blue
+(7, 3, 1), (7, 3, 2), (7, 3, 3); -- Blue
 
--- PRODUCT 9 — Adidas Disney (1 Size: UK 13C)
+-- PRODUCT 8 — Adidas Disney (1 Size: UK 13C)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(9, 4, 4);
+(8, 4, 4);
 
 -- PRODUCT 1 — Nike Air Max Phenomena in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
@@ -110,32 +109,32 @@ INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALU
 (4, 1, 2, 37, 30), -- UK 7
 (4, 1, 3, 55, 35); -- UK 8
 
--- PRODUCT 6 — New Balance 5740 in Blue
+-- PRODUCT 5 — New Balance 5740 in Blue
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(6, 3, 1, 63, 25), -- UK 6
-(6, 3, 2, 17, 15); -- UK 7
+(5, 3, 1, 63, 25), -- UK 6
+(5, 3, 2, 17, 15); -- UK 7
 
--- PRODUCT 6 — New Balance 5740 in White
+-- PRODUCT 5 — New Balance 5740 in White
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(6, 2, 1, 14, 25), -- UK 6
-(6, 2, 2, 37, 30); -- UK 7
+(5, 2, 1, 14, 25), -- UK 6
+(5, 2, 2, 37, 30); -- UK 7
 
--- PRODUCT 7 — Adidas Ultimashow in Black
+-- PRODUCT 6 — Adidas Ultimashow in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(7, 1, 2, 38, 20), -- UK 7
-(7, 1, 3, 7, 20);  -- UK 8
+(6, 1, 2, 38, 20), -- UK 7
+(6, 1, 3, 7, 20);  -- UK 8
 
--- PRODUCT 7 — Adidas Ultimashow in White
+-- PRODUCT 6 — Adidas Ultimashow in White
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(7, 2, 2, 27, 15), -- UK 7
-(7, 2, 3, 60, 20); -- UK 8
+(6, 2, 2, 27, 15), -- UK 7
+(6, 2, 3, 60, 20); -- UK 8
 
--- PRODUCT 8 — Adidas Superstar in Blue
+-- PRODUCT 7 — Adidas Superstar in Blue
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(8, 3, 1, 55, 25), -- UK 6
-(8, 3, 2, 19, 15), -- UK 7
-(8, 3, 3, 63, 30); -- UK 8
+(7, 3, 1, 55, 25), -- UK 6
+(7, 3, 2, 19, 15), -- UK 7
+(7, 3, 3, 63, 30); -- UK 8
 
--- PRODUCT 9 — Adidas Disney in Crystal Sky
+-- PRODUCT 8 — Adidas Disney in Crystal Sky
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(9, 4, 4, 70, 20); -- UK 13C
+(8, 4, 4, 70, 20); -- UK 13C
