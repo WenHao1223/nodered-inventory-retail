@@ -381,19 +381,32 @@ def add_product():
         if existing_category:
             category = existing_category[0]
 
-        # Insert into PRODUCTS
+        # Check if product already exists (same brand and model)
         cur.execute('''
-            INSERT INTO products (brand, model, category, price, description) 
-            VALUES (%s, %s, %s, %s, %s) 
-            RETURNING product_id;
-        ''', (brand, model, category, price, description))
-        new_product_id = cur.fetchone()[0]
+            SELECT product_id
+            FROM products
+            WHERE LOWER(TRIM(brand)) = LOWER(TRIM(%s))
+              AND LOWER(TRIM(model)) = LOWER(TRIM(%s));
+        ''', (brand, model))
+        result = cur.fetchone()
+        
+        if result:
+            product_id = result[0]
+        else:
+            # Insert new product
+            cur.execute('''
+                INSERT INTO products (brand, model, category, price, description) 
+                VALUES (%s, %s, %s, %s, %s) 
+                RETURNING product_id;
+            ''', (brand, model, category, price, description))
+            product_id = cur.fetchone()[0]
 
         for color in colors:
             color_name = color['color_name']
             image_path = color['image_path']
             sizes = color['sizes']
 
+            # Get or create color
             cur.execute('SELECT color_id FROM colors WHERE color_name ILIKE %s;', (color_name,))
             color_row = cur.fetchone()
             if color_row:
@@ -406,11 +419,18 @@ def add_product():
                 ''', (color_name,))
                 color_id = cur.fetchone()[0]
 
-            # Insert into PRODUCT_COLORS
+            # Check if product_color combination exists
             cur.execute('''
-                INSERT INTO product_colors (product_id, color_id, image_path) 
-                VALUES (%s, %s, %s);
-            ''', (new_product_id, color_id, image_path))
+                SELECT 1 FROM product_colors
+                WHERE product_id = %s AND color_id = %s;
+            ''', (product_id, color_id))
+            
+            if not cur.fetchone():
+                # Insert into PRODUCT_COLORS only if it doesn't exist
+                cur.execute('''
+                    INSERT INTO product_colors (product_id, color_id, image_path) 
+                    VALUES (%s, %s, %s);
+                ''', (product_id, color_id, image_path))
 
             for size in sizes:
                 size_label = size['size_label']
@@ -418,6 +438,7 @@ def add_product():
                 threshold = size['threshold']
                 status = 'In Stock' if stock > threshold else 'Out of Stock' if stock == 0 else 'Low Stock'
 
+                # Get or create size
                 cur.execute('SELECT size_id FROM sizes WHERE size_label ILIKE %s;', (size_label,))
                 size_row = cur.fetchone()
                 if size_row:
@@ -430,23 +451,30 @@ def add_product():
                     )
                     size_id = cur.fetchone()[0]
                 
-                # Insert into PRODUCT_COLOR_SIZES
+                # Check if product_color_size combination exists
                 cur.execute('''
-                    INSERT INTO product_color_sizes (product_id, color_id, size_id) 
-                    VALUES (%s, %s, %s);
-                ''', (new_product_id, color_id, size_id))
+                    SELECT 1 FROM product_color_sizes
+                    WHERE product_id = %s AND color_id = %s AND size_id = %s;
+                ''', (product_id, color_id, size_id))
+                
+                if not cur.fetchone():
+                    # Insert into PRODUCT_COLOR_SIZES only if it doesn't exist
+                    cur.execute('''
+                        INSERT INTO product_color_sizes (product_id, color_id, size_id) 
+                        VALUES (%s, %s, %s);
+                    ''', (product_id, color_id, size_id))
 
-                # Insert into PRODUCT_STOCK
-                cur.execute('''
-                    INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold, status) 
-                    VALUES (%s, %s, %s, %s, %s, %s);
-                ''', (new_product_id, color_id, size_id, stock, threshold, status))
+                    # Insert into PRODUCT_STOCK
+                    cur.execute('''
+                        INSERT INTO product_stock (product_id, color_id, size_id, stock, threshold, status) 
+                        VALUES (%s, %s, %s, %s, %s, %s);
+                    ''', (product_id, color_id, size_id, stock, threshold, status))
 
         conn.commit()
         cur.close()
         conn.close()
 
-        return jsonify({'status': 'success', 'product_id': new_product_id}), 201
+        return jsonify({'status': 'success', 'product_id': product_id}), 201
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
     
