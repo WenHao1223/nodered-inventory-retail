@@ -4,11 +4,7 @@ INSERT INTO COLORS (color_name)
 VALUES
 ('Black'),
 ('White'),
-('Burgundy Crush'),
-('Sea Salt'),
-('Silver'),
 ('Blue'),
-('Grey'),
 ('Crystal Sky');
 
 INSERT INTO SIZES (size_label)
@@ -16,8 +12,6 @@ VALUES
 ('UK 6'),
 ('UK 7'),
 ('UK 8'),
-('UK 9'),
-('UK 10'),
 ('UK 13C')
 ON CONFLICT (size_label) DO NOTHING;
 
@@ -42,104 +36,106 @@ VALUES
 INSERT INTO PRODUCT_COLORS (product_id, color_id, image_path)
 VALUES
 (1, 1, 'a'),
-(1, 3, 'b'),
-(2, 1, 'c'),
-(2, 2, 'd'),
-(3, 1, 'e'),
-(4, 1, 'f'),
-(4, 4, 'g'),
-(5, 5, 'h'),
-(6, 6, 'i'),
-(6, 2, 'j'),
-(7, 1, 'k'),
-(7, 2, 'l'),
-(7, 7, 'm'),
-(8, 6, 'n'),
-(8, 7, 'o'),
-(9, 8, 'p');
+(2, 1, 'b'),
+(2, 2, 'c'),
+(3, 1, 'd'),
+(4, 1, 'e'),
+(6, 3, 'f'),
+(6, 2, 'g'),
+(7, 1, 'h'),
+(7, 2, 'i'),
+(8, 3, 'j'),
+(9, 4, 'k');
 
--- PRODUCT 1 — Nike Air Max Phenomena (3 Sizes: UK 7, 8, 9)
+-- PRODUCT 1 — Nike Air Max Phenomena (3 Sizes: UK 6, 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(1, 3, 2), (1, 3, 3), (1, 3, 4), -- Burgundy
-(1, 1, 2), (1, 1, 3), (1, 1, 4); -- Black
+(1, 1, 1), (1, 1, 2), (1, 1, 3); -- Black
 
--- PRODUCT 2 — Nike P-6000 (4 Sizes: UK 6, 7, 8, 9)
+-- PRODUCT 2 — Nike P-6000 (3 Sizes: UK 6, 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(2, 1, 1), (2, 1, 2), (2, 1, 3), (2, 1, 4), -- Black
-(2, 2, 1), (2, 2, 2), (2, 2, 3), (2, 2, 4); -- White
+(2, 1, 1), (2, 1, 2), (2, 1, 3), -- Black
+(2, 2, 1), (2, 2, 2), (2, 2, 3); -- White
 
--- PRODUCT 3 — Nike Air Max Phenomenas Men (3 Sizes: UK 8, 9, 10)
+-- PRODUCT 3 — Nike Air Max Men (2 Sizes: UK 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(3, 1, 3), (3, 1, 4), (3, 1, 5); -- Black
+(3, 1, 2), (3, 1, 3); -- Black
 
--- PRODUCT 4 — New Balance 1000 Series (4 Sizes: UK 7, 8, 9, 10)
+-- PRODUCT 4 — New Balance 1000 (2 Sizes: UK 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(4, 4, 2), (4, 4, 3), (4, 4, 4), (4, 4, 5), -- Sea Salt
-(4, 1, 2), (4, 1, 3), (4, 1, 4), (4, 1, 5); -- Black
+(4, 1, 2), (4, 1, 3); -- Black
 
--- PRODUCT 5 — New Balance 1906R Series (3 Sizes: UK 8, 9, 10)
+-- PRODUCT 6 — New Balance 5740 (2 Sizes: UK 6, 7)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(5, 5, 3), (5, 5, 4), (5, 5, 5); -- Silver
+(6, 3, 1), (6, 3, 2), -- Blue
+(6, 2, 1), (6, 2, 2); -- White
 
--- PRODUCT 6 — New Balance 5740 Series (3 Sizes: UK 6, 7, 8)
+-- PRODUCT 7 — Adidas Ultimashow (2 Sizes: UK 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(6, 6, 1), (6, 6, 2), (6, 6, 3), -- Blue
-(6, 2, 1), (6, 2, 2), (6, 2, 3); -- White
+(7, 1, 2), (7, 1, 3), -- Black
+(7, 2, 2), (7, 2, 3); -- White
 
--- PRODUCT 7 — Adidas Ultimashow 2.0 (4 Sizes: UK 6, 7, 8, 9)
+-- PRODUCT 8 — Adidas Superstar (3 Sizes: UK 6, 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(7, 1, 1), (7, 1, 2), (7, 1, 3), (7, 1, 4), -- Black
-(7, 2, 1), (7, 2, 2), (7, 2, 3), (7, 2, 4), -- White
-(7, 7, 1), (7, 7, 2), (7, 7, 3), (7, 7, 4); -- Grey
+(8, 3, 1), (8, 3, 2), (8, 3, 3); -- Blue
 
--- PRODUCT 8 — Adidas Superstar (3 Sizes: UK 7, 8, 9)
+-- PRODUCT 9 — Adidas Disney (1 Size: UK 13C)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(8, 6, 2), (8, 6, 3), (8, 6, 4), -- Blue
-(8, 7, 2), (8, 7, 3), (8, 7, 4); -- Grey
+(9, 4, 4);
 
--- PRODUCT 9 — Adidas Disney Samba Jane (1 Size: UK 13C)
-INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
-(9, 8, 6);
-
--- PRODUCT 1 — Nike Air Max Phenomena
+-- PRODUCT 1 — Nike Air Max Phenomena in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(1, 3, 2, 19, 20), (1, 3, 3, 70, 35), (1, 3, 4, 34, 10), -- Burgundy (UK 7, 8, 9)
-(1, 1, 2, 67, 35), (1, 1, 3, 22, 15), (1, 1, 4, 31, 20); -- Black (UK 7, 8, 9)
+(1, 1, 1, 58, 30), -- UK 6
+(1, 1, 2, 67, 35), -- UK 7
+(1, 1, 3, 22, 15); -- UK 8
 
--- PRODUCT 2 — Nike P-6000
+-- PRODUCT 2 — Nike P-6000 in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(2, 1, 1, 7, 25), (2, 1, 2, 42, 15), (2, 1, 3, 60, 30), (2, 1, 4, 25, 10), -- Black (UK 6-9)
-(2, 2, 1, 40, 25), (2, 2, 2, 18, 30), (2, 2, 3, 65, 35), (2, 2, 4, 9, 15);  -- White (UK 6-9)
+(2, 1, 1, 7, 25),  -- UK 6
+(2, 1, 2, 42, 15), -- UK 7
+(2, 1, 3, 60, 30); -- UK 8
 
--- PRODUCT 3 — Nike Air Max Phenomenas (Men's)
+-- PRODUCT 2 — Nike P-6000 in White
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(3, 1, 3, 15, 20), (3, 1, 4, 67, 25), (3, 1, 5, 23, 15); -- Black (UK 8, 9, 10)
+(2, 2, 1, 40, 25), -- UK 6
+(2, 2, 2, 18, 30), -- UK 7
+(2, 2, 3, 65, 35); -- UK 8
 
--- PRODUCT 4 — New Balance 1000 Series
+-- PRODUCT 3 — Nike Air Max Men in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(4, 4, 2, 29, 30), (4, 4, 3, 64, 35), (4, 4, 4, 9, 15), (4, 4, 5, 15, 10), -- Sea Salt (UK 7-10)
-(4, 1, 2, 37, 30), (4, 1, 3, 55, 35), (4, 1, 4, 19, 15), (4, 1, 5, 6, 10);  -- Black (UK 7-10)
+(3, 1, 2, 42, 20), -- UK 7
+(3, 1, 3, 15, 20); -- UK 8
 
--- PRODUCT 5 — New Balance 1906R Series
+-- PRODUCT 4 — New Balance 1000 in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(5, 5, 3, 59, 20), (5, 5, 4, 13, 25), (5, 5, 5, 41, 30); -- Silver (UK 8, 9, 10)
+(4, 1, 2, 37, 30), -- UK 7
+(4, 1, 3, 55, 35); -- UK 8
 
--- PRODUCT 6 — New Balance 5740 Series
+-- PRODUCT 6 — New Balance 5740 in Blue
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(6, 6, 1, 63, 25), (6, 6, 2, 17, 15), (6, 6, 3, 35, 30), -- Blue (UK 6, 7, 8)
-(6, 2, 1, 14, 25), (6, 2, 2, 37, 30), (6, 2, 3, 65, 35); -- White (UK 6, 7, 8)
+(6, 3, 1, 63, 25), -- UK 6
+(6, 3, 2, 17, 15); -- UK 7
 
--- PRODUCT 7 — Adidas Ultimashow 2.0
+-- PRODUCT 6 — New Balance 5740 in White
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(7, 1, 1, 12, 15), (7, 1, 2, 38, 20), (7, 1, 3, 7, 20), (7, 1, 4, 64, 25), -- Black (UK 6-9)
-(7, 2, 1, 9, 10), (7, 2, 2, 27, 15), (7, 2, 3, 60, 20), (7, 2, 4, 15, 25), -- White (UK 6-9)
-(7, 7, 1, 6, 10), (7, 7, 2, 41, 15), (7, 7, 3, 16, 20), (7, 7, 4, 58, 25); -- Grey (UK 6-9)
+(6, 2, 1, 14, 25), -- UK 6
+(6, 2, 2, 37, 30); -- UK 7
 
--- PRODUCT 8 — Adidas Superstar
+-- PRODUCT 7 — Adidas Ultimashow in Black
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(8, 6, 2, 19, 15), (8, 6, 3, 63, 30), (8, 6, 4, 28, 10), -- Blue (UK 7, 8, 9)
-(8, 7, 2, 24, 15), (8, 7, 3, 69, 30), (8, 7, 4, 10, 10); -- Grey (UK 7, 8, 9)
+(7, 1, 2, 38, 20), -- UK 7
+(7, 1, 3, 7, 20);  -- UK 8
 
--- PRODUCT 9 — Adidas Disney Samba Jane
+-- PRODUCT 7 — Adidas Ultimashow in White
 INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
-(9, 8, 6, 70, 20); -- Crystal Sky (UK 13C)
+(7, 2, 2, 27, 15), -- UK 7
+(7, 2, 3, 60, 20); -- UK 8
+
+-- PRODUCT 8 — Adidas Superstar in Blue
+INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
+(8, 3, 1, 55, 25), -- UK 6
+(8, 3, 2, 19, 15), -- UK 7
+(8, 3, 3, 63, 30); -- UK 8
+
+-- PRODUCT 9 — Adidas Disney in Crystal Sky
+INSERT INTO PRODUCT_STOCK (product_id, color_id, size_id, stock, threshold) VALUES
+(9, 4, 4, 70, 20); -- UK 13C
