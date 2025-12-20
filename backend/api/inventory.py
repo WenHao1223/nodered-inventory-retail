@@ -61,8 +61,8 @@ def get_product_stock():
 # Requests format:
 # {
 #   "product_id": 1,
-#   "color_id": 1,
-#   "size_id": 1,
+#   "color_name": "Red",
+#   "size_label": "UK 10",
 #   "stock": 50
 # }
 # Response format:
@@ -74,8 +74,8 @@ def get_product_stock():
 #    "event": "stock_update",
 #    "data": {
 #       "product_id":
-#       "color_id": 1,
-#       "size_id": 1,
+#       "color_name": "Red",
+#       "size_label": "UK 10",
 #       "stock_info": {
 #          "stock": 50,
 #          "threshold": 10,
@@ -88,8 +88,8 @@ def update_product_stock():
     try:
         data = request.get_json()
         product_id = data.get('product_id')
-        color_id = data.get('color_id')
-        size_id = data.get('size_id')
+        color_name = data.get('color_name')
+        size_label = data.get('size_label')
         stock = data.get('stock')
 
         if stock is None:
@@ -101,8 +101,12 @@ def update_product_stock():
         cur.execute('''
             UPDATE product_stock
             SET stock = %s
-            WHERE product_id = %s AND color_id = %s AND size_id = %s;
-        ''', (stock, product_id, color_id, size_id))
+            WHERE product_id = %s AND color_id = (
+                SELECT color_id FROM colors WHERE LOWER(color_name) = LOWER(%s)
+            ) AND size_id = (
+                SELECT size_id FROM sizes WHERE LOWER(size_label) = LOWER(%s)
+            );
+        ''', (stock, product_id, color_name, size_label))
 
         conn.commit()
 
@@ -110,8 +114,12 @@ def update_product_stock():
         cur.execute('''
             SELECT stock, threshold, status
             FROM product_stock
-            WHERE product_id = %s AND color_id = %s AND size_id = %s;
-        ''', (product_id, color_id, size_id))
+            WHERE product_id = %s AND color_id = (
+                SELECT color_id FROM colors WHERE LOWER(color_name) = LOWER(%s)
+            ) AND size_id = (
+                SELECT size_id FROM sizes WHERE LOWER(size_label) = LOWER(%s)
+            );
+        ''', (product_id, color_name, size_label))
         stock_info = cur.fetchone()
         
         cur.close()
@@ -121,8 +129,8 @@ def update_product_stock():
         if stock_info:
             socketio.emit('stock_update', {
                 'product_id': product_id,
-                'color_id': color_id,
-                'size_id': size_id,
+                'color_name': color_name,
+                'size_label': size_label,
                 'stock_info': {
                     'stock': stock_info[0],
                     'threshold': stock_info[1],
@@ -139,8 +147,8 @@ def update_product_stock():
 # Requests format:
 # {
 #   "product_id": 1,
-#   "color_id": 1,
-#   "size_id": 1,
+#   "color_name": "Red",
+#   "size_label": "UK 10",
 #   "adjustment": -5
 # }
 # Response format:
@@ -152,8 +160,8 @@ def update_product_stock():
 #    "event": "stock_update",
 #    "data": {
 #       "product_id": 1,
-#       "color_id": 1,
-#       "size_id": 1,
+#       "color_name": "Red",
+#       "size_label": "UK 10",
 #       "stock_info": {
 #          "stock": 45,
 #          "threshold": 10,
@@ -166,8 +174,8 @@ def update_product_stock_relative():
     try:
         data = request.get_json()
         product_id = data.get('product_id')
-        color_id = data.get('color_id')
-        size_id = data.get('size_id')
+        color_name = data.get('color_name')
+        size_label = data.get('size_label')
         adjustment = data.get('adjustment')
 
         if adjustment is None:
@@ -179,8 +187,12 @@ def update_product_stock_relative():
         cur.execute('''
             UPDATE product_stock
             SET stock = stock + %s
-            WHERE product_id = %s AND color_id = %s AND size_id = %s;
-        ''', (adjustment, product_id, color_id, size_id))
+            WHERE product_id = %s AND color_id = (
+                SELECT color_id FROM colors WHERE LOWER(color_name) = LOWER(%s)
+            ) AND size_id = (
+                SELECT size_id FROM sizes WHERE LOWER(size_label) = LOWER(%s)
+            );
+        ''', (adjustment, product_id, color_name, size_label))
 
         conn.commit()
 
@@ -188,8 +200,12 @@ def update_product_stock_relative():
         cur.execute('''
             SELECT stock, threshold, status
             FROM product_stock
-            WHERE product_id = %s AND color_id = %s AND size_id = %s;
-        ''', (product_id, color_id, size_id))
+            WHERE product_id = %s AND color_id = (
+                SELECT color_id FROM colors WHERE LOWER(color_name) = LOWER(%s)
+            ) AND size_id = (
+                SELECT size_id FROM sizes WHERE LOWER(size_label) = LOWER(%s)
+            );
+        ''', (product_id, color_name, size_label))
         stock_info = cur.fetchone()
 
         cur.close()
@@ -199,8 +215,8 @@ def update_product_stock_relative():
         if stock_info:
             socketio.emit('stock_update', {
                 'product_id': product_id,
-                'color_id': color_id,
-                'size_id': size_id,
+                'color_name': color_name,
+                'size_label': size_label,
                 'stock_info': {
                     'stock': stock_info[0],
                     'threshold': stock_info[1],
