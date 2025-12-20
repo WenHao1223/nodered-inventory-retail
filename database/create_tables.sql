@@ -39,8 +39,7 @@ CREATE TABLE PRODUCTS (
     price DECIMAL(10, 2) NOT NULL,
     description TEXT NOT NULL,
 
-    PRIMARY KEY (product_id),
-    UNIQUE (brand, model)
+    PRIMARY KEY (product_id)
 );
 
 -- -----------------------------------------------------------
@@ -68,6 +67,7 @@ CREATE TABLE PRODUCT_COLOR_SIZES (
     size_id INT NOT NULL,
 
     PRIMARY KEY (product_id, color_id, size_id),
+    UNIQUE (product_id, color_id, size_id),
 
     FOREIGN KEY (product_id, color_id) REFERENCES PRODUCT_COLORS(product_id, color_id) ON DELETE CASCADE,
     FOREIGN KEY (size_id) REFERENCES SIZES(size_id) ON DELETE RESTRICT

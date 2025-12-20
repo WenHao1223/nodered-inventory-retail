@@ -305,8 +305,7 @@ def search_products():
 #                 {
 #                     "size_label": "UK 3.5",
 #                     "stock": 50,
-#                     "threshold": 5,
-#                     "status": "In Stock"
+#                     "threshold": 5
 #                 }
 #             ]
 #         }
