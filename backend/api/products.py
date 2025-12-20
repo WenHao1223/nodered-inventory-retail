@@ -338,10 +338,37 @@ def add_product():
         conn = get_db_connection()
         cur = conn.cursor()
 
-        # Check if product with same model exists (case-insensitive)
-        cur.execute('SELECT product_id FROM products WHERE model ILIKE %s;', (model,))
-        if cur.fetchone():
-            return jsonify({'status': 'error', 'message': f'Product with model "{model}" already exists'}), 409
+        # Check if product with same brand, model, color, and size exists (case-insensitive)
+        for color in colors or []:
+            color_name = color.get('color_name')
+            for size in color.get('sizes', []):
+                size_label = size.get('size_label')
+                cur.execute(
+                    '''
+                    SELECT p.product_id
+                    FROM products p
+                    JOIN product_colors pc ON p.product_id = pc.product_id
+                    JOIN colors c ON pc.color_id = c.color_id
+                    JOIN product_color_sizes pcs ON pcs.product_id = p.product_id AND pcs.color_id = pc.color_id
+                    JOIN sizes s ON pcs.size_id = s.size_id
+                    WHERE LOWER(TRIM(p.brand)) = LOWER(TRIM(%s))
+                      AND LOWER(TRIM(p.model)) = LOWER(TRIM(%s))
+                      AND LOWER(TRIM(c.color_name)) = LOWER(TRIM(%s))
+                      AND LOWER(TRIM(s.size_label)) = LOWER(TRIM(%s))
+                    LIMIT 1;
+                    ''',
+                    (brand, model, color_name, size_label),
+                )
+                if cur.fetchone():
+                    return (
+                        jsonify(
+                            {
+                                'status': 'error',
+                                'message': f'Product with brand "{brand}", model "{model}", color "{color_name}", and size "{size_label}" already exists',
+                            }
+                        ),
+                        409,
+                    )
 
         # Check for existing brand and category to maintain casing consistency
         cur.execute('SELECT DISTINCT brand FROM products WHERE brand ILIKE %s;', (brand,))
