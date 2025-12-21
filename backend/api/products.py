@@ -46,7 +46,7 @@ def get_products():
         conn = get_db_connection()
         cur = conn.cursor()
 
-        # Fetch products with their colors, images, sizes, and stock info
+        # Fetch products with their colors, sizes, and stock info
         cur.execute('''
             SELECT 
                 p.product_id, p.brand, p.model, p.category, p.price, p.description,
