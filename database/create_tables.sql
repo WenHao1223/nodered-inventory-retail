@@ -51,7 +51,6 @@ CREATE TABLE PRODUCTS (
 CREATE TABLE PRODUCT_COLORS (
     product_id INT NOT NULL,
     color_id INT NOT NULL,
-    image_path VARCHAR(255) UNIQUE NOT NULL,
 
     PRIMARY KEY (product_id, color_id),
 

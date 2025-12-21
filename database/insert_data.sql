@@ -32,19 +32,19 @@ VALUES
 ('Adidas', 'Superstar Shoes', 'Women''s Shoes', 499.00, 'Although they made their debut on the hardwood, the adidas Campus shoes were quickly adopted just about everywhere else. With this pair, we move the iconic silhouette in another direction and add modern materials, colours and proportions. They''re done with a premium leather upper lined with soft textile terry fabric, with all of it riding on an off-white midsole — a clear connect to the Campus legacy.'),
 ('Adidas', 'Adidas Disney Samba Jane Shoes', 'Kid''s Shoes', 249.00,'Let your little one step into a world of fun with the adidas Disney Samba Jane shoes. Inspired by the classic Samba silhouette, these shoes feature playful Disney-themed details that add a touch of magic to every step. The soft textile upper ensures comfort, while the durable rubber outsole provides traction for all their adventures. Perfect for everyday wear, these shoes are sure to bring smiles and style to your kid''s wardrobe.');
 
-INSERT INTO PRODUCT_COLORS (product_id, color_id, image_path)
+INSERT INTO PRODUCT_COLORS (product_id, color_id)
 VALUES
-(1, 1, 'images/nike_phenomena_black.jpg'),
-(2, 1, 'images/nike_p6000_black.jpg'),
-(2, 2, 'images/nike_p6000_white.jpg'),
-(3, 1, 'images/nike_mens_black.jpg'),
-(4, 1, 'images/nb_1000_black.jpg'),
-(5, 3, 'images/nb_5740_blue.jpg'),
-(5, 2, 'images/nb_5740_white.jpg'),
-(6, 1, 'images/adi_ultima_black.jpg'),
-(6, 2, 'images/adi_ultima_white.jpg'),
-(7, 3, 'images/adi_super_blue.jpg'),
-(8, 4, 'images/adi_disney_sky.jpg');
+(1, 1),
+(2, 1),
+(2, 2),
+(3, 1),
+(4, 1),
+(5, 3),
+(5, 2),
+(6, 1),
+(6, 2),
+(7, 3),
+(8, 4);
 
 -- PRODUCT 1 — Nike Air Max Phenomena (3 Sizes: UK 6, 7, 8)
 INSERT INTO PRODUCT_COLOR_SIZES (product_id, color_id, size_id) VALUES
