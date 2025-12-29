@@ -60,8 +60,8 @@
             "41d0c4e4694ba7f6",
             "d5a98d387fde1005"
         ],
-        "x": 1034,
-        "y": 439,
+        "x": 1214,
+        "y": 479,
         "w": 752,
         "h": 602
     },
@@ -76,13 +76,12 @@
         "nodes": [
             "8400db58d0df9c39",
             "9e00bcc36fbf01e2",
-            "e9ae91e9ba4e7d8f",
-            "447797a13c2937ee"
+            "e9ae91e9ba4e7d8f"
         ],
         "x": 274,
         "y": 279,
         "w": 772,
-        "h": 182
+        "h": 142
     },
     {
         "id": "29694b5bbc060852",
@@ -151,9 +150,27 @@
             "aa0d76e7197db167"
         ],
         "x": 214,
-        "y": 439,
+        "y": 659,
         "w": 752,
         "h": 522
+    },
+    {
+        "id": "c5226bad73ead711",
+        "type": "group",
+        "z": "cfe4ceb6333e8477",
+        "name": "WebSocket",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "40592bb548c54d60",
+            "b2504d939ecb626f",
+            "c537245c55e81932"
+        ],
+        "x": 394,
+        "y": 519,
+        "w": 772,
+        "h": 82
     },
     {
         "id": "090b1152dae27225",
@@ -398,8 +415,7 @@
         "y": 380,
         "wires": [
             [
-                "9e00bcc36fbf01e2",
-                "447797a13c2937ee"
+                "9e00bcc36fbf01e2"
             ]
         ]
     },
@@ -451,8 +467,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1170,
-        "y": 520,
+        "x": 1350,
+        "y": 560,
         "wires": [
             []
         ]
@@ -477,8 +493,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1450,
-        "y": 520,
+        "x": 1630,
+        "y": 560,
         "wires": [
             []
         ]
@@ -503,8 +519,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1200,
-        "y": 620,
+        "x": 1380,
+        "y": 660,
         "wires": [
             []
         ]
@@ -529,8 +545,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1470,
-        "y": 620,
+        "x": 1650,
+        "y": 660,
         "wires": [
             []
         ]
@@ -555,8 +571,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1170,
-        "y": 720,
+        "x": 1350,
+        "y": 760,
         "wires": [
             []
         ]
@@ -581,8 +597,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1530,
-        "y": 720,
+        "x": 1710,
+        "y": 760,
         "wires": [
             []
         ]
@@ -607,8 +623,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1230,
-        "y": 840,
+        "x": 1410,
+        "y": 880,
         "wires": [
             []
         ]
@@ -633,8 +649,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1520,
-        "y": 840,
+        "x": 1700,
+        "y": 880,
         "wires": [
             []
         ]
@@ -652,8 +668,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1380,
-        "y": 920,
+        "x": 1560,
+        "y": 960,
         "wires": [
             [
                 "9eef06b7711a4dcb"
@@ -677,8 +693,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 1660,
-        "y": 920,
+        "x": 1840,
+        "y": 960,
         "wires": [
             [
                 "d5a98d387fde1005"
@@ -741,7 +757,7 @@
         "finalize": "",
         "libs": [],
         "x": 560,
-        "y": 840,
+        "y": 1060,
         "wires": [
             [
                 "a8d25c592b99a0a7"
@@ -766,7 +782,7 @@
         "senderr": false,
         "headers": [],
         "x": 820,
-        "y": 840,
+        "y": 1060,
         "wires": [
             [
                 "aa0d76e7197db167"
@@ -794,7 +810,7 @@
         "to": "",
         "reg": false,
         "x": 340,
-        "y": 480,
+        "y": 700,
         "wires": [
             [
                 "c3b093429a9b3467"
@@ -824,7 +840,7 @@
         "payload": "",
         "payloadType": "date",
         "x": 330,
-        "y": 560,
+        "y": 780,
         "wires": [
             [
                 "c3b093429a9b3467"
@@ -845,7 +861,7 @@
         "finalize": "",
         "libs": [],
         "x": 550,
-        "y": 560,
+        "y": 780,
         "wires": [
             [
                 "7b81392a8f75c56c"
@@ -866,7 +882,7 @@
         "finalize": "",
         "libs": [],
         "x": 340,
-        "y": 640,
+        "y": 860,
         "wires": [
             [
                 "7eee7b5d95b64b23"
@@ -887,7 +903,7 @@
         "finalize": "",
         "libs": [],
         "x": 700,
-        "y": 640,
+        "y": 860,
         "wires": [
             [
                 "8d8d1ba962c12385"
@@ -915,7 +931,7 @@
         "to": "",
         "reg": false,
         "x": 380,
-        "y": 720,
+        "y": 940,
         "wires": [
             []
         ]
@@ -941,7 +957,7 @@
         "to": "",
         "reg": false,
         "x": 590,
-        "y": 780,
+        "y": 1000,
         "wires": [
             []
         ]
@@ -972,8 +988,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1510,
-        "y": 580,
+        "x": 1690,
+        "y": 620,
         "wires": [
             [
                 "bb22daff4296023f"
@@ -1006,8 +1022,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1190,
-        "y": 480,
+        "x": 1370,
+        "y": 520,
         "wires": [
             [
                 "f5577a1b748441f8"
@@ -1040,8 +1056,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1180,
-        "y": 580,
+        "x": 1360,
+        "y": 620,
         "wires": [
             [
                 "86f93cf7073a1074"
@@ -1074,8 +1090,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1410,
-        "y": 480,
+        "x": 1590,
+        "y": 520,
         "wires": [
             [
                 "8bd5139548125794"
@@ -1108,8 +1124,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1230,
-        "y": 680,
+        "x": 1410,
+        "y": 720,
         "wires": [
             [
                 "783ca8c73e04d752"
@@ -1142,8 +1158,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1570,
-        "y": 680,
+        "x": 1750,
+        "y": 720,
         "wires": [
             [
                 "1a9e5103bfe8bd5e"
@@ -1176,8 +1192,8 @@
         "iconPosition": "left",
         "iconInnerPosition": "inside",
         "spinner": "default",
-        "x": 1520,
-        "y": 780,
+        "x": 1700,
+        "y": 820,
         "wires": [
             [
                 "6901ba38b0bb31f0"
@@ -1210,8 +1226,8 @@
         "iconPosition": "left",
         "iconInnerPosition": "inside",
         "spinner": "default",
-        "x": 1210,
-        "y": 780,
+        "x": 1390,
+        "y": 820,
         "wires": [
             [
                 "23bac7c9a9b8fa8f"
@@ -1245,7 +1261,7 @@
         "iconInnerPosition": "inside",
         "spinner": "default",
         "x": 360,
-        "y": 780,
+        "y": 1000,
         "wires": [
             [
                 "bd332a3e6d6a633e"
@@ -1284,8 +1300,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 1140,
-        "y": 920,
+        "x": 1320,
+        "y": 960,
         "wires": [
             [
                 "28a318a5d63eb7dc"
@@ -1325,7 +1341,7 @@
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
         "x": 350,
-        "y": 840,
+        "y": 1060,
         "wires": [
             [
                 "e123258a1954a98f"
@@ -1362,7 +1378,7 @@
         "typeIsComboBox": true,
         "msgTrigger": "onChange",
         "x": 510,
-        "y": 640,
+        "y": 860,
         "wires": [
             [
                 "85c425669e4814f6"
@@ -1399,7 +1415,7 @@
         "typeIsComboBox": true,
         "msgTrigger": "onChange",
         "x": 770,
-        "y": 560,
+        "y": 780,
         "wires": [
             [
                 "3931029fc7cd8f33"
@@ -1436,7 +1452,7 @@
         "typeIsComboBox": true,
         "msgTrigger": "onChange",
         "x": 870,
-        "y": 640,
+        "y": 860,
         "wires": [
             [
                 "7966ecb22a23c9d3"
@@ -1869,7 +1885,7 @@
         "className": "",
         "name": "Modify Stock Alert",
         "x": 690,
-        "y": 920,
+        "y": 1140,
         "wires": [
             []
         ]
@@ -1893,8 +1909,8 @@
         "raw": false,
         "className": "",
         "name": "Add New Stocks Alert",
-        "x": 1520,
-        "y": 1000,
+        "x": 1700,
+        "y": 1040,
         "wires": [
             []
         ]
@@ -1913,7 +1929,7 @@
         "finalize": "",
         "libs": [],
         "x": 470,
-        "y": 920,
+        "y": 1140,
         "wires": [
             [
                 "69aaace9d8270309"
@@ -1933,8 +1949,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1250,
-        "y": 1000,
+        "x": 1430,
+        "y": 1040,
         "wires": [
             [
                 "41d0c4e4694ba7f6"
@@ -1945,6 +1961,7 @@
         "id": "40592bb548c54d60",
         "type": "function",
         "z": "cfe4ceb6333e8477",
+        "g": "c5226bad73ead711",
         "name": "Patch master product list",
         "func": "// WebSocket msg.payload is usually a JSON string:\n// {\"event\":\"stock_update\",\"data\":{...}}\n\nlet incoming = msg.payload;\n\n// 1) Parse if string\nif (typeof incoming === \"string\") {\n    try { incoming = JSON.parse(incoming); }\n    catch (e) { node.warn(\"Invalid JSON payload\"); return null; }\n}\n\n// 2) Unwrap {event, data}\nif (!incoming || incoming.event !== \"stock_update\" || !incoming.data) return null;\nconst ev = incoming.data;\n\n// 3) Get products\nlet products = flow.get(\"all_products_raw\") || [];\nif (!Array.isArray(products) || products.length === 0) {\n    node.warn(\"all_products_raw is empty. Load /products first.\");\n    return null;\n}\n\n// 4) Find product (id might be string vs number)\nconst pid = Number(ev.product_id);\nconst p = products.find(x => Number(x.id) === pid);\nif (!p) { node.warn(\"Product not found: \" + ev.product_id); return null; }\n\n// 5) Find color\nconst c = (p.colors || []).find(x =>\n    String(x.color_name || \"\").toLowerCase() === String(ev.color_name || \"\").toLowerCase()\n);\nif (!c) { node.warn(\"Color not found: \" + ev.color_name); return null; }\n\n// 6) Find size\nconst s = (c.sizes || []).find(x =>\n    String(x.size_label || \"\").toLowerCase() === String(ev.size_label || \"\").toLowerCase()\n);\nif (!s) { node.warn(\"Size not found: \" + ev.size_label); return null; }\n\n// 7) Apply update\ns.stock = ev.stock_info.stock;\ns.threshold = ev.stock_info.threshold;\ns.status = ev.stock_info.status;\n\n// 8) Save back\nflow.set(\"all_products_raw\", products);\n\n// 9) Output in same structure as GET /products\nmsg.payload = { products };\nreturn msg;\n",
         "outputs": 1,
@@ -1953,97 +1970,51 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 910,
-        "y": 1100,
+        "x": 790,
+        "y": 560,
         "wires": [
             [
                 "8400db58d0df9c39",
-                "2fa95bb584a7e120"
+                "c537245c55e81932"
             ]
         ]
     },
     {
-        "id": "52be9d081b16d67e",
+        "id": "b2504d939ecb626f",
+        "type": "websocket in",
+        "z": "cfe4ceb6333e8477",
+        "g": "c5226bad73ead711",
+        "name": "WebSocket Listen",
+        "server": "0f2e066dc557ee94",
+        "client": "",
+        "x": 510,
+        "y": 560,
+        "wires": [
+            [
+                "40592bb548c54d60"
+            ]
+        ]
+    },
+    {
+        "id": "c537245c55e81932",
         "type": "function",
         "z": "cfe4ceb6333e8477",
-        "name": "Get all product details",
-        "func": "const products = msg.payload.products || [];\n\nlet rows = [];\n\nproducts.forEach(p => {\n    const base = {\n        product_id: p.id,\n        brand: p.brand,\n        model: p.model,\n        category: p.category,\n        price: p.price\n    };\n\n    // If product has colors\n    if (Array.isArray(p.colors) && p.colors.length > 0) {\n        p.colors.forEach(c => {\n            const colorName = c.color_name;\n\n            // If color has sizes\n            if (Array.isArray(c.sizes) && c.sizes.length > 0) {\n                c.sizes.forEach(s => {\n                    rows.push({\n                        ...base,\n                        color: colorName,\n                        size_label: s.size_label,\n                        stock: s.stock,\n                        threshold: s.threshold,\n                        status: s.status\n                    });\n                });\n            } else {\n                // Color exists but no size\n                rows.push({\n                    ...base,\n                    color: colorName,\n                    size_label: \"-\",\n                    stock: \"-\",\n                    threshold: \"-\",\n                    status: \"-\"\n                });\n            }\n        });\n    } else {\n        // Product without colors\n        rows.push({\n            ...base,\n            color: \"-\",\n            size_label: \"-\",\n            stock: \"-\",\n            threshold: \"-\",\n            status: \"-\"\n        });\n    }\n});\n\nmsg.payload = rows;\nreturn msg;\n",
+        "g": "c5226bad73ead711",
+        "name": "WS Adapter",
+        "func": "// Ensure downstream nodes always receive: msg.payload = { products: [...] }\n\nlet products = flow.get(\"all_products_raw\") || [];\n\n// If patch node already put products in msg.payload, prefer that\nif (msg.payload && msg.payload.products && Array.isArray(msg.payload.products)) {\n    products = msg.payload.products;\n}\n\nmsg.payload = { products };\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2080,
-        "y": 520,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "2fa95bb584a7e120",
-        "type": "debug",
-        "z": "cfe4ceb6333e8477",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1100,
-        "y": 1200,
-        "wires": []
-    },
-    {
-        "id": "447797a13c2937ee",
-        "type": "debug",
-        "z": "cfe4ceb6333e8477",
-        "g": "f86c27755d23a494",
-        "name": "debug 2",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 860,
-        "y": 420,
-        "wires": []
-    },
-    {
-        "id": "b2504d939ecb626f",
-        "type": "websocket in",
-        "z": "cfe4ceb6333e8477",
-        "name": "WebSocket Listen",
-        "server": "0f2e066dc557ee94",
-        "client": "",
-        "x": 610,
-        "y": 1100,
+        "x": 1070,
+        "y": 560,
         "wires": [
             [
-                "40592bb548c54d60",
-                "6ca90acfd9d9e639"
+                "2bb89fd5da102396",
+                "3ae0ad9ae745308c"
             ]
         ]
-    },
-    {
-        "id": "6ca90acfd9d9e639",
-        "type": "debug",
-        "z": "cfe4ceb6333e8477",
-        "name": "debug 3",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 860,
-        "y": 1200,
-        "wires": []
     }
 ]
