@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+
+<head>
+    <!-- Socket.IO v4 client (Engine.IO v4) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+
+<body>
+    <script>
+        const socket = io("http://127.0.0.1:8000", {
+            transports: ["polling"], // keep polling if you want
+            // transports: ["websocket", "polling"], // also ok
+        });
+
+        socket.on("connect", () => {
+            console.log("connected", socket.id);
+            socket.send("hello backend");
+        });
+
+        socket.on("message", (msg) => console.log("message:", msg));
+        socket.on("stock_update", (data) => console.log("stock_update:", data));
+
+        socket.on("connect_error", (err) => console.log("connect_error:", err.message));
+        socket.on("disconnect", (reason) => console.log("disconnected:", reason));
+    </script>
+
+    <p>Reload the page to reconnect.</p>
+    <p>Open the browser console to see the messages.</p>
+</body>
+
+</html>

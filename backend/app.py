@@ -17,6 +17,15 @@ app = Flask(__name__)
 
 # Initialize extensions
 socketio.init_app(app, cors_allowed_origins="*")
+# socketio.init_app(
+#     app,
+#     cors_allowed_origins=[
+#         "http://127.0.0.1:5500",
+#         "http://localhost:5500",
+#         "null"
+#     ]
+# )
+
 
 app.register_blueprint(products_blueprint)
 app.register_blueprint(inventory_blueprint)

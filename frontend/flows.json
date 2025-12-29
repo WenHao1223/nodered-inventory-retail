@@ -21,11 +21,12 @@
             "17f83021ca0d5b14",
             "70030ef4c708808e",
             "42742a4c94e8b140",
-            "bf61d37dbb7b1829"
+            "bf61d37dbb7b1829",
+            "457411722808b1dd"
         ],
-        "x": 214,
-        "y": 79,
-        "w": 772,
+        "x": 14,
+        "y": 39,
+        "w": 1152,
         "h": 182
     },
     {
@@ -61,7 +62,7 @@
         ],
         "x": 1034,
         "y": 439,
-        "w": 692,
+        "w": 752,
         "h": 602
     },
     {
@@ -75,12 +76,13 @@
         "nodes": [
             "8400db58d0df9c39",
             "9e00bcc36fbf01e2",
-            "e9ae91e9ba4e7d8f"
+            "e9ae91e9ba4e7d8f",
+            "447797a13c2937ee"
         ],
         "x": 274,
-        "y": 319,
-        "w": 632,
-        "h": 82
+        "y": 279,
+        "w": 772,
+        "h": 182
     },
     {
         "id": "29694b5bbc060852",
@@ -93,15 +95,14 @@
         "nodes": [
             "13bfea1289429e4d",
             "8bae7c1663bd5ab2",
-            "457411722808b1dd",
             "2914f8dbb8012736",
             "6bae966711a240cb",
             "ebe689bc03e0ec89",
             "8cd01f5de4626273"
         ],
-        "x": 1034,
-        "y": 59,
-        "w": 912,
+        "x": 1214,
+        "y": 39,
+        "w": 712,
         "h": 142
     },
     {
@@ -118,7 +119,7 @@
             "3ae0ad9ae745308c",
             "36eb169586ee4d63"
         ],
-        "x": 1054,
+        "x": 1214,
         "y": 219,
         "w": 532,
         "h": 182
@@ -155,11 +156,152 @@
         "h": 522
     },
     {
+        "id": "090b1152dae27225",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "1694c194c3087259",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.0"
+        }
+    },
+    {
+        "id": "8ebee9aac0e57555",
+        "type": "ui-page",
+        "name": " ",
+        "ui": "090b1152dae27225",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "default",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "46a336b3f0d02fd7",
+        "type": "ui-group",
+        "name": "Add New Model",
+        "page": "8ebee9aac0e57555",
+        "width": "6",
+        "height": 1,
+        "order": 4,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "34b2dc788dfa6968",
+        "type": "ui-group",
+        "name": "Modify Stock",
+        "page": "8ebee9aac0e57555",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "514ab047b5beec4a",
+        "type": "ui-group",
+        "name": "Inventory List",
+        "page": "8ebee9aac0e57555",
+        "width": "12",
+        "height": 1,
+        "order": 5,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "b9fd92e5b7707348",
+        "type": "ui-group",
+        "name": "Chart",
+        "page": "8ebee9aac0e57555",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "7022e2b0621d0ba0",
+        "type": "ui-group",
+        "name": "Overview Stats",
+        "page": "8ebee9aac0e57555",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "01b4d07c746e429d",
+        "type": "socketio-config",
+        "port": "8000",
+        "sendClient": true,
+        "path": "/socket.io"
+    },
+    {
         "id": "66eddf1e18b1a7f1",
         "type": "http request",
         "z": "cfe4ceb6333e8477",
         "g": "669793b96e9a6e2d",
-        "name": "",
+        "name": "HTTP GET /inventory/summary",
         "method": "GET",
         "ret": "obj",
         "paytoqs": "ignore",
@@ -171,8 +313,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 550,
-        "y": 120,
+        "x": 410,
+        "y": 80,
         "wires": [
             [
                 "cfc30d893c2b3093"
@@ -192,8 +334,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 810,
-        "y": 120,
+        "x": 710,
+        "y": 80,
         "wires": [
             [
                 "42742a4c94e8b140",
@@ -224,8 +366,8 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 350,
-        "y": 120,
+        "x": 150,
+        "y": 80,
         "wires": [
             [
                 "e9ae91e9ba4e7d8f",
@@ -239,18 +381,19 @@
         "z": "cfe4ceb6333e8477",
         "g": "f86c27755d23a494",
         "name": "Get all product details",
-        "func": "const products = msg.payload.products || [];\n\nlet rows = [];\n\nproducts.forEach(p => {\n    const base = {\n        product_id: p.id,\n        brand: p.brand,\n        model: p.model,\n        category: p.category,\n        price: p.price\n    };\n\n    // If product has colors\n    if (Array.isArray(p.colors) && p.colors.length > 0) {\n        p.colors.forEach(c => {\n            const colorName = c.color_name;\n\n            // If color has sizes\n            if (Array.isArray(c.sizes) && c.sizes.length > 0) {\n                c.sizes.forEach(s => {\n                    rows.push({\n                        ...base,\n                        color: colorName,\n                        size_label: s.size_label,\n                        stock: s.stock,\n                        threshold: s.threshold,\n                        status: s.status\n                    });\n                });\n            } else {\n                // Color exists but no size\n                rows.push({\n                    ...base,\n                    color: colorName,\n                    size_label: \"-\",\n                    stock: \"-\",\n                    threshold: \"-\",\n                    status: \"-\"\n                });\n            }\n        });\n    } else {\n        // Product without colors\n        rows.push({\n            ...base,\n            color: \"-\",\n            size_label: \"-\",\n            stock: \"-\",\n            threshold: \"-\",\n            status: \"-\"\n        });\n    }\n});\n\nmsg.payload = rows;\nreturn msg;\n",
+        "func": "const products = msg.payload?.products || [];\nflow.set(\"all_products_raw\", products);\n\nlet rows = [];\n\nproducts.forEach(p => {\n    const base = {\n        product_id: p.id,\n        brand: p.brand,\n        model: p.model,\n        category: p.category,\n        price: p.price\n    };\n\n    // If product has colors\n    if (Array.isArray(p.colors) && p.colors.length > 0) {\n        p.colors.forEach(c => {\n            const colorName = c.color_name;\n\n            // If color has sizes\n            if (Array.isArray(c.sizes) && c.sizes.length > 0) {\n                c.sizes.forEach(s => {\n                    rows.push({\n                        ...base,\n                        color: colorName,\n                        size_label: s.size_label,\n                        stock: s.stock,\n                        threshold: s.threshold,\n                        status: s.status\n                    });\n                });\n            } else {\n                // Color exists but no size\n                rows.push({\n                    ...base,\n                    color: colorName,\n                    size_label: \"-\",\n                    stock: \"-\",\n                    threshold: \"-\",\n                    status: \"-\"\n                });\n            }\n        });\n    } else {\n        // Product without colors\n        rows.push({\n            ...base,\n            color: \"-\",\n            size_label: \"-\",\n            stock: \"-\",\n            threshold: \"-\",\n            status: \"-\"\n        });\n    }\n});\n\nmsg.payload = rows;\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 600,
-        "y": 360,
+        "x": 720,
+        "y": 380,
         "wires": [
             [
-                "9e00bcc36fbf01e2"
+                "9e00bcc36fbf01e2",
+                "447797a13c2937ee"
             ]
         ]
     },
@@ -259,7 +402,7 @@
         "type": "http request",
         "z": "cfe4ceb6333e8477",
         "g": "f86c27755d23a494",
-        "name": "",
+        "name": "HTTP GET /products",
         "method": "GET",
         "ret": "obj",
         "paytoqs": "ignore",
@@ -271,8 +414,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 370,
-        "y": 360,
+        "x": 400,
+        "y": 320,
         "wires": [
             [
                 "8400db58d0df9c39",
@@ -516,7 +659,7 @@
         "type": "http request",
         "z": "cfe4ceb6333e8477",
         "g": "1dc4a3a60da2966b",
-        "name": "",
+        "name": "HTTP POST /products",
         "method": "POST",
         "ret": "obj",
         "paytoqs": "ignore",
@@ -528,7 +671,7 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 1630,
+        "x": 1660,
         "y": 920,
         "wires": [
             [
@@ -549,7 +692,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1180,
+        "x": 1340,
         "y": 260,
         "wires": [
             [
@@ -570,7 +713,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1160,
+        "x": 1320,
         "y": 360,
         "wires": [
             [
@@ -604,7 +747,7 @@
         "type": "http request",
         "z": "cfe4ceb6333e8477",
         "g": "6c2b75cbba5d5bf5",
-        "name": "",
+        "name": "HTTP PUT /inventory/relative",
         "method": "PUT",
         "ret": "txt",
         "paytoqs": "ignore",
@@ -616,7 +759,7 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 770,
+        "x": 820,
         "y": 840,
         "wires": [
             [
@@ -1302,7 +1445,7 @@
         "group": "514ab047b5beec4a",
         "name": "Inventory List",
         "label": "",
-        "order": 2,
+        "order": 1,
         "width": 0,
         "height": 0,
         "maxrows": 0,
@@ -1316,8 +1459,8 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 810,
-        "y": 360,
+        "x": 950,
+        "y": 380,
         "wires": [
             []
         ]
@@ -1379,7 +1522,7 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 1410,
+        "x": 1570,
         "y": 260,
         "wires": [
             []
@@ -1442,7 +1585,7 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 1450,
+        "x": 1610,
         "y": 360,
         "wires": [
             []
@@ -1467,8 +1610,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1370,
-        "y": 100,
+        "x": 1490,
+        "y": 80,
         "wires": [
             []
         ]
@@ -1492,8 +1635,8 @@
         "resendOnRefresh": true,
         "templateScope": "widget:page",
         "className": "",
-        "x": 1630,
-        "y": 100,
+        "x": 1650,
+        "y": 80,
         "wires": [
             []
         ]
@@ -1517,8 +1660,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 330,
-        "y": 220,
+        "x": 430,
+        "y": 180,
         "wires": [
             []
         ]
@@ -1542,8 +1685,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 760,
-        "y": 220,
+        "x": 1000,
+        "y": 180,
         "wires": [
             []
         ]
@@ -1567,8 +1710,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 520,
-        "y": 220,
+        "x": 680,
+        "y": 180,
         "wires": [
             []
         ]
@@ -1577,7 +1720,7 @@
         "id": "457411722808b1dd",
         "type": "ui-template",
         "z": "cfe4ceb6333e8477",
-        "g": "29694b5bbc060852",
+        "g": "669793b96e9a6e2d",
         "group": "b9fd92e5b7707348",
         "page": "",
         "ui": "",
@@ -1592,8 +1735,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1140,
-        "y": 160,
+        "x": 1060,
+        "y": 80,
         "wires": [
             [
                 "bf61d37dbb7b1829"
@@ -1619,8 +1762,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1340,
-        "y": 160,
+        "x": 1320,
+        "y": 140,
         "wires": [
             []
         ]
@@ -1634,7 +1777,7 @@
         "page": "",
         "ui": "",
         "name": "Inventory List",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "head": "",
@@ -1644,8 +1787,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1510,
-        "y": 160,
+        "x": 1490,
+        "y": 140,
         "wires": [
             []
         ]
@@ -1669,8 +1812,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1670,
-        "y": 160,
+        "x": 1650,
+        "y": 140,
         "wires": [
             []
         ]
@@ -1694,8 +1837,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1840,
-        "y": 160,
+        "x": 1820,
+        "y": 140,
         "wires": [
             []
         ]
@@ -1793,137 +1936,113 @@
         ]
     },
     {
-        "id": "46a336b3f0d02fd7",
-        "type": "ui-group",
-        "name": "Add New Model",
-        "page": "8ebee9aac0e57555",
-        "width": "6",
-        "height": 1,
-        "order": 4,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "40592bb548c54d60",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "name": "Patch master product list",
+        "func": "// msg.payload from socket:\n// { product_id, color_name, size_label, stock_info: {stock, threshold, status} }\n\nconst ev = msg.payload;\nlet products = flow.get(\"all_products_raw\") || [];\n\nconst p = products.find(x => x.id === ev.product_id);\nif (!p) return null;\n\nconst c = (p.colors || []).find(x =>\n    (x.color_name || \"\").toLowerCase() === (ev.color_name || \"\").toLowerCase()\n);\nif (!c) return null;\n\nconst s = (c.sizes || []).find(x =>\n    (x.size_label || \"\").toLowerCase() === (ev.size_label || \"\").toLowerCase()\n);\nif (!s) return null;\n\n// update only the changed stock\ns.stock = ev.stock_info.stock;\ns.threshold = ev.stock_info.threshold;\ns.status = ev.stock_info.status;\n\n// save back\nflow.set(\"all_products_raw\", products);\n\n// now fake the same structure as GET /products response\nmsg.payload = { products };\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 1100,
+        "wires": [
+            [
+                "8400db58d0df9c39",
+                "2fa95bb584a7e120"
+            ]
+        ]
     },
     {
-        "id": "34b2dc788dfa6968",
-        "type": "ui-group",
-        "name": "Modify Stock",
-        "page": "8ebee9aac0e57555",
-        "width": 6,
-        "height": 1,
-        "order": 3,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "52be9d081b16d67e",
+        "type": "function",
+        "z": "cfe4ceb6333e8477",
+        "name": "Get all product details",
+        "func": "const products = msg.payload.products || [];\n\nlet rows = [];\n\nproducts.forEach(p => {\n    const base = {\n        product_id: p.id,\n        brand: p.brand,\n        model: p.model,\n        category: p.category,\n        price: p.price\n    };\n\n    // If product has colors\n    if (Array.isArray(p.colors) && p.colors.length > 0) {\n        p.colors.forEach(c => {\n            const colorName = c.color_name;\n\n            // If color has sizes\n            if (Array.isArray(c.sizes) && c.sizes.length > 0) {\n                c.sizes.forEach(s => {\n                    rows.push({\n                        ...base,\n                        color: colorName,\n                        size_label: s.size_label,\n                        stock: s.stock,\n                        threshold: s.threshold,\n                        status: s.status\n                    });\n                });\n            } else {\n                // Color exists but no size\n                rows.push({\n                    ...base,\n                    color: colorName,\n                    size_label: \"-\",\n                    stock: \"-\",\n                    threshold: \"-\",\n                    status: \"-\"\n                });\n            }\n        });\n    } else {\n        // Product without colors\n        rows.push({\n            ...base,\n            color: \"-\",\n            size_label: \"-\",\n            stock: \"-\",\n            threshold: \"-\",\n            status: \"-\"\n        });\n    }\n});\n\nmsg.payload = rows;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2080,
+        "y": 520,
+        "wires": [
+            []
+        ]
     },
     {
-        "id": "514ab047b5beec4a",
-        "type": "ui-group",
-        "name": "Inventory List",
-        "page": "8ebee9aac0e57555",
-        "width": "12",
-        "height": 1,
-        "order": 5,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "2fa95bb584a7e120",
+        "type": "debug",
+        "z": "cfe4ceb6333e8477",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 1200,
+        "wires": []
     },
     {
-        "id": "b9fd92e5b7707348",
-        "type": "ui-group",
-        "name": "Chart",
-        "page": "8ebee9aac0e57555",
-        "width": "12",
-        "height": 1,
-        "order": 2,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "447797a13c2937ee",
+        "type": "debug",
+        "z": "cfe4ceb6333e8477",
+        "g": "f86c27755d23a494",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 420,
+        "wires": []
     },
     {
-        "id": "7022e2b0621d0ba0",
-        "type": "ui-group",
-        "name": "Overview Stats",
-        "page": "8ebee9aac0e57555",
-        "width": "12",
-        "height": 1,
-        "order": 1,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "b1223fe7b96efb13",
+        "type": "debug",
+        "z": "cfe4ceb6333e8477",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 980,
+        "y": 1300,
+        "wires": []
     },
     {
-        "id": "8ebee9aac0e57555",
-        "type": "ui-page",
-        "name": " ",
-        "ui": "090b1152dae27225",
-        "path": "/page2",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "default",
-        "breakpoints": [
+        "id": "495f537660302990",
+        "type": "socketio-in",
+        "z": "cfe4ceb6333e8477",
+        "d": true,
+        "name": "SocketIO In",
+        "server": "",
+        "rules": [
             {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
+                "v": "stock_update"
             }
         ],
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "090b1152dae27225",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
-        ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
-    },
-    {
-        "id": "1694c194c3087259",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.30.0"
-        }
+        "x": 710,
+        "y": 1300,
+        "wires": [
+            [
+                "b1223fe7b96efb13"
+            ]
+        ]
     }
 ]
