@@ -153,7 +153,7 @@
         ],
         "x": 34,
         "y": 659,
-        "w": 1092,
+        "w": 1312,
         "h": 562
     },
     {
@@ -847,9 +847,7 @@
         "y": 780,
         "wires": [
             [
-                "c3b093429a9b3467",
-                "3931029fc7cd8f33",
-                "85c425669e4814f6"
+                "c3b093429a9b3467"
             ]
         ]
     },
@@ -887,8 +885,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 580,
-        "y": 860,
+        "x": 1060,
+        "y": 780,
         "wires": [
             [
                 "7eee7b5d95b64b23"
@@ -908,8 +906,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 580,
-        "y": 920,
+        "x": 1160,
+        "y": 860,
         "wires": [
             [
                 "8d8d1ba962c12385"
@@ -936,8 +934,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 980,
-        "y": 920,
+        "x": 1200,
+        "y": 940,
         "wires": [
             []
         ]
@@ -962,7 +960,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 790,
+        "x": 1170,
         "y": 1000,
         "wires": [
             []
@@ -1024,7 +1022,7 @@
         "sendOnEnter": true,
         "className": "",
         "clearable": false,
-        "sendOnClear": true,
+        "sendOnClear": false,
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
@@ -1266,7 +1264,7 @@
         "iconPosition": "left",
         "iconInnerPosition": "inside",
         "spinner": "default",
-        "x": 560,
+        "x": 940,
         "y": 1000,
         "wires": [
             [
@@ -1366,7 +1364,7 @@
         "order": 3,
         "width": 0,
         "height": 0,
-        "passthru": true,
+        "passthru": false,
         "multiple": false,
         "chips": false,
         "clearable": true,
@@ -1383,10 +1381,12 @@
         "className": "",
         "typeIsComboBox": true,
         "msgTrigger": "onChange",
-        "x": 750,
+        "x": 950,
         "y": 860,
         "wires": [
-            []
+            [
+                "85c425669e4814f6"
+            ]
         ]
     },
     {
@@ -1401,7 +1401,7 @@
         "order": 2,
         "width": 0,
         "height": 0,
-        "passthru": true,
+        "passthru": false,
         "multiple": false,
         "chips": false,
         "clearable": true,
@@ -1421,7 +1421,9 @@
         "x": 810,
         "y": 780,
         "wires": [
-            []
+            [
+                "3931029fc7cd8f33"
+            ]
         ]
     },
     {
@@ -1436,7 +1438,7 @@
         "order": 4,
         "width": 0,
         "height": 0,
-        "passthru": true,
+        "passthru": false,
         "multiple": false,
         "chips": false,
         "clearable": true,
@@ -1453,8 +1455,8 @@
         "className": "",
         "typeIsComboBox": true,
         "msgTrigger": "onChange",
-        "x": 750,
-        "y": 920,
+        "x": 950,
+        "y": 940,
         "wires": [
             [
                 "7966ecb22a23c9d3"
@@ -2036,12 +2038,7 @@
         "x": 160,
         "y": 960,
         "wires": [
-            [
-                "7b81392a8f75c56c",
-                "7eee7b5d95b64b23",
-                "8d8d1ba962c12385",
-                "f27e67b11b516ade"
-            ]
+            []
         ]
     },
     {
