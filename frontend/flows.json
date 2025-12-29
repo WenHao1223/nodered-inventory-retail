@@ -61,10 +61,10 @@
             "d5a98d387fde1005",
             "06223c4df230f005"
         ],
-        "x": 1554,
-        "y": 459,
-        "w": 1012,
-        "h": 602
+        "x": 1394,
+        "y": 479,
+        "w": 1552,
+        "h": 502
     },
     {
         "id": "f86c27755d23a494",
@@ -469,8 +469,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1690,
-        "y": 540,
+        "x": 2790,
+        "y": 520,
         "wires": [
             []
         ]
@@ -495,8 +495,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1970,
-        "y": 540,
+        "x": 2790,
+        "y": 760,
         "wires": [
             []
         ]
@@ -521,8 +521,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1720,
-        "y": 640,
+        "x": 2800,
+        "y": 580,
         "wires": [
             []
         ]
@@ -547,8 +547,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1990,
-        "y": 640,
+        "x": 2790,
+        "y": 820,
         "wires": [
             []
         ]
@@ -573,8 +573,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1690,
-        "y": 740,
+        "x": 2810,
+        "y": 640,
         "wires": [
             []
         ]
@@ -599,8 +599,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 2050,
-        "y": 740,
+        "x": 2810,
+        "y": 880,
         "wires": [
             []
         ]
@@ -625,8 +625,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1750,
-        "y": 860,
+        "x": 2790,
+        "y": 700,
         "wires": [
             []
         ]
@@ -651,8 +651,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 2040,
-        "y": 860,
+        "x": 2800,
+        "y": 940,
         "wires": [
             []
         ]
@@ -670,8 +670,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1900,
-        "y": 940,
+        "x": 1740,
+        "y": 760,
         "wires": [
             [
                 "9eef06b7711a4dcb"
@@ -695,8 +695,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 2180,
-        "y": 940,
+        "x": 2020,
+        "y": 760,
         "wires": [
             [
                 "d5a98d387fde1005",
@@ -992,8 +992,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 2030,
-        "y": 600,
+        "x": 2570,
+        "y": 820,
         "wires": [
             [
                 "bb22daff4296023f"
@@ -1026,8 +1026,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1710,
-        "y": 500,
+        "x": 2570,
+        "y": 520,
         "wires": [
             [
                 "f5577a1b748441f8"
@@ -1060,8 +1060,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1700,
-        "y": 600,
+        "x": 2580,
+        "y": 580,
         "wires": [
             [
                 "86f93cf7073a1074"
@@ -1094,8 +1094,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1930,
-        "y": 500,
+        "x": 2570,
+        "y": 760,
         "wires": [
             [
                 "8bd5139548125794"
@@ -1128,8 +1128,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 1750,
-        "y": 700,
+        "x": 2570,
+        "y": 640,
         "wires": [
             [
                 "783ca8c73e04d752"
@@ -1162,8 +1162,8 @@
         "icon": "",
         "iconPosition": "left",
         "iconInnerPosition": "inside",
-        "x": 2090,
-        "y": 700,
+        "x": 2570,
+        "y": 880,
         "wires": [
             [
                 "1a9e5103bfe8bd5e"
@@ -1196,8 +1196,8 @@
         "iconPosition": "left",
         "iconInnerPosition": "inside",
         "spinner": "default",
-        "x": 2040,
-        "y": 800,
+        "x": 2580,
+        "y": 940,
         "wires": [
             [
                 "6901ba38b0bb31f0"
@@ -1230,8 +1230,8 @@
         "iconPosition": "left",
         "iconInnerPosition": "inside",
         "spinner": "default",
-        "x": 1730,
-        "y": 800,
+        "x": 2570,
+        "y": 700,
         "wires": [
             [
                 "23bac7c9a9b8fa8f"
@@ -1304,8 +1304,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 1660,
-        "y": 940,
+        "x": 1500,
+        "y": 760,
         "wires": [
             [
                 "28a318a5d63eb7dc"
@@ -1913,8 +1913,8 @@
         "raw": false,
         "className": "",
         "name": "Add New Stocks Alert",
-        "x": 2040,
-        "y": 1020,
+        "x": 2280,
+        "y": 860,
         "wires": [
             []
         ]
@@ -1953,8 +1953,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1770,
-        "y": 1020,
+        "x": 2010,
+        "y": 860,
         "wires": [
             [
                 "41d0c4e4694ba7f6"
@@ -2059,8 +2059,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2460,
-        "y": 940,
+        "x": 2260,
+        "y": 760,
         "wires": [
             [
                 "98b73752a39e6d6a",
