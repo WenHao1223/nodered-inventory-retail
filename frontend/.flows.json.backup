@@ -2025,8 +2025,25 @@
         "y": 1100,
         "wires": [
             [
-                "40592bb548c54d60"
+                "40592bb548c54d60",
+                "6ca90acfd9d9e639"
             ]
         ]
+    },
+    {
+        "id": "6ca90acfd9d9e639",
+        "type": "debug",
+        "z": "cfe4ceb6333e8477",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 1200,
+        "wires": []
     }
 ]
