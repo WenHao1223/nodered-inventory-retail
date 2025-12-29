@@ -1,78 +1,112 @@
 import os
-
-from flask import Flask, jsonify
-from flask_socketio import emit
+import json
+from flask import Flask, jsonify, request
+from flask_sock import Sock
 from dotenv import load_dotenv
-from db import get_db_connection
 
-# Import the socketio instance
-from extensions import socketio
+from db import get_db_connection
 
 # Import blueprints
 from api.products import products_blueprint
 from api.inventory import inventory_blueprint
 
-# Create Flask app
+# --------------------------------------------------
+# Flask App
+# --------------------------------------------------
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "dev-secret"
 
-# Initialize extensions
-socketio.init_app(app, cors_allowed_origins="*")
-# socketio.init_app(
-#     app,
-#     cors_allowed_origins=[
-#         "http://127.0.0.1:5500",
-#         "http://localhost:5500",
-#         "null"
-#     ]
-# )
+sock = Sock(app)
 
-
+# Register APIs
 app.register_blueprint(products_blueprint)
 app.register_blueprint(inventory_blueprint)
 
 # Load environment
 load_dotenv()
+PORT_NUMBER = int(os.getenv("PORT_NUMBER", 8000))
 
-# Server port
-PORT_NUMBER = int(os.getenv('PORT_NUMBER', 8000))
-
-# Main route
-@app.route('/', methods=['GET'])
+# --------------------------------------------------
+# Routes
+# --------------------------------------------------
+@app.route("/", methods=["GET"])
 def index():
-    return jsonify({'message': 'Welcome to the Inventory Management API!'})
+    return jsonify({"message": "Welcome to the Inventory Management API!"})
 
-# Test database connection
-@app.route('/test-db', methods=['GET'])
+@app.route("/test-db", methods=["GET"])
 def test_db():
     try:
         conn = get_db_connection()
         cur = conn.cursor()
-        cur.execute('SELECT NOW();')
+        cur.execute("SELECT NOW();")
         result = cur.fetchone()
         cur.close()
         conn.close()
-        return jsonify({'status': 'success', 'timestamp': str(result[0])})
+        return jsonify({"status": "success", "timestamp": str(result[0])})
     except Exception as e:
-        return jsonify({'status': 'error', 'message': str(e)}), 500
+        return jsonify({"status": "error", "message": str(e)}), 500
 
-@socketio.on('connect')
-def handle_connect():
-    print('Client connected')
+# --------------------------------------------------
+# Pure WebSocket implementation
+# --------------------------------------------------
+clients = set()
 
-@socketio.on('disconnect')
-def handle_disconnect():
-    print('Client disconnected')
+@sock.route("/ws")
+def websocket(ws):
+    clients.add(ws)
+    print("WebSocket client connected. total:", len(clients))
 
-@socketio.on('message')
-def handle_message(message):
-    print('Received message:', message)
-    # Broadcast the message back to all clients
-    emit('message', 'Hi from backend', broadcast=True)
+    try:
+        while True:
+            message = ws.receive()
+            if message is None:
+                break
 
-# ------------------------------------------------------------------
+            print("WS received:", message)
 
-# Run the Flask app
-if __name__ == '__main__':
-    print(f'Starting server on port {PORT_NUMBER}...')
-    # app.run(debug=True, port=PORT_NUMBER)
-    socketio.run(app, host='0.0.0.0', port=PORT_NUMBER, debug=True)
+            # Optional: echo / ACK
+            ws.send(json.dumps({
+                "event": "message",
+                "data": "Hi from backend (WebSocket)"
+            }))
+    finally:
+        clients.discard(ws)
+        print("WebSocket client disconnected. total:", len(clients))
+
+
+# --------------------------------------------------
+# Helper: broadcast to all WS clients
+# --------------------------------------------------
+def broadcast(event: str, data: dict):
+    payload = json.dumps({
+        "event": event,
+        "data": data
+    })
+
+    dead = []
+    for c in clients:
+        try:
+            c.send(payload)
+        except Exception:
+            dead.append(c)
+
+    for c in dead:
+        clients.discard(c)
+
+
+# --------------------------------------------------
+# Example trigger for Node-RED testing
+# --------------------------------------------------
+@app.route("/push-test", methods=["POST"])
+def push_test():
+    data = request.json or {"msg": "test"}
+    broadcast("stock_update", data)
+    return jsonify({"status": "sent", "data": data})
+
+
+# --------------------------------------------------
+# Run
+# --------------------------------------------------
+if __name__ == "__main__":
+    print(f"Starting server on port {PORT_NUMBER} (Pure WebSocket)...")
+    app.run(host="0.0.0.0", port=PORT_NUMBER, debug=True)

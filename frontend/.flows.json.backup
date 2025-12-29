@@ -290,11 +290,17 @@
         "groupType": "default"
     },
     {
-        "id": "01b4d07c746e429d",
+        "id": "28d23601d23ba3c1",
         "type": "socketio-config",
         "port": "8000",
         "sendClient": true,
         "path": "/socket.io"
+    },
+    {
+        "id": "0f2e066dc557ee94",
+        "type": "websocket-listener",
+        "path": "ws://127.0.0.1:8000/ws",
+        "wholemsg": "false"
     },
     {
         "id": "66eddf1e18b1a7f1",
@@ -2009,38 +2015,17 @@
         "wires": []
     },
     {
-        "id": "b1223fe7b96efb13",
-        "type": "debug",
+        "id": "b2504d939ecb626f",
+        "type": "websocket in",
         "z": "cfe4ceb6333e8477",
-        "name": "debug 3",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "true",
-        "targetType": "full",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 980,
-        "y": 1300,
-        "wires": []
-    },
-    {
-        "id": "495f537660302990",
-        "type": "socketio-in",
-        "z": "cfe4ceb6333e8477",
-        "name": "SocketIO In",
-        "server": "",
-        "rules": [
-            {
-                "v": "stock_update"
-            }
-        ],
-        "x": 710,
-        "y": 1300,
+        "name": "WebSocket Listen",
+        "server": "0f2e066dc557ee94",
+        "client": "",
+        "x": 610,
+        "y": 1100,
         "wires": [
             [
-                "b1223fe7b96efb13"
+                "40592bb548c54d60"
             ]
         ]
     }

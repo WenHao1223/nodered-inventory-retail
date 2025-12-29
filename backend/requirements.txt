@@ -1,5 +1,15 @@
-Flask
-psycopg2-binary
-python-dotenv
-flask_socketio
-eventlet
+# -------------------------------
+# Core Flask stack
+# -------------------------------
+Flask==2.2.5
+python-dotenv==1.0.1
+
+# -------------------------------
+# PostgreSQL (modern, Python 3.11+)
+# -------------------------------
+psycopg[binary]==3.2.3
+
+# -------------------------------
+# Pure WebSocket support (Node-RED compatible)
+# -------------------------------
+flask-sock==0.7.0

@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from db import get_db_connection
-from psycopg2 import errors
+from ws import broadcast
 
 products_blueprint = Blueprint('products', __name__)
 
@@ -103,6 +103,7 @@ def get_products():
         return jsonify({'status': 'success', 'products': products_list}), 200
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
+
 
 # POST /products
 # Add a new product
@@ -263,8 +264,8 @@ def add_product():
                     cur.execute('''
                         INSERT INTO sizes (size_label)
                         VALUES (%s)
-                        RETURNING size_id;''', (size_label,)
-                    )
+                        RETURNING size_id;
+                    ''', (size_label,))
                     size_id = cur.fetchone()[0]
                 
                 # Check if product_color_size combination exists
@@ -289,6 +290,14 @@ def add_product():
         conn.commit()
         cur.close()
         conn.close()
+
+        # Broadcast product creation / update to Node-RED dashboards
+        broadcast("product_update", {
+            "product_id": product_id,
+            "brand": brand,
+            "model": model,
+            "category": category
+        })
 
         return jsonify({'status': 'success', 'product_id': product_id}), 201
     except Exception as e:

@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from db import get_db_connection
-from extensions import socketio
+from ws import broadcast
 
 inventory_blueprint = Blueprint('inventory', __name__)
 
@@ -58,7 +58,7 @@ def update_product_stock_relative():
 
         conn.commit()
 
-        # Fetch the updated stock info to broadcast
+        # Fetch updated stock info
         cur.execute('''
             SELECT stock, threshold, status
             FROM product_stock
@@ -72,23 +72,25 @@ def update_product_stock_relative():
 
         cur.close()
         conn.close()
-        
-        # Emit a WebSocket event with the updated stock information
+
+        # Broadcast via WebSocket
         if stock_info:
-            socketio.emit('stock_update', {
-                'product_id': product_id,
-                'color_name': color_name,
-                'size_label': size_label,
-                'stock_info': {
-                    'stock': stock_info[0],
-                    'threshold': stock_info[1],
-                    'status': stock_info[2]
+            broadcast("stock_update", {
+                "product_id": product_id,
+                "color_name": color_name,
+                "size_label": size_label,
+                "stock_info": {
+                    "stock": stock_info[0],
+                    "threshold": stock_info[1],
+                    "status": stock_info[2]
                 }
             })
 
         return jsonify({'status': 'success'}), 200
+
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
+
 
 # GET /inventory/summary
 # Get inventory summary statistics
@@ -113,10 +115,9 @@ def get_inventory_summary():
         # Total number of products
         cur.execute('SELECT COUNT(*) FROM products;')
         total_model_quantity = cur.fetchone()[0]
-        
-        # Total stock quantity
+
         cur.execute('SELECT SUM(stock) FROM product_stock;')
-        total_stock_quantity = cur.fetchone()[0]
+        total_stock_quantity = cur.fetchone()[0] or 0
 
         # Count of products below threshold
         cur.execute('SELECT COUNT(*) FROM product_stock WHERE stock < threshold;')
@@ -133,5 +134,6 @@ def get_inventory_summary():
                 'low_stock_count': low_stock_count
             }
         }), 200
+
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
