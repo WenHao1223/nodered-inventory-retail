@@ -1,9 +1,9 @@
 import os
-import json
 from flask import Flask, jsonify, request
 from flask_sock import Sock
 from dotenv import load_dotenv
 
+import ws
 from db import get_db_connection
 
 # Import blueprints
@@ -47,52 +47,25 @@ def test_db():
         return jsonify({"status": "error", "message": str(e)}), 500
 
 # --------------------------------------------------
-# Pure WebSocket implementation
+# Pure WebSocket endpoint (Node-RED compatible)
 # --------------------------------------------------
-clients = set()
-
 @sock.route("/ws")
-def websocket(ws):
-    clients.add(ws)
-    print("WebSocket client connected. total:", len(clients))
+def websocket(ws_conn):
+    ws.register(ws_conn)
+    print(f"WebSocket client connected. total={len(ws.clients)}")
 
     try:
         while True:
-            message = ws.receive()
-            if message is None:
+            msg = ws_conn.receive()
+            if msg is None:
                 break
 
-            print("WS received:", message)
+            # Optional: reply/ack so you can see it in Node-RED if you send something
+            ws_conn.send('{"event":"ack","data":"connected"}')
 
-            # Optional: echo / ACK
-            ws.send(json.dumps({
-                "event": "message",
-                "data": "Hi from backend (WebSocket)"
-            }))
     finally:
-        clients.discard(ws)
-        print("WebSocket client disconnected. total:", len(clients))
-
-
-# --------------------------------------------------
-# Helper: broadcast to all WS clients
-# --------------------------------------------------
-def broadcast(event: str, data: dict):
-    payload = json.dumps({
-        "event": event,
-        "data": data
-    })
-
-    dead = []
-    for c in clients:
-        try:
-            c.send(payload)
-        except Exception:
-            dead.append(c)
-
-    for c in dead:
-        clients.discard(c)
-
+        ws.unregister(ws_conn)
+        print(f"WebSocket client disconnected. total={len(ws.clients)}")
 
 # --------------------------------------------------
 # Example trigger for Node-RED testing
@@ -100,9 +73,8 @@ def broadcast(event: str, data: dict):
 @app.route("/push-test", methods=["POST"])
 def push_test():
     data = request.json or {"msg": "test"}
-    broadcast("stock_update", data)
+    ws.broadcast("stock_update", data)   # ✅ use the shared ws.py broadcaster
     return jsonify({"status": "sent", "data": data})
-
 
 # --------------------------------------------------
 # Run

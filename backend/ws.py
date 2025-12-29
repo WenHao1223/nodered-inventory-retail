@@ -1,3 +1,4 @@
+# ws.py
 import json
 
 clients = set()
@@ -14,12 +15,8 @@ def broadcast(event: str, data: dict):
         "data": data
     })
 
-    dead = []
-    for c in clients:
+    for c in list(clients):
         try:
             c.send(payload)
         except Exception:
-            dead.append(c)
-
-    for c in dead:
-        clients.discard(c)
+            clients.discard(c)

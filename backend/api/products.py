@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from db import get_db_connection
-from ws import broadcast
+import ws
 
 products_blueprint = Blueprint('products', __name__)
 
@@ -292,7 +292,7 @@ def add_product():
         conn.close()
 
         # Broadcast product creation / update to Node-RED dashboards
-        broadcast("product_update", {
+        ws.broadcast("product_update", {
             "product_id": product_id,
             "brand": brand,
             "model": model,
