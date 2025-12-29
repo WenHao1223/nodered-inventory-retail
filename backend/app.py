@@ -66,4 +66,4 @@ def handle_message(message):
 if __name__ == '__main__':
     print(f'Starting server on port {PORT_NUMBER}...')
     # app.run(debug=True, port=PORT_NUMBER)
-    socketio.run(app, host='0.0.0.0', port=PORT_NUMBER)
+    socketio.run(app, host='0.0.0.0', port=PORT_NUMBER, debug=True)
