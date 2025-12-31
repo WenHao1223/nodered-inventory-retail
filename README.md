@@ -19,6 +19,54 @@
 *   Real-Time Visualization: Provide a **dashboard** to instantly view stock levels and identify low-stock items.
 *   Precision Search: Allow staff to **filter inventory instantly** by specific attributes.
 
+## Simple Manual to Setup Project
+
+### Database
+
+1. Install **PostgreSQL**.
+2. Create a new database.
+3. Execute the following SQL scripts in order:
+   1. [database/create_tables.sql](database/create_tables.sql)
+   2. [database/create_trigger.sql](database/create_trigger.sql)
+   3. [database/insert_data.sql](database/insert_data.sql)
+
+### Backend
+
+1. Navigate to the backend directory.
+    ```bash
+    cd backend
+    ```
+2. Setup a new Python environment (<= Python 3.11 version) and install required libraries.
+    ```bash
+    python -m venv venv
+    # Windows: venv\Scripts\activate
+    # Mac/Linux: source venv/bin/activate
+    pip install -r requirements.txt
+    ```
+3. Create a `.env` file in the `backend` folder.
+    ```
+    # Database Configuration
+    DB_HOST=127.0.0.1
+    DB_PORT=<your DB port>
+    DB_NAME=<your DB name>
+    DB_USER=<your DB user>
+    DB_PASS=<your DB password>
+
+    # Server Port
+    PORT_NUMBER=8000
+    ```
+4. Run the application.
+    ```bash
+    python app.py
+    ```
+
+### Frontend
+1. Start Node-RED.
+    ```bash
+    cd frontend
+    npx node-red
+    ```
+
 ## System Architecture
 
 ![System Architecture](assets/system-architecture.png)
