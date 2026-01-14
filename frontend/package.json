@@ -19,6 +19,6 @@
   },
   "homepage": "https://github.com/WenHao1223/cpt316-asgn2#readme",
   "dependencies": {
-    "node-red": "^4.1.2"
+    "node-red": "^4.1.3"
   }
 }
